@@ -1,11 +1,11 @@
 ---
 name: crucible
-description: Start or continue an exploration path and drive the whole Crucible loop (brief, generate, screen, test, kill, report). Use when the user wants to explore a domain such as a stock trading model, says "run crucible on X", "explore X", "start a new path", or wants hypotheses generated and tested end to end. Orchestrates /conjecture and /falsify.
+description: Start or continue an exploration path and drive the whole Crucible loop (brief, generate, screen, test, kill, report). Use when the user wants to explore a domain such as any model, strategy or question, says "run crucible on X", "explore X", "start a new path", or wants hypotheses generated and tested end to end. Orchestrates /conjecture and /falsify.
 ---
 
 # /crucible: drive a path end to end
 
-Argument: a path name, e.g. `stock-trading`. If none is given, ask for one.
+Argument: a path name, any short slug for the topic. If none is given, ask for one.
 
 ## 1. Scaffold or resume
 

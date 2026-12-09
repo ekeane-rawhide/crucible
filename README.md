@@ -23,12 +23,11 @@ claude
 Then, inside Claude Code:
 
 ```text
-/crucible stock-trading
+/crucible <any topic>
 ```
 
-That scaffolds `paths/stock-trading/`, asks you for a one-paragraph brief,
-generates a slate of hypotheses, and runs each through `/falsify`. A worked
-seed lives in `paths/stock-trading/`.
+That scaffolds `paths/<topic>/`, asks you for a one-paragraph brief,
+generates a slate of hypotheses, and runs each through `/falsify`.
 
 Other commands you can run directly:
 
