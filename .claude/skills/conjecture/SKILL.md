@@ -15,6 +15,16 @@ can say no.
 
 Generation never counts as evidence. Only /falsify produces verdicts.
 
+## Arguments (optional refinement)
+
+`/conjecture <text>` treats the text as a steer, not a new topic. Accept
+any of: a hunch to include ("I think X drives Y"), a family to emphasize
+("focus on negations"), a constraint ("only ideas testable on public data"),
+a claim to build on or avoid, or a prior corpse to relocate from. A
+user-supplied hunch becomes a candidate and goes through the same prior-art
+screen and kill as every other. With no text, use the current path's
+`BRIEF.md` and `RESULTS.md` (including autopsy relocations) as the steer.
+
 ## 1. Frame the target
 
 State the domain, the incumbent that currently solves it, and the gap you
