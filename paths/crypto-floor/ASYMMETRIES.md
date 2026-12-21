@@ -25,7 +25,7 @@ asymmetry buys nothing.
 | 2 | Key material held in advance | perfect secrecy (OTP) | Shannon bound: H(K) >= H(M) |
 | 3 | Adversary storage bound | everlasting security (BSM) | unenforceable; needs a pre-shared key anyway (C-00) |
 | 4 | Channel noise | wiretap secrecy capacity | needs a physical advantage over the eavesdropper |
-| 5 | Measurement disturbance / no-cloning | QKD, information-theoretic key *agreement* | rate and distance bounded; needs an authenticated classical channel |
+| 5 | Measurement disturbance / no-cloning / **monogamy of entanglement** | QKD, DIQKD, information-theoretic key *agreement*, uncloneable encryption | rate and distance bounded; needs an authenticated classical channel |
 | 6 | Bounded quantum memory | commitments, OT | adversary memory grows with technology |
 | 7 | Sequential time | time-lock, VDFs | gives no confidentiality against a patient adversary |
 | 8 | Distributed trust | secret sharing, MPC, threshold | a corruption bound, not an absence of assumptions |
@@ -33,6 +33,21 @@ asymmetry buys nothing.
 | 10 | Relativistic / no-signalling | bit commitment that is impossible otherwise | needs trusted distant agents; position verification is provably impossible |
 | 11 | Undetectability (steganography) | "no message exists" | against Kerckhoffs; breaks on discovery |
 | 12 | ??? | a new standard would live here | unclaimed |
+
+**CORRECTION (2026-12-21, after round 2).** Row 5 above has been RENAMED
+to include monogamy of entanglement. The original table treated monogamy as
+a possible twelfth row; that was wrong. Poremba, Ragavan & Vaikuntanathan
+(arXiv:2411.04730) recast cloning games as a restricted monogamy game and
+show approximate no-cloning "emerges as a special case", so the relation is
+{no-cloning} subset of {monogamy} - a containment along one axis, not two
+axes. A row that strictly contains an existing row is a refinement of it.
+Two further defects in this table, found by the same adversary and left
+standing as a caution against trusting it: rows 3 and 6 are themselves
+nested, because bounded quantum storage is the noise-free special case of
+noisy storage; and no single paper enumerates asymmetries in this form, but
+its quantum quadrant is covered by Sattath (arXiv:2210.14265) and
+Broadbent-Schaffner (Des. Codes Cryptogr. 2016). The table is a working
+aid, not a result.
 
 **Round 2's actual question is row 12.** Not "design a cipher". Nothing in
 rows 1-11 is unexplored, and the Crucible has already killed candidates

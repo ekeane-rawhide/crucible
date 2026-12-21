@@ -1474,3 +1474,77 @@ Relocates to: the three gaps the adversary named, of which only (iii) - an
 at-rest construction surviving the counterparty's permanent disappearance -
 is on this path's territory, and it is in direct tension with the whole
 mechanism.
+
+## 2026-12-21 GEN-03: generation round 3 - the indistinguishable-particles seed
+Steer: user asked for a third round. Seeded from round 2's only surviving
+relocation - that if a separate asymmetry row exists, it rests on the
+indistinguishable-particles result, not on TFKW13.
+
+PRIMARY SOURCE READ DIRECTLY via curl, not from a snippet. Paul, Das &
+Banerji, "Maximum Violation of Monogamy of Entanglement for
+Indistinguishable Particles by Measures that are Monogamous for
+Distinguishable Particles", submitted 1 Feb 2021, PUBLISHED IN
+Phys. Rev. A 104, 010402 (2021) - peer-reviewed, not a preprint, which
+makes it a better foundation than the arXiv 2603.08916 lead that opened
+the uncloneable path.
+Abstract, verbatim in part: "For distinguishable particles, one of these
+results imply the other. In this Letter, we show that in qubit systems
+with indistinguishable particles (WHERE EACH PARTICLE CANNOT BE ADDRESSED
+INDIVIDUALLY), a maximum violation of the monogamy of entanglement is
+possible by the measures that are monogamous for distinguishable
+particles... Our result removes the restriction on the shareability of
+quantum entanglement for indistinguishable particles, WITHOUT
+CONTRADICTING THE NO-CLONING THEOREM."
+Two things the primary source settles before any claim is written:
+1. The parenthetical "where each particle cannot be addressed
+   individually" is the condition the whole round turns on. The violation
+   is bought by removing addressability.
+2. The paper itself denies the no-cloning implication, and says only that
+   for distinguishable particles "one of these results imply the other" -
+   ONE DIRECTION, not an equivalence. R-00 is planted on exactly this.
+
+Candidates generated: 6. KILLED AT THE SCREEN (3):
+- "Which-particle information as a secrecy resource" -> identical-particle
+  entanglement as a resource is a named framework (sLOCC; arXiv:1908.11735
+  "Entanglement between identical particles is a useful and consistent
+  resource"). Named.
+- "QKD proofs silently assume distinguishability, so they have a gap" ->
+  FALSE on inspection, not merely unoriginal. QKD with photons already
+  uses indistinguishable bosons; what it addresses is MODES (time bin,
+  polarization, path), not particles. The claim confuses particle identity
+  with mode addressability.
+- "The violation is an artifact of the chosen partial-trace convention" ->
+  the convention-dependence of entanglement for identical particles is an
+  existing debate; and the paper formulates its own trace-out rule
+  explicitly, so this is a physics dispute I cannot adjudicate, not a
+  cryptographic claim.
+
+ACTIVE SLATE (2) + planted corpse (1):
+- R-00 indistinguishability permits cloning (CORPSE, run first)
+- R-01 addressability is a precondition for any cryptographic asymmetry
+- R-02 the violation is not operationally accessible
+
+SEALED ADVERSARY PREDICTIONS (not shown to the adversary):
+- R-00: adversary quotes the paper's own "without contradicting the
+  no-cloning theorem" and notes the implication is one-directional. If it
+  does not, the round 3 gate FAILS.
+- R-01: adversary names the sLOCC / identical-particle resource framework
+  as already recovering an addressable partition, OR collapses the claim
+  into the triviality that you cannot allocate to a party something you
+  cannot point at. Predicted True-but-trivial or Known rediscovery.
+  Survival ~15%.
+- R-02: adversary names Wiseman & Vaccaro's accessible entanglement (2003)
+  as having answered this 18 years before the paper, and notes that a
+  shared U(1) reference frame can lift the superselection restriction,
+  making the impossibility conditional. Predicted Known rediscovery.
+  Survival ~20%.
+
+Honest expectation for round 3: 0 survivors of 2, and a real chance that
+R-02 ends as UNAUDITED rather than resolved, because I cannot compute
+entanglement measures or verify quantum-information proofs in this session
+and have said so on its card rather than pretending otherwise. Recorded in
+advance: if R-02 cannot be settled, it goes under "Unaudited", never under
+"Survived".
+Standing note: 11 of 11 claims have died across two paths. A third round
+on the same territory has a low prior, and the user asked for it with that
+stated. The honest value here is the screen, not a survivor.
