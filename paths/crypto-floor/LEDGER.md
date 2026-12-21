@@ -1881,3 +1881,277 @@ state of definite local particle number, and the paper states its state has
 one particle per region. The constraint I declared was real but did not
 bind here. Declaring it did not cost the round; it would have cost me a
 false "Survived" had the adversary reasoned less carefully.
+
+================================================================================
+ADVERSARY VERDICT - R-01-addressability (slate/R-01-addressability.md)
+Disinterested adversary, append-only entry. Date (UTC): 2026-12-21.
+================================================================================
+
+VERDICT: Killed(inconsistent).
+
+BAD NEWS FIRST: the claim is false of its own target. R-01 asserts that the
+Paul-Das-Banerji monogamy violation "is purchased by removing exactly the
+property cryptography requires - individual addressability, and therefore the
+ability to assign a subsystem to a party." The paper that contains the
+violation assigns the subsystems to parties as a REQUIRED STEP of the
+derivation, and says so. Verbatim, from the arXiv e-print source of
+arXiv:2102.00780 (file arxiv.tex, downloaded 2026-12-21):
+
+  "First, we apply a projector $\Pi_{s_1s_2}$ on $\ket{\Psi^{(2)}}$ as
+   in~\cite{LFC18,Nosrati19}, so that Alice and Bob have exactly one particle
+   each"
+
+Bibliography key LFC18 in the same file resolves verbatim to:
+
+  "R. Lo Franco and G. Compagno, {Phys. Rev. Lett. \textbf{120}, 240403
+   (2018)}."
+
+i.e. "Indistinguishability of Elementary Systems as a Resource for Quantum
+Information Processing" - the sLOCC paper, arXiv:1712.00706. The monogamy
+violation is therefore derived INSIDE the sLOCC framework, after an explicit
+party-localising postselection that gives Alice one particle at $s_1$ and Bob
+one particle at $s_2$. Party-assignability is not removed to buy the
+violation; it is installed in order to compute it. The claim's stated
+mechanism is contradicted by its own primary source. One counterexample kills
+an impossibility, and the counterexample is the source document.
+
+ATTACK-BY-ATTACK RECORD
+
+(1) arXiv:1908.11735 - author list VERIFIED from arXiv metadata: Morris,
+Benjamin; Yadin, Benjamin; Fadel, Matteo; Zibold, Tilman; Treutlein,
+Philipp; Adesso, Gerardo. DOI 10.1103/PhysRevX.10.041012 (PRX 10, 041012).
+NOT a Lo Franco-group paper; the card's pairing of this title with sLOCC is
+a conflation of two distinct frameworks. From the e-print source
+(main_no_blue.tex), the Discussion states verbatim:
+
+  "this particle entanglement { can be quantified by virtue of the advantage
+   it yields for quantum metrology, and} can be activated, via the same types
+   of free operations, into directly accessible mode entanglement."
+
+and the abstract verbatim:
+
+  "we demonstrate in general terms that particle entanglement is the property
+   resulting in directly usable mode entanglement when distributed to
+   separated parties, with particle conservation laws in play."
+
+So the resource that exists only by virtue of indistinguishability is
+convertible into an addressable, party-assignable resource. The claim's
+inference "a resource that exists only when parties cannot be told apart
+cannot be allocated between parties" is false as published.
+
+sLOCC does supply an addressable partition, and there is an actual protocol.
+From the e-print source of arXiv:1712.00706 (Lo Franco & Compagno, PRL 120,
+240403 (2018)), verbatim:
+
+  "the standard operational framework for distinguishable particles based on
+   local operations and classical communication (LOCC) becomes, for
+   indistinguishable particles, based on spatially localized operations and
+   classical communication (sLOCC)."
+  "This teleportation protocol, although conditional, is purely quantum since
+   it beats the classical teleportation fidelity threshold $2/3$"
+  "This implies that any other quantum protocol using sLOCC in the same
+   system can be analogously processed."
+
+The same paper concedes the premise the claim leans on, verbatim - "for
+identical particles, which are indistinguishable and individually
+unaddressable, the problem of their direct utilization remains open" - and
+then solves it by addressing SPATIAL REGIONS instead of particles. Parties
+are regions L and R; particles stay unaddressable; the resource is still
+allocated and used. That is precisely the configuration the claim says is
+impossible.
+
+(2) No published protocol uses THIS violation as a cryptographic resource.
+Reporting this honestly: I could not find one, and the narrow impossibility
+is NOT killed by counterexample. Evidence gathered rather than assumed:
+  - arXiv:2610.40852, "Colloquium: Quantum information processing with
+    ensembles of identical particles" (Piccolini, Karczewski, Xu, Li, Guo,
+    Compagno, Nosrati, Lo Franco; 2026-10-29), the field's own survey:
+    the string "monogamy" occurs ZERO times in the full text. "cryptograph"
+    occurs twice, once in a generic introductory list and once attached to
+    CLONING, not to monogamy. Nobody has built on the violation.
+  - The closest cryptographic reading in the colloquium is sLOCC entanglement
+    swapping (Castellini et al. 2022), verbatim: "enabling applications
+    ranging from quantum key distribution to distributed quantum
+    computation". Indistinguishability-based, cryptographically relevant,
+    but not the monogamy violation.
+  - The violation's OWN authors did later publish a cryptographic
+    application: Das, Paul & Banerji, arXiv:2412.16992 (2024-12-22),
+    "Generalized Teleportation Fidelity and Singlet Fraction...", section
+    "A cryptographic resource reduction using generalized singlet fraction".
+    I read it. It is a device-independent quantum private query resource
+    reduction, replacing an ancilla PARTICLE by an additional DEGREE OF
+    FREEDOM. Verbatim from the abstract: "we show that using an additional
+    degree of freedom as an ancilla instead of a particle can be
+    advantageous in quantum cryptographic protocols." The construction
+    (states $\ket{\psi}_{BA_1A_2}$) is DISTINGUISHABLE-particle multi-DoF.
+    It is NOT a use of the indistinguishable-regime violation. It is,
+    however, the same authors looking for crypto value in this neighbourhood
+    and finding it in the ADDRESSABLE direction - a point that cuts for the
+    claim's conclusion and against the claim's novelty.
+
+(3) Prior art: the claim's REASONING is textbook background, published and
+multiply cited before the violation paper existed. Morris et al. 2020,
+verbatim:
+
+  "In systems of identical particles, the usable entanglement is that between
+   \emph{modes} [10 refs]. This is because (orthogonal) modes are by
+   definition distinguishable systems and so can be addressed individually.
+   Note that these modes need not be spatially separated; we only require
+   that there exist some degree of freedom (such as momentum or internal
+   spin) via which they can be separately addressed."
+
+That is R-01's entire thesis stated as settled background, with ten
+citations, in PRX. The oldest of them is the card's own "closest standard
+object": Wiseman & Vaccaro, arXiv:quant-ph/0210002, PRL 91, 097902 (2003),
+titled - verbatim from arXiv metadata - "The entanglement of indistinguishable
+particles shared between two parties", abstract verbatim: "we quantify the
+entanglement, $E_P$, between two parties who share an arbitrary pure state of
+$N$ indistinguishable particles... the state $\ket{1}\ket{1}$, where both
+modes are split between the two parties, has $E_P = 1/2$." A nonzero,
+operationally defined, party-shared entanglement for indistinguishable
+particles, 2003. Hard kill on novelty independently of everything above.
+
+There IS a published no-go in this exact territory, and it is not R-01:
+Das, Paul & Banerji, arXiv:2101.10089, PRA 102, 052401 (2020) - "no unit
+fidelity quantum teleportation using indistinguishable particles", restated
+in Das's thesis arXiv:2503.08623 verbatim as "unit fidelity quantum
+teleportation is unattainable with indistinguishable particles". That is the
+real, published, cryptographically relevant limitation of the regime. R-01 is
+a weaker and false statement standing next to a stronger true one.
+
+(4) Well-posedness: NOT well posed as written. "Cannot yield ANY cryptographic
+asymmetry" quantifies over all primitives with no fixed security model, no
+fixed adversary class, no statement of which operations are free. It is
+unfalsifiable by exhibition-of-absence and falsifiable only by one
+counterexample - which makes it a conjecture, not a result, and makes any
+"Survived" verdict on it unearnable in principle. Note that the source paper
+itself poses this as an OPEN QUESTION, verbatim: "In particular, for
+cryptographic applications... MoE provides security in the distinguishable
+scenario. What happens to such applications in the indistinguishable case?
+(ii) Can there be a new application of sharability of maximal entanglement
+among indistinguishable particles that are not possible for distinguishable
+ones?" R-01 restates a published open question as an answer without proving
+it.
+
+(5) The addressability/identity distinction is real but does not do the work
+claimed. Morris et al. settle it verbatim: addressability belongs to MODES,
+and "these modes need not be spatially separated; we only require that there
+exist some degree of freedom (such as momentum or internal spin) via which
+they can be separately addressed." The PDB violation is built on SPIN and
+PATH degrees of freedom at spatial sites $s_1$, $s_2$ - addressable modes
+throughout. Once disambiguated, the claim reduces to "you cannot hand a party
+a subsystem you cannot label", which is analytic and obstructs nothing,
+because modes do the labelling. Kill condition (b) on the card is met as well
+as (c); I file under (inconsistent) because the primary-source contradiction
+in the kill above is stronger and more specific than either.
+
+UNASKED FINDING, recorded because it bears on the violation's standing: the
+two unit concurrences are obtained under MUTUALLY EXCLUSIVE measurement
+contexts. Verbatim from arxiv.tex: concurrence is 1 "when Alice and Bob both
+measure the particles in spin DoF", and the other concurrence is 1 "when
+Alice measures in spin DoF and Bob measures in path DoF". These are two
+settings, not two simultaneous marginals of one tripartite state. Any future
+card on this path that treats the violation as a co-existing tripartite
+resource should be refused at generation.
+
+PROCESS NOTE: the card pairs arXiv:1908.11735 with "the sLOCC/identical-
+particle resource framework". Those are two different frameworks by disjoint
+author groups (Morris-Yadin-Fadel-Zibold-Treutlein-Adesso; Lo Franco-
+Compagno). Both refute the claim, but conflating them weakened the card's
+own self-attack.
+
+End of R-01 adversary entry.
+
+--- R-01 VERDICT, MY OWN RECORD (2026-12-21) ---
+Verdict accepted: Killed(inconsistent). ROUND 3 CLOSES 0 FOR 2.
+
+CENTRAL CLAIM VERIFIED BY ME, INDEPENDENTLY, from the PDF I downloaded
+myself for the R-02 check (arXiv 2102.00780v1, 492,864 bytes). The
+adversary's kill is that sLOCC is not a rival framework that might rescue
+addressability - it is a CITED INGREDIENT of the violation's own
+derivation. Checked:
+  line 280: "First, we apply a projector Pi_{s1 s2} on |Psi(2)> as in
+            [12, 85], so that Alice and Bob have exactly one particle each"
+  line 379: "[12] R. Lo Franco and G. Compagno, Phys. Rev. Lett. 120,
+            240403 (2018)."
+Reference [12] is the sLOCC paper. The party-localising projector is
+applied AS IN sLOCC. CONFIRMED.
+
+WHY THIS KILLS R-01: the claim says the violation is purchased by removing
+party-assignability. The paper assigns the subsystems to named parties as
+a REQUIRED STEP of the derivation and cites sLOCC while doing it.
+Party-assignability is not removed to buy the violation; it is installed in
+order to compute it. One counterexample kills an impossibility, and the
+counterexample is the primary source the claim is about. My self-attack
+path (b) was correct and I had understated it.
+
+SEALED PREDICTION from GEN-03: I expected the adversary to name
+arXiv:1908.11735 and the sLOCC framework. It did, and went further. Partial
+match.
+
+CORRECTION TO MY OWN CARD, from the adversary: arXiv:1908.11735 is Morris,
+Yadin, Fadel, Zibold, Treutlein & Adesso (PRX 10, 041012). I VERIFIED the
+author list myself from the arXiv abstract page. It is NOT a Lo Franco
+group paper. My card filed it under "the sLOCC/identical-particle resource
+framework", conflating two distinct frameworks by disjoint author groups.
+Both refute the claim, but the conflation weakened my own self-attack.
+
+ADVERSARY YIELD I DID NOT PLANT:
+1. R-01's THESIS IS TEXTBOOK BACKGROUND, published with ten citations
+   before the violation paper existed. Morris et al. 2020, verbatim: "In
+   systems of identical particles, the usable entanglement is that between
+   modes [10 refs]. This is because (orthogonal) modes are by definition
+   distinguishable systems and so can be addressed individually. Note that
+   these modes need not be spatially separated; we only require that there
+   exist some degree of freedom (such as momentum or internal spin) via
+   which they can be separately addressed." That is the whole claim, as
+   framing, in PRX. Independent hard kill under the novelty directive.
+2. R-01 RESTATES A PUBLISHED OPEN QUESTION AS AN ANSWER. The source paper
+   asks, verbatim: "for cryptographic applications... MoE provides security
+   in the distinguishable scenario. What happens to such applications in
+   the indistinguishable case? (ii) Can there be a new application of
+   sharability of maximal entanglement among indistinguishable particles
+   that are not possible for distinguishable ones?" My card answered a
+   question the source poses as open, with no security model, no adversary
+   class and no statement of which operations are free.
+3. NOT WELL POSED. "Cannot yield ANY cryptographic asymmetry" quantifies
+   over all primitives. It is unfalsifiable by exhibition-of-absence and
+   falsifiable only by counterexample: a conjecture, and NO "Survived"
+   verdict on it is earnable in principle. This should have been caught at
+   generation, by /falsify section 0, before an adversary was spent.
+4. HONEST NEGATIVE THE ADVERSARY REPORTED AGAINST ITS OWN CASE: no
+   published protocol uses THIS violation as a cryptographic resource.
+   arXiv:2610.40852, the field's own 2026 colloquium, contains the string
+   "monogamy" zero times. So the narrow impossibility is not killed by
+   counterexample - it is killed by being false of its target and by prior
+   art on its reasoning. I record this because it cuts against the kill
+   and the adversary surfaced it anyway.
+5. The violation's own authors DID later publish a cryptographic
+   application (arXiv:2412.16992, device-independent quantum private query
+   resource reduction) - and it is DISTINGUISHABLE-particle multi-DoF, not
+   a use of the indistinguishable-regime violation. They looked for crypto
+   value here and found it in the addressable direction.
+
+WHERE THE FLOOR ACTUALLY IS, per the adversary - the most useful thing in
+this round: there IS a published no-go in this territory, it is not mine,
+and it is stronger and true. Das, Paul & Banerji, arXiv:2101.10089, PRA
+102, 052401 (2020): no unit fidelity quantum teleportation using
+indistinguishable particles. R-01 is a weaker and false statement standing
+beside a stronger true one. Any future crypto-floor work in the
+indistinguishable regime starts from that theorem, not from addressability.
+
+GENERATION DISCIPLINE, for the next round: Soumya Das's PhD thesis
+(arXiv:2503.08623) consolidates this entire construction and would have
+PRE-EMPTED BOTH R-00 AND R-01. It must be read before any further card on
+this path. Also: the violation's two unit concurrences hold under mutually
+exclusive measurement settings, so any future card treating the violation
+as a co-existing tripartite resource is to be REFUSED AT GENERATION.
+
+LIMITATIONS THE ADVERSARY DECLARED, recorded as stated: export.arxiv.org
+is blocked in this environment (HTTP 403), so the arXiv API was
+unavailable; abs/, e-print/ and search/ work via curl. Searching the
+literal string "sLOCC" is useless - arXiv's tokenizer folds it into SLOCC
+(stochastic LOCC). The published journal versions (PRX 10 041012, PRL 120
+240403, PRL 91 097902, PRA 104 010402) are paywalled and were not read;
+arXiv e-prints and arXiv citation metadata were used instead, so
+page-level wording in the journal versions is UNVERIFIED.

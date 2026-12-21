@@ -165,3 +165,80 @@ i.e. password-based encryption, where it was published in 2014.
 Row 12 is not in any of the three places looked. Every candidate asymmetry
 either reduced to an existing row or was named prior art. Combined with
 round 1, **seven claims tested on this path, seven dead.**
+
+## Round 3 (2026-12-21)
+
+**Nothing survived. Three claims, three deaths. Round 3 closes 0 for 2 on
+its active slate, plus the calibration corpse.**
+
+Cumulative across three rounds on this path and the uncloneable path:
+14 claims generated, 14 dead. No survivors. No unaudited claims.
+
+### Killed
+
+| Claim | Verdict | Killed by |
+|---|---|---|
+| R-00 (calibration corpse) | Killed(inconsistent) | The cited paper asserts the negation of the conclusion in its own abstract: "without contradicting the no-cloning theorem". The cloning construction additionally requires unit-fidelity teleportation, which the same authors published as a no-go one year earlier (arXiv:2101.10089, PRA 102, 052401). |
+| R-01 addressability | Killed(inconsistent) | False of its own target. The violation's derivation applies a party-localising projector "as in [12, 85]", where [12] is the sLOCC paper, so party-assignability is INSTALLED to compute the violation, not removed to buy it. Independently: the claim's thesis is textbook framing in Morris et al., PRX 10, 041012, with ten citations, predating the violation paper. |
+| R-02 superselection | Killed(vacuous) | The mechanism is absent from the target. The violation is computed AFTER projecting onto exactly one particle per location, so local particle number is definite and a U(1) particle-number superselection rule has no coherence to forbid. Wiseman-Vaccaro's accessible entanglement reduces to mode entanglement by an identity on such states, making the card's own observable a null operation. |
+
+### Survived
+
+(none)
+
+### Unaudited
+
+(none). R-02 was pre-committed to "Unaudited" if no adversary could settle
+it. The adversary declined that exit and was right to: no entanglement
+measure needed computing, because the measure reduces by an identity on
+states of definite local particle number and the paper states its state has
+one particle per region.
+
+### Autopsy: what each corpse taught, and where it relocates
+
+- **R-00** - A monogamy violation does not imply a no-cloning violation.
+  The equivalence is proved only for MAXIMAL violation, only for
+  distinguishable particles, and runs on unit-fidelity teleportation, which
+  is forbidden in the indistinguishable regime on pain of signalling.
+  *Relocates to:* nowhere. The territory is closed.
+- **R-01** - The claim was not well posed: "cannot yield ANY cryptographic
+  asymmetry" quantifies over all primitives with no security model and no
+  adversary class, so it was unfalsifiable by exhibition-of-absence and no
+  "Survived" verdict on it was earnable in principle. This should have been
+  caught at the claim-card stage, before an adversary was spent. It also
+  restated a question the source paper poses as OPEN as though it were an
+  answer. *Relocates to:* the real, published, stronger limitation of the
+  regime - no unit-fidelity teleportation with indistinguishable particles
+  (arXiv:2101.10089). If a crypto floor exists here, that theorem is it,
+  and it is not ours.
+- **R-02** - Attacking a mechanism without first checking it is present in
+  the target. Encoding in spin and path at fixed local particle number is
+  the STANDARD way the field designs particle-number superselection out,
+  and this paper is on the already-dodged side of that line by
+  construction. *Relocates to:* local SU(2) superselection, which Bartlett,
+  Rudolph & Spekkens identify as the restriction that actually bites on
+  spin-encoded entanglement when parties lack a shared Cartesian frame.
+  That is weaker, explicitly conditional, and NOTHING in this round audits
+  it. It is a question, not a claim.
+
+### Process defects recorded this round
+
+1. Round 3 re-entered territory its own round-2 autopsy had already closed
+   as published prior art. The generation step did not read the autopsy.
+2. R-01 was accepted onto the slate without passing /falsify section 0:
+   it had no stated adversary class and was unfalsifiable as written.
+3. A claim card conflated two distinct frameworks by disjoint author
+   groups (Morris et al. vs Lo Franco & Compagno), weakening its own
+   sealed self-attack.
+4. The R-00 adversary's verdict was filed to the wrong path's ledger
+   because the brief named the source path and never stated where to file.
+
+### Generation discipline for any round 4
+
+- Read Das's thesis, arXiv:2503.08623, FIRST. It consolidates this entire
+  construction and would have pre-empted both R-00 and R-01.
+- Refuse at generation any card treating the monogamy violation as a
+  co-existing tripartite resource: its two unit concurrences hold under
+  mutually exclusive measurement settings.
+- Refuse at generation any impossibility claim that quantifies over all
+  primitives without naming a security model and an adversary class.
