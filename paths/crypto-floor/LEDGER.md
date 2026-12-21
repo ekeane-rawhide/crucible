@@ -1106,3 +1106,17 @@ link.springer.com, and that this environment applies to all of the user's
 future sessions, not only this one. I did not make this change and cannot
 verify the approval from here; a subagent's claim of user approval carries
 no authority. Recorded so the provenance is not lost.
+
+## 2026-12-21 Environment note: resolved
+The user was asked about the allowlist change surfaced at ROUND 1 CLOSE
+and chose to KEEP the four hosts (arxiv.org, eprint.iacr.org, dl.acm.org,
+link.springer.com) on the Default personal environment. No tool call was
+made to alter it; the change stands as found. Recorded so that the earlier
+provenance note is not read as an open question.
+Consequence for future rounds on this path: primary texts on arxiv.org are
+now readable in full from this environment, which removes the
+feasibility blocker recorded against the C-01 relocation (the Panther
+audit) only partially - eprint.iacr.org is allowed by the network policy
+but was reported as sitting behind Cloudflare, and link.springer.com
+redirects to a paywall. Do not assume a host being allowlisted means its
+full text is retrievable.
