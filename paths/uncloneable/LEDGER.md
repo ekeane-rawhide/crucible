@@ -510,3 +510,34 @@ Relocates to: if any defensible separate row exists it rests on the
 indistinguishable-particles result, not on TFKW13. That is a physics claim
 about a regime, not a cryptographic construction, and under the user's
 hard-novelty directive it is also already published.
+
+--- ROUND 3 / ADVERSARY RESULT (appended; nothing above edited) ---
+Claim under attack: MoE maximal violation for indistinguishable particles
+(Paul, Das & Banerji, PRA 104, 010402 (2021); arXiv:2102.00780) implies
+no-cloning also fails there, so BB84/QKD/uncloneable encryption have an
+unnoticed gap. Prediction: an explicit cloning map follows.
+Verdict: Killed(inconsistent)
+Primary source read: arXiv:2102.00780v1 PDF, full text incl. Appendices
+B-E. The paper states the opposite of the conclusion in its own abstract:
+"Our result removes the restriction on the shareability of quantum
+entanglement for indistinguishable particles, without contradicting the
+no-cloning theorem." Discussion: "for indistinguishable systems, the
+no-cloning theorem remains more fundamental than MoE and the former does
+not necessarily imply the latter."
+Prior-art refutation of the prediction: Das, Paul & Banerji, PRA 102,
+052401 (2020); arXiv:2101.10089 - "no unit fidelity quantum teleportation
+using indistinguishable particles. If either of these is possible, then
+the no-signaling principle would be violated." The cloning construction of
+Appendix B runs on unit-fidelity teleportation, which is a published no-go
+in exactly the regime invoked. No cloning map follows.
+Structural kill: the violating configuration has A = spin at s1 (Alice),
+B/C = spin and path at s2 (Bob) - two spatial modes, not three parties -
+and the two unit concurrences hold under mutually exclusive measurements
+("the measurement is done either in spin DoF or in Path DoF", Fig. 4), so
+they are not co-existing marginals of one tripartite state.
+QKD kill: the paper itself says measures "monogamous for distinguishable
+particles are also so for systems of indistinguishable particles, where
+A, B, and C are distinct spatial locations with one particle each" - which
+is the QKD geometry. Proofs assume addressable separated modes plus a
+Fock-to-qubit squashing model (arXiv:0804.3082), not non-identical
+particles; bosonic multiphoton effects are handled explicitly.
