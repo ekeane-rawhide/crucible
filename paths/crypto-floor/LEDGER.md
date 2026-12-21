@@ -343,3 +343,264 @@ were passed into the posterior function, modelling an adversary who knows
 the key. Fixed by marginalising over unknown pads; the above-threshold
 figure changed from 1-of-13 to 13-of-13. The below-threshold inertness
 result is unaffected, since pads-off was already exactly uniform.
+
+## 2026-12-21 Adversary report: "empty assumption cut set" cascade claim
+Claim reviewed: a hybrid KEM cascade whose minimum assumption cut set is
+EMPTY by construction (no hash, entropy source, field arithmetic or
+hardness family shared between any two components).
+Verdict: Killed(reduction).
+Primary kill (structural obstruction, Q2): any combiner emitting a single
+shared secret K = W(k_1..k_n, ctxt) places W on every path, so by the
+claim's own enumeration rule ("every primitive reachable on more than one
+path") the cut set is >= 1 for every such combiner; the "secure if any one
+component is secure" theorems of Giacon-Heuer-Poettering, Bindel et al.
+(eprint 2018/903), Alagic-Bajaj-Kocoglu (eprint 2025/1444) and X-Wing all
+take W's split-key-PRF/dual-PRF security as an explicit premise, not a
+consequence. Dropping W (true AEAD cascade) removes the shared hash but
+also removes the theorem: Maurer-Massey, "Cascade Ciphers: The Importance
+of Being First", J. Cryptology 6:55-61 (1993), guarantees only "at least
+as strong as the FIRST component"; "as strong as the strongest" needs
+commuting ciphers, and Gazi-Maurer (Asiacrypt 2009) show the stronger
+guarantee fails under the most general attack model. Both horns give
+cut set >= 1 or no any-one-secure premise.
+Secondary: Panther (eprint 2026/781) does NOT achieve or target cut-set
+zero - it pairs FrodoKEM with ML-KEM, i.e. two LWE-lineage, Keccak-using
+components. Suspect cleared, claim unsaved.
+Caveat recorded: eprint.iacr.org and arxiv.org do not resolve from this
+session. All paper content above is from search-result snippets and
+abstracts, NOT full text. Proof details unverified.
+
+## 2026-12-21 C-03: adversary verdict (adversarial reviewer subagent)
+Adversary report (verbatim):
+Verdict: Killed(inconsistent). As written the spec contradicts itself three
+ways: item 2 says pad material is "generated once and transported offline";
+item 4 requires "fresh raw pad material" every epoch; item 5 forbids any PRG
+that could stretch the once-generated material. Pick any two, the third
+fails. Repaired (drop the redundant per-custodian pad layer, keep raw pad
+only for the resharing channels) the construction is exactly LINCOS, Braun,
+Buchmann, Demirel, Fujiwara, Geihs, Moriai, Sasaki, Waseda, ASIACCS 2017,
+DOI 10.1145/3052973.3053043, implemented on the Tokyo QKD Network — proactive
+secret sharing with one-time-pad/QKD information-theoretically private
+channels for long-term archival confidentiality. In repaired form the verdict
+would be Known rediscovery, not Survived.
+Second independent kill (verified by exhaustive enumeration, not the author's
+script): the custody of the pad is unspecified, and under the only reading
+consistent with the spec's own threat model (pad co-located with its share, so
+compromising a custodian yields both) the pad is inert in EVERY regime, not
+only below threshold — at j=k the posterior collapses to the true secret with
+probability 1 even with pads present. Under the other reading the pad holder is
+a k=1 single point of total compromise, or the pads must themselves be shared,
+which regresses. Author's attack (a) understated this.
+Third: proactive refresh is void against the mobile adversary it names,
+because pre-positioned pads mean one compromise of one custodian at any time
+yields that custodian's pad for all future epochs.
+Prior art verified by web search only; eprint.iacr.org, arxiv.org and every
+other host failed DNS resolution in this session, so no primary text was read
+directly. All citations are secondary-sourced.
+Autopsy (what it taught, where it relocates): the live question is not "can
+confidentiality be assumption-free" (yes, since 1949 and since Shamir 1979)
+but "can the pad corpus a long-horizon IT scheme consumes be made smaller
+than the secret it protects". C-03 answers no: it spends n^2*L per epoch to
+protect L. Relocates to the key-budget axis, which is C-02's territory.
+
+## 2026-12-21 C-01: pre-registration (recorded late, flagged as such)
+NOTE ON ORDER: the entry above this one was appended by the adversary
+subagent itself, not by me. Integrity checked: 26 insertions, 0 deletions,
+no earlier entry altered. Per CLAUDE.md the verbatim record is my job, so
+it follows below. The subagent's own summary is left standing; it is not
+edited or removed.
+Prediction: cut-set size = 0 for the proposed cascade; >= 1 for
+X25519+ML-KEM-768 as deployed; >= 1 for any ML-KEM+HQC pairing.
+Kill condition: as card C-01 (a)-(d).
+Sealed adversary prediction (from GEN-01): adversary finds that Panther
+(eprint 2026/781) already targets this, OR that cut-set zero is
+unachievable because the combiner needs one shared KDF to bind components.
+Predicted Killed(reduction) or Known rediscovery, ~15% survival.
+SEALED PREDICTION OUTCOME: matched on the SECOND disjunct and refuted on
+the first. Cut-set zero is unachievable for the stated reason. Panther was
+cleared, not confirmed - it pairs two LWE-lineage Keccak-using components
+and does not target cut-set zero at all. My suspect was wrong; my
+structural worry was right.
+
+## 2026-12-21 C-01: adversary verdict
+Adversary report (verbatim):
+VERDICT: Killed(reduction)
+Access caveat, stated up front: eprint.iacr.org and arxiv.org do not
+resolve from this session (getaddrinfo ENOTFOUND on every direct fetch).
+Everything below rests on WebSearch result snippets, abstracts and
+third-party summaries - no full text was read, no proof was verified.
+Where a point depends on a proof's interior I say so. The diagnosis papers
+you cite do exist and are correctly titled; I confirmed metadata, not
+contents.
+Strongest kill: cut-set zero is structurally unreachable for any
+construction that has the theorem you want. The claim is self-defeating
+under its own counting rule. Your OBSERVABLE is "enumerate every primitive
+reachable on more than one path (hash, PRF, XOF, RNG, field/ring,
+reduction target)." Every combiner in the literature emits a single shared
+secret as K = W(k_1,...,k_n, context) and W is on every path by
+construction. Break W and the hybrid dies regardless of component
+security. So cut set >= 1, necessarily, for any single-secret combiner -
+and the shared primitive is the one doing all the binding work.
+This is not a modelling artifact; it is the explicit premise of every
+combiner theorem:
+- X-Wing (Connolly-Schwabe-Westerbaan, CiC Vol 1 No 1;
+  draft-connolly-cfrg-xwing-kem-11) is IND-CCA "if ML-KEM-768 is IND-CCA
+  and SHA3-256 is secure as a PRF." The hash is a conjunct, not a
+  corollary.
+- draft-ietf-lamps-pq-composite-kem-06 states the combiner KDF must be a
+  dual-PRF - collision- and second-preimage-resistant on each input
+  independently - and that "SHA3 is known to have all of the necessary
+  dual-PRF properties [X-Wing]."
+- Giacon-Heuer-Poettering compute k = PRF(dPRF(k_1,k_2), c_1||c_2);
+  Alagic-Bajaj-Kocoglu, "The Best of Both KEMs" (eprint 2025/1444)
+  instantiate W as a split-key PRF; Bindel et al. (eprint 2018/903)
+  likewise. In all of them W's security is assumed.
+- eprint 2026/140, "On the Necessity of Public Contexts in Hybrid KEMs: A
+  Case Study of X-Wing" (Kang/Lee/Son, approved 2026-01-29) tightens this:
+  under X-Wing's deployed raw-output interface distinct classical
+  ciphertexts can yield the same shared secret, which is precisely why the
+  classical ciphertext must be hashed in the outer KDF. The shared hash is
+  load-bearing for correctness of the binding, not decoration you can
+  disaggregate.
+You cannot exempt your own combiner's KDF from the count, because your own
+PREDICTION doesn't: you score X25519+ML-KEM at >=1 citing "Keccak/SHAKE
+shared between ML-KEM and the KDF." The KDF is a path in your enumeration.
+Apply the rule symmetrically and your cascade scores >=1 too. Exempting it
+is Killed(rigged); counting it is Killed(reduction).
+The only escape closes the other jaw. Drop the combiner entirely - a true
+cascade, AEAD_1(AEAD_2(m)), each layer with its own hash and its own key.
+Now no shared KDF. But you have also thrown away the theorem you are
+trying to preserve: Maurer & Massey, "Cascade Ciphers: The Importance of
+Being First," J. Cryptology 6:55-61 (1993) - a cascade is at least as hard
+to break as its FIRST component. "At least as hard as the most difficult
+component" holds only if the ciphers commute. Gazi & Maurer (Asiacrypt
+2009) sharpen this: the "strongest component" guarantee of
+Bellare-Rogaway and Damgard-Knudsen holds only against attacks limited to
+full blocks; under the most general attack model the cascade is only as
+strong as its first cipher.
+So: shared combiner -> cut set >= 1. No combiner -> no "secure if any one
+component is secure." The mechanism needs both at once and cannot have
+them. That is the structural obstruction you asked me to find.
+Remaining attacks, in brief:
+1. Panther does not achieve or target cut-set zero - but that doesn't save
+you. Per the eprint 2026/781 record (Palaniswamy, Palmieri, Das; received
+2026-04-20, 3 revisions to 2026-06-22), Panther is six robust combiners
+pairing FrodoKEM with ML-KEM - two components from the same LWE lineage,
+both Keccak-dependent. Panther-SS "interleaves the constituent ciphertexts
+and binds the cut-positions via a structural tag" - a binding tag is
+another all-paths primitive. Panther's cut set is at least {Keccak, LWE};
+on your axis it is worse than X-Wing. Verdict here is not "known
+rediscovery." Your suspect is cleared; the claim dies on its own
+obstruction instead. (Full text unread.)
+2. The metric is granularity-relative, so "read off the specification" is
+false. The third-party review of 2026/3352 stresses these are "conditional
+limits on proof coverage at the paper's chosen granularity, not attacks on
+the primitives." Cut-set size is a function of the analyst's atom choice:
+coarsen atoms to "sponge/symmetric primitive" and nothing can ever be
+disjoint; refine to "SHA3-256-as-PRF vs SHAKE256-as-XOF with distinct
+domain separation" and even X-Wing's sharing partly dissolves. Your
+prediction of "0" is therefore manufacturable by refining atoms and your
+">=1" by coarsening them. Unswept analyst choice on the sole observable -
+the prediction is not falsifiable as stated until the atom granularity is
+fixed in advance and justified independently of the answer you want.
+3. Your enumeration is strictly narrower than the metric you cite, so zero
+on yours != zero on theirs. 2026/3352's atoms "name failures of
+assumptions, implementations or operational conditions," with a refinement
+order and an algorithm with correctness proof. Your enumeration covers
+spec primitives only. You are driving a sub-metric to zero and reporting
+it as the cut set of the cited framework. Worse, arXiv 2611.39984, which
+you cite as support, makes the opposite point its headline: a single
+compromised server or human error hits both layers, and the combination's
+gain is bounded by a correlation parameter. Shared implementation, shared
+OS, shared process address space, shared designer, shared proof technique
+and shared side channel all survive cut-set zero untouched. A cascade of
+two decapsulations in one process is more side-channel surface, not less.
+4. "Hardness family from a different lineage" is a judgement call, and the
+lineages are demonstrably entangled. There are known quantum-algorithmic
+frames spanning your "disjoint" families: Regev's quantum reduction
+LWE -> Dihedral Coset Problem, with EDCP proven equivalent to LWE; a
+hardness reduction from uSVP to HSP on Z^k; HIDDEN SHIFT reduces to HIDDEN
+SUBGROUP in polynomial time for arbitrary groups (the frame that covers
+CSIDH via Kuperberg). Most damaging: arXiv 2610.36731, "Beyond LWE:
+Post-Quantum Assumptions under a Counterfactual Break of the Dihedral
+Coset Problem" exists precisely to ask which assumptions fall together
+under one DCP break - and a snippet from that literature states that "the
+noisy dihedral problem of Theorem 8.1 is LPN, so that formulation gives no
+separate hardness." That places a code-lineage assumption inside the same
+dihedral frame as lattices. Your six-item enumeration contains "reduction
+target" but no atom for shared quantum algorithmic frame, so a DCP break -
+the canonical cross-lineage common cause - is invisible to your count.
+5. It is not deployable, and the missing pieces are not engineering gaps
+but absent primitives. As of now the standardized KEM set is ML-KEM alone;
+HQC was selected as the non-lattice backup (planned FIPS 207) but sources
+report no draft published as of 10 Dec 2026. There is no standardized
+isogeny KEM (SIKE advanced to round 4 and was broken) and no hash-based
+KEM at all - SLH-DSA is a signature scheme. So lineage #3 and #4 must be
+non-standard, unreviewed, or broken. Meanwhile Classic McEliece carries a
+~261 KB public key and HQC-128 a ~4.4 KB ciphertext against ML-KEM-768's
+1088 B. And adding a weak component is not free under the cascade
+semantics of kill #1: Maurer-Massey gives you the FIRST component, not the
+best one, so ordering a shaky disjoint-lineage component first can make
+the cascade weaker than the hybrid it replaces.
+6. The trivial control already exists and is already standardized.
+draft-ietf-lamps-pq-composite-kem-06 already specifies that "all
+SHA2-based constructions MUST use SHA2 within an HMAC construction such as
+HKDF-SHA2." So "use SHA-2 in the KDF instead of SHA-3" is not a thought
+experiment - it is a shipped option that removes the exact Keccak path
+your own prediction names, at a one-line cost. That control captures the
+entire measurable delta for the deployed hybrid. Relatedly, eprint
+2026/1754, "SoK: Why Optimal Cryptographic Combiners Do Not Get Deployed"
+reports that provably optimal XtM was in zero production libraries as of
+March 2025 while weaker HKDF ships in 91% of 44 libraries - the empirical
+base rate for "provably better combiner, therefore deployed" is
+approximately zero.
+What survives: only the diagnosis, which you already concede is not yours
+(2026/3352, 2026/3320, arXiv 2611.39984), plus one genuinely clean
+negative result worth keeping: Panther (2026/781) pairs two LWE-lineage,
+Keccak-dependent components and so does not reduce the cut set at all - a
+correct and publishable observation about a 2026 paper that advertises
+robustness. That is an audit finding, not a construction.
+(end verbatim)
+
+## 2026-12-21 C-01: orchestrator verification
+Per /falsify step 8, the central claim was checked rather than accepted.
+CONFIRMED on both horns.
+(1) The combiner horn is sound by inspection: any combiner emitting ONE
+shared secret computes it as a function of every component output, so that
+function is reachable on every path and the claim's own enumeration rule
+counts it. The claim cannot exempt its own KDF while scoring the deployed
+hybrid's KDF as a shared path. That asymmetry is the kill, and it is mine
+to own: I wrote the rule and then applied it to myself more leniently than
+to the incumbent.
+(2) The cascade horn is confirmed by independent search. Maurer & Massey,
+J. Cryptology 6(1):55-61 (1993), DOI 10.1007/BF02620231: proved "for very
+general notions of breaking a cipher and of problem difficulty, that a
+cascade is at least as difficult to break as the first component cipher",
+dependent on component keys being chosen independently; and only "if the
+ciphers commute, a cascade is at least as difficult to break as the
+most-difficult-to-break component cipher". So dropping the combiner really
+does cost the any-one-secure guarantee unless the components commute,
+which disjoint-lineage KEMs do not. Accepted.
+Verdict: Killed(reduction)
+Autopsy: Taught that a robustness theorem's premises are not free - the
+binding function IS a shared assumption, and a metric that counts shared
+primitives must count the thing doing the binding. My construction wanted
+the combiner's guarantee and the cascade's disjointness at once; those are
+exclusive. Unplanted yield worth keeping: (a) the cut-set metric is
+granularity-relative, so any target value is manufacturable by choosing
+atoms, which makes my sole observable unfalsifiable until granularity is
+fixed in advance - this is an unswept analyst choice and it is the same
+failure /falsify step 5 warns about; (b) the "disjoint lineage" premise is
+empirically false, with LWE and a code assumption sharing the dihedral
+frame (arXiv 2610.36731); (c) the standardized KEM set is ML-KEM alone,
+with HQC's FIPS 207 draft unpublished, so a 3+-lineage cascade has nothing
+reviewed to be built from; (d) eprint 2026/1754 reports provably optimal
+combiners ship in zero of 44 libraries while weaker HKDF ships in 91%, so
+the deployment premise behind the whole claim is near-zero.
+Relocates to: the one defensible residue is an AUDIT, not a construction -
+Panther (2026/781) advertises robustness while pairing two LWE-lineage,
+Keccak-dependent components, so its cut set is at least {Keccak, LWE}.
+That is checkable against the paper and is the only thing here worth
+pursuing. It requires reading the full text, which this session cannot
+reach: eprint.iacr.org and arxiv.org do not resolve from this environment.
+Blocked on network access, and recorded as blocked rather than guessed.
