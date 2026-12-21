@@ -1600,3 +1600,284 @@ Round 3 re-entered territory its own ledger had closed. The gate claim was
 planted to be killable so this costs nothing here, but it means my
 generation step did not read my own autopsy properly. Recorded as a defect
 in the engine's operation, not in the claim.
+
+--- R-02 ADVERSARY VERDICT (2026-12-21) ---
+Verdict: Killed(vacuous).
+
+BAD NEWS FIRST: the claim does not survive, and it does not die the way
+the author predicted. It is not a known rediscovery of Wiseman & Vaccaro.
+It is a misapplication of Wiseman & Vaccaro. The superselection rule the
+claim invokes is NON-BINDING on the states the 2021 paper actually uses,
+so the claim forbids nothing. Its stated prediction ("accessible
+entanglement of the violating states is zero, or at least strictly below
+the value the monogamy measures assign") is FALSE, and false by an
+identity, not by a numerical computation I was unable to do.
+
+SEALED PREDICTION FROM GEN-03, repeated verbatim: "R-02: adversary names
+Wiseman & Vaccaro's accessible entanglement (2003) as having answered this
+18 years before the paper, and notes that a shared U(1) reference frame
+can lift the superselection restriction, making the impossibility
+conditional. Predicted Known rediscovery. Survival ~20%."
+PREDICTION PARTIALLY MET. Both named attacks were run and both landed as
+described (see 2 and 5 below). Neither is the kill. The kill is attack 3,
+which the author flagged as "the most likely kill and I could not check it
+myself" and which turns out to be decisive. Verdict is NOT the predicted
+"Known rediscovery": a rediscovery would at least be true.
+
+THE KILL (attack 3 and 4 collapse into one).
+The MoE violation in Paul, Das & Banerji (arXiv:2102.00780, Phys. Rev. A
+104, 010402 (2021) - journal ref VERIFIED by curl against the arXiv
+abstract page) is not computed on the circuit output state. It is computed
+on that state AFTER projection onto exactly one particle per location.
+From the paper's own Supplemental Material, Appendix E, verbatim:
+
+  "one gets the distributed resource state where each localized region s1
+  and s2 have exactly one particle as"
+
+and in the main text, verbatim:
+
+  "First, we apply a projector Pi_{s1 s2} on |Psi(2)>  as in [12, 85], so
+  that Alice and Bob have exactly one particle each"
+
+Local particle number is therefore DEFINITE and equal to 1 on each side.
+There is no occupation-number fluctuation between the two parties, hence
+no coherence between distinct local particle-number sectors for a U(1)
+superselection rule to forbid. The claim's named mechanism is absent from
+the target.
+
+Wiseman & Vaccaro's own construction says so explicitly. Verbatim, from
+quant-ph/0210002 (Phys. Rev. Lett. 91, 097902 (2003) - BOTH identifiers
+VERIFIED; note the actual title carries a leading article, "The
+entanglement of indistinguishable particles shared between two parties"):
+
+  "Unless Alice's (and hence Bob's) state happens to be a state of
+  definite particle number, this will mean violating the SSR for particle
+  number."
+
+and, in the derivation of E_P itself:
+
+  "Now since this is a state of definite local particle number for both
+  parties, there are no conservation laws that prevent local unitaries
+  from transferring all of its entanglement, E_M(|Psi_AB^(n)>) to the
+  quantum registers."
+
+E_P is defined as E_P(|Psi_AB>) = Sum_n P_n E_M(|Psi_AB^(n)>). On the
+2021 paper's projected state the sum has ONE term, n = 1, with P_1 = 1.
+Therefore E_P = E_M exactly. The accessible-entanglement measure the claim
+nominates as its own observable returns the SAME value as the mode
+entanglement, with no reduction whatsoever. The measure-swap the card
+proposed as the test is a null operation on these states.
+
+Wiseman & Vaccaro's Table I contains the counterexample directly, as two
+adjacent rows (verbatim transcription of state, E_M, S_b, S_f, E_P):
+
+  |01, 10> + |10, 01>        1    2    2    1
+  |11, 00> + |00, 11>        1    2    2    0
+
+The first row is one particle per party, split over two local modes each:
+E_P = E_M = 1, FULL accessible entanglement. The second row is the same
+mode entanglement carried by local number fluctuation (Alice holds 2 or 0):
+E_P = 0. The 2021 paper's projected state is structurally the first row,
+generalised to four local modes per party (Alice L/D x up/down, Bob R/U x
+up/down) at unit local occupation. The claim predicted the second row and
+the paper is sitting in the first.
+
+Last escape route closed: one might argue the preparation itself is
+SSR-forbidden, since the pre-projection state Eq. (25) does have
+indefinite local number. It is not. Pi_{s1 s2} is a local particle-number
+measurement, which is exactly the operation Wiseman & Vaccaro permit and
+in fact build their derivation on ("Alice could now measure her local
+particle number n^"). The local spin-dependent phase shifts phi_L, phi_D,
+phi_R, phi_U act within a fixed local number sector. Every step is
+SSR-compliant.
+
+REMAINING ATTACKS, each reported.
+
+1. WISEMAN & VACCARO - what the measure does, and whether it settles this.
+IDENTIFIERS VERIFIED: quant-ph/0210002; journal ref string on the arXiv
+abstract page reads "Phys. Rev. Lett. {\bf 91}, 097902 (2003)". The
+measure is operational: verbatim, "The operational definition of E_P is
+the maximal amount of entanglement which Alice and Bob can produce between
+their quantum registers by local operations (LOs)". It answers the general
+question of mode entanglement versus extractable entanglement under local
+particle-number SSR, and it predates the 2021 paper by 18 years. So the
+author's prior-art worry is CORRECT about the measure. It does NOT however
+answer the 2021 paper's question, because the 2021 states are in the regime
+where E_P and E_M coincide. Prior art for the tool, no prior art for the
+claim, and the claim is a wrong use of the tool.
+
+2. BARTLETT, RUDOLPH & SPEKKENS - does a shared frame lift the restriction.
+IDENTIFIERS VERIFIED: quant-ph/0610030; journal ref "Rev. Mod. Phys. 79,
+555 (2007)". YES, it lifts it. Verbatim: "a suitable shared U(1) reference
+frame could "lift" the restriction of the superselection rule, and the
+two-mode single-electron Fock state would be unambiguously entangled with
+such a resource." And more generally, verbatim: "it would appear that all
+such superselection rules may be lifted in practice. Of course, the
+technical challenge in doing so is to build a reference frame for the
+degree of freedom in question. Admittedly, it may be more difficult to
+construct good reference frames for some degrees of freedom, but there is
+nothing in principle preventing their construction." The card's own kill
+condition (b) is therefore met: an unconditional impossibility is at best
+conditional. This would independently support Killed(inconsistent). It is
+recorded as a SECOND, weaker kill rather than the primary one, because it
+only matters if the restriction bound in the first place, and it does not.
+
+3 and 4. See THE KILL above. Mechanism absent, claim inert, prediction
+false. Kill condition (a) on the card is also met: the violating states
+carry accessible entanglement, and they carry ALL of it.
+
+5. PRIOR ART FOR THE CLAIM ITSELF. None found. arXiv title/abstract
+searches for "monogamy entanglement indistinguishable particles" (4 hits,
+one of which is the paper itself), "monogamy indistinguishable
+superselection" (0 hits), "superselection accessible entanglement" (16
+hits), "operationally accessible entanglement superselection" (2 hits),
+and "Comment Maximum Violation Monogamy Entanglement" (0 hits) turned up
+nothing stating this claim and no published Comment on PRA 104, 010402.
+LIMITATION STATED: arXiv search indexes title and abstract, not full text,
+and export.arxiv.org was blocked by this session's network policy (HTTP
+403), so the API was unavailable and only the web search UI was used. A
+superselection-based rebuttal buried in some paper's body would not have
+been found. This absence is weak evidence and is not load-bearing for the
+verdict, which rests on the primary sources.
+
+NOT ASKED FOR, FOUND ANYWAY.
+(i) THE CLAIM NAMES THE WRONG SUPERSELECTION RULE. Bartlett, Rudolph &
+Spekkens point out that the relevant restriction for spin-encoded
+entanglement is not U(1) particle number but local SU(2), which bites when
+the parties lack a shared Cartesian frame. Verbatim: "entangled states
+between angular momentum degrees of freedom of different particles will
+yield no real advantage over the two-mode single-electron Fock state in
+situations wherein there is a local SU(2) superselection rule. Such a
+superselection rule will be in force, for instance, if the parties fail to
+share a Cartesian frame for spatial orientations." There may be a live
+claim in that neighbourhood. It is NOT this claim, it is weaker (it is
+explicitly conditional on frame-sharing), and nothing here audits it. Do
+not promote it on the strength of this line.
+(ii) BRS ALSO EXPLAIN WHY THE 2021 CONSTRUCTION LOOKS THE WAY IT DOES.
+Verbatim: "the single-electron two-mode Fock state (|0>_A|1>_B +
+|1>_A|0>_B)/sqrt(2) has ambiguous entanglement properties under this
+restriction ... For this reason, most proposals for creating bi-partite
+entangled states make use of spin or orbital angular momentum degrees of
+freedom of multiple particles". Encoding in spin/path at fixed local
+number is the STANDARD way of dodging particle-number SSR. The 2021 paper
+is on the already-dodged side of that line by construction. The claim
+attacks a mechanism the field routinely designs out, and that this
+particular paper designed out.
+(iii) The violation structure corroborates the R-00 round finding, item 3
+in that autopsy, independently. Appendix E computes C_{s1a2|s2b2} (Alice
+spin vs Bob spin) and C_{s1a2|s2b1} (Alice spin vs Bob path), i.e. the
+Type II case B = C of the paper's own Eq. (3). The two "sharers" are two
+degrees of freedom of Bob's single particle. There is no third spatially
+separated party for any resource to be extracted BY, independent of
+whether it could be extracted AT ALL.
+(iv) The 2021 paper states the monogamy-respecting case itself, verbatim:
+"The entanglement measures which are monogamous for distinguishable
+particles are also so for systems of indistinguishable particles, where A,
+B, and C are distinct spatial locations [22, 24, 72] with one particle
+each." Same exclusion as recorded in the R-00 autopsy, item 4.
+(v) Li, Gessner, Li & Smerzi, Phys. Rev. Lett. 120, 050404 (2018) was
+verified only INDIRECTLY: the DOI-bearing citation appears in the abstract
+of arXiv:2101.10089 by the same authors. I did not locate its own arXiv
+record. The circuit I relied on is reproduced in full in the 2021 paper's
+Appendix D, Eq. (25), so the argument does not depend on that record.
+
+ON THE "UNAUDITED" ESCAPE THE CARD RESERVED: it does not apply. The card
+required computing accessible entanglement, which I also cannot do. I did
+not need to. Wiseman & Vaccaro's E_P reduces to E_M by an IDENTITY on any
+state of definite local particle number, and the paper states in its own
+words that its state has exactly one particle per region. No entanglement
+measure was computed by me, and none is needed. Settled from primary
+sources. Promoting this to Unaudited would be the wrong call.
+
+NOTHING SURVIVED THIS ROUND'S R-02.
+
+--- R-02 VERDICT, MY OWN RECORD (2026-12-21) ---
+Verdict accepted: Killed(vacuous). NOT by the route I predicted.
+
+SEALED PREDICTION, from GEN-03: I expected "known rediscovery" against
+Wiseman & Vaccaro 2003. WRONG. The claim is not a rediscovery of WV, it is
+a MISAPPLICATION of WV. My prior-art prediction landed as a real but
+secondary hit. The kill came from my own self-attack #3 - the one I
+flagged as most likely and said I could not check. Flagging it was right;
+being unable to check it was the whole reason an adversary is mandatory.
+
+CENTRAL CLAIM VERIFIED BY ME, INDEPENDENTLY. I downloaded arXiv
+2102.00780v1 myself (492,864 bytes, pdftotext to 51,175 bytes, held at
+/tmp/claude-0/s/580735160590/scratchpad/verify02/) rather than trust the
+adversary's copy. Line 280, verbatim:
+  "Next we show maximal violation of MoE through squared concurrence
+   measure as follows. First, we apply a projector Pi_{s1 s2} on |Psi(2)>
+   as in [12, 85], so that Alice and Bob have exactly one particle each"
+Line 917, verbatim:
+  "one gets the distributed resource state where each localized region s1
+   and s2 have exactly one particle as"
+CONFIRMED.
+
+WHY THIS KILLS R-02: the MoE violation is not computed on the circuit
+output. It is computed AFTER projecting onto exactly one particle per
+location. Local particle number is therefore definite and equal to 1 on
+each side, so there is no coherence between distinct local number sectors
+for a U(1) particle-number superselection rule to forbid. The mechanism
+R-02 blames is absent from the target. The card's own kill condition (a)
+is met, and met maximally. WV's E_P = sum_n P_n E_M reduces to a single
+term with P_1 = 1, so E_P = E_M exactly: the measure-swap the card
+proposed as its own OBSERVABLE is a null operation on these states. That
+is vacuity in the strict /falsify sense - the test could not have returned
+an answer I did not put there.
+
+ADVERSARY YIELD I DID NOT PLANT:
+1. WV's Table I holds the counterexample as two adjacent rows. |01,10> +
+   |10,01> has E_M = 1, E_P = 1 (one particle per party over two local
+   modes - FULL accessible entanglement). |11,00> + |00,11> has E_M = 1,
+   E_P = 0 (same mode entanglement, carried by local number fluctuation).
+   I predicted row 2; the paper is structurally row 1. The 2003 paper
+   contains the refutation of my 2026 claim as a table entry.
+2. MY CLAIM NAMES THE WRONG SUPERSELECTION RULE. BRS (Rev. Mod. Phys. 79,
+   555) say the restriction biting on spin-encoded entanglement is local
+   SU(2), in force when parties lack a shared Cartesian frame, not U(1)
+   particle number. There may be a live question there. It is weaker
+   (explicitly conditional on frame-sharing), NOTHING here audits it, and
+   it must not be promoted on the strength of one line.
+3. Encoding in spin/path at fixed local number is the STANDARD way the
+   field dodges particle-number SSR. The paper is on the already-dodged
+   side of that line by construction. I attacked a mechanism the field
+   routinely designs out.
+4. The escape I would have reached for is closed: the pre-projection state
+   does have indefinite local number, but Pi_{s1s2} is a local
+   particle-number measurement, which is exactly the operation WV permit
+   and build their derivation on. Every step is SSR-compliant.
+5. Independent corroboration of R-00 autopsy items 3 and 4, from Appendix
+   E: the two "sharers" are two DoFs of Bob's single particle (Type II,
+   B = C), and the paper itself states monogamy holds for indistinguishable
+   particles when A, B, C are distinct spatial locations with one particle
+   each - the QKD geometry.
+
+CORRECTIONS THE ADVERSARY MADE TO MY CARD:
+- WV's title carries a leading article: "The entanglement of
+  indistinguishable particles shared between two parties". My card dropped
+  it. Identifiers quant-ph/0210002 and PRL 91, 097902 (2003) verified.
+- BRS is quant-ph/0610030, Rev. Mod. Phys. 79, 555 (2007). Verified. A
+  shared U(1) frame DOES lift the restriction, verbatim: "it would appear
+  that all such superselection rules may be lifted in practice ... there
+  is nothing in principle preventing their construction." That meets kill
+  condition (b) independently and would support Killed(inconsistent). It
+  is recorded as a SECOND, WEAKER kill: it only matters if the restriction
+  bound in the first place, and it did not.
+
+LIMITATIONS THE ADVERSARY DECLARED, recorded as stated:
+- export.arxiv.org returned HTTP 403 under this session's network policy,
+  so only the web UI was available, and arXiv search indexes title and
+  abstract only. A rebuttal buried in a paper's body would not have been
+  found. The prior-art absence is weak evidence and is NOT load-bearing.
+- Li, Gessner, Li & Smerzi, PRL 120, 050404 (2018) was verified only
+  INDIRECTLY, via the DOI-bearing citation in arXiv:2101.10089. Its own
+  arXiv record was not located. The argument does not depend on it; the
+  circuit is reproduced in the 2021 paper's Appendix D, Eq. (25).
+
+PROCESS NOTE: the adversary explicitly declined the "Unaudited" exit I had
+pre-committed to, and was right to. No entanglement measure needed
+computing: WV's measure reduces to mode entanglement by an IDENTITY on any
+state of definite local particle number, and the paper states its state has
+one particle per region. The constraint I declared was real but did not
+bind here. Declaring it did not cost the round; it would have cost me a
+false "Survived" had the adversary reasoned less carefully.
