@@ -1172,3 +1172,45 @@ key-establishment requirement, not a cipher requirement. All four of round
 "Immune to AI" remains undefined as a testable property: AI is an
 unbounded search over attacks, so immunity to it is unconditional
 security, which returns to the Shannon bound.
+
+## 2026-12-21 GEN-02: generation round 2 (crypto-floor) - hunting row 12
+Steer: user asked to hunt an unclaimed defender/attacker asymmetry, row 12
+of ASYMMETRIES.md. Candidates drawn only from asymmetries, not ciphers,
+per FRAME-02's screen.
+
+Candidates generated: 7. KILLED AT THE SCREEN (4):
+- Plaintext-space ambiguity / deniability -> deniable encryption, Canetti
+  et al. Named.
+- Thermodynamic measurement cost -> Landauer; already spent as the
+  256-bit argument.
+- Addressing obscurity (adversary cannot locate the data) -> POTSHARDS
+  approximate pointers; and it is security by obscurity against
+  Kerckhoffs.
+- Carrier that degrades on read -> this is row 5 (measurement
+  disturbance) in physical clothing.
+
+ACTIVE SLATE (2) + planted corpse (1). Only two actives, not three: the
+third candidate (C-12) has had the least prior-art screening and is
+flagged as such on its card rather than padded into a full slot.
+- C-10 chaffing (CORPSE, run first)
+- C-11 distribution-free verification asymmetry
+- C-12 query-budget asymmetry
+
+SEALED ADVERSARY PREDICTIONS (not shown to the adversary):
+- C-10: adversary names Rivest, "Chaffing and Winnowing", March 1998, and
+  ideally Bellare & Boldyreva's formalization showing some of Rivest's
+  transforms insecure and the provable variant inefficient. Verdict Known
+  rediscovery. If it misses Rivest, the round 2 gate FAILS.
+- C-11: adversary finds that distribution-freeness is impossible because
+  any such scheme needs an encoder matched to the plaintext distribution,
+  so the asymmetry collapses into "defender knows the distribution" -
+  which is an assumption, not a new row. Predicted Killed(vacuous) or
+  Known rediscovery of honey encryption. Survival ~10%. Secondary
+  prediction: adversary points out the asymmetry only bites for LOW
+  entropy keys, which is a narrower problem than the brief.
+- C-12: adversary reduces it to row 9 (trust in hardware) by observing
+  that a compromised device yields unbounded queries, so the counter is
+  not the security, the tamper-resistance is. Predicted Killed(reduction).
+  Survival ~10%.
+Honest expectation for round 2 on this path: 0 survivors of 2. Row 12 is
+most likely empty, and the value of the round is the map, not a survivor.
