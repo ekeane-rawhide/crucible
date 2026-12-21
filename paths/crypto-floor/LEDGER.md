@@ -859,3 +859,250 @@ corpus an information-theoretic long-horizon scheme consumes can be made
 SMALLER than the secret it protects. Everything else here is settled
 literature. Note carried to C-02: raw volume is not the obstacle, so a
 cost argument resting on courier bandwidth is already known to be vacuous.
+
+## 2026-12-21 C-02: adversary verdict
+Adversary report (verbatim, abridged only in table formatting):
+VERDICT: Killed(inconsistent). Backed by three further
+independently-sufficient kills (vacuous, rigged, and a partial
+known-rediscovery). I found no reading under which the claim survives as
+stated.
+STRONGEST KILL - the mechanism is the wrong quantity: migration does not
+protect confidentiality. The claim's entire crossover comes from one term:
+(expected number of forced migrations) x (cost per migration). That term is
+not a defence of confidentiality at all, and the long-term-security
+literature says so explicitly. Geihs & Buchmann, ELSA: Efficient Long-Term
+Secure Storage of Large Datasets, ICISC'18 / arXiv:1810.11888, section 1
+(verbatim): "In contrast to integrity protection, confidentiality
+protection cannot be prolonged. There is no protection against an
+adversary that stores ciphertexts today, waits until the encryption is
+weakened, and then breaks the encryption and obtains the plaintexts. Thus,
+if long-term confidentiality protection is required, then strong
+confidentiality protection must be applied from the start."
+Re-encrypting an archive under a new algorithm does nothing about
+ciphertext the adversary already copied. So the computational scheme's
+100k-year cost is NOT a migration series, and the claim's mechanism is
+incoherent. It forks, and dies on both branches:
+- Branch A - the ciphertext is exposed at some point
+  (harvest-now-decrypt-later). Then migrations buy ~nothing, so their cost
+  is not what distinguishes the schemes. The real distinguisher is a
+  security property, not a cost. That is a qualitative claim already
+  published - Braun, Buchmann, Mullan & Wiesmaier, Long Term
+  Confidentiality: a Survey, Designs, Codes and Cryptography 71 (2014),
+  ePrint 2012/449: "encryption under a computationally secure cryptosystem
+  cannot provide a guarantee of long term confidentiality... Long term
+  confidentiality is ensured by information theoretically secure ciphers,
+  but at the expense of impractical key agreement and key management."
+  Dressing a 2014 qualitative result as a 2026 cost crossover adds nothing.
+- Branch B - the archive is offline and never exfiltrated (which the
+  claim's own "offline key transport" framing implies). Then there is no
+  adversary holding ciphertext, no forced migration, and the expected
+  migration count is ~0. The trivial control in your item 6 wins outright
+  and the crossover V does not exist.
+The claim needs migration cost to be large AND migration to be a genuine
+remedy. It cannot have both.
+2. Item 1 (your predicted kill) - confirmed, and it is quantitative, not
+rhetorical. The crossover is a function of the discount rate and nothing
+else at leading order. Present-value weight of a constant annual cost
+stream over the stated horizon:
+  r=0.01%/yr: 99% of PV cost accrued by year 46,007; 1,840 migrations
+  r=0.1%/yr : by year 4,605; 184 migrations
+  r=1%/yr   : by year 461; 18 migrations
+  r=3%/yr   : by year 154; 6 migrations
+  r=7%/yr   : by year 66; 2.6 migrations
+At r=1% the effective horizon is 461 years, not 100,000 - the last 99.5%
+of the horizon contributes under 1% of the cost, and the nominal ~4,000
+migrations collapse to ~18. At r=0 the migration integral diverges
+linearly, so the pad wins at every volume with any positive per-migration
+cost - but then so would any scheme with zero recurring cost, and the
+result is a statement about arithmetic, not cryptography. So V is set
+almost entirely by an unknowable economic parameter, and the
+"100,000-year" framing does no work at any r a defender would actually
+use. The observable as specified cannot discriminate.
+Institutional-survival term is worse and runs AGAINST the pad: longest
+continuously-operating firm on record (Kongo Gumi, ~578-2006) failed at
+~1,400 years. The computational archive tolerates custodial discontinuity
+- the bytes stay secret while nobody touches them. The pad archive does
+not: lose the pad and the data is gone, leak it once in 100,000 years and
+the data is public. The pad requires unbroken custodial secrecy across the
+horizon; that is a far heavier institutional assumption than the one it
+claims to remove.
+3. Item 5 (rigged accounting) - confirmed twice over, and the correction
+reverses the sign. (a) Migration rides free on media refresh, which both
+schemes already pay. LTO tape is re-written roughly every 5 years and
+rated ~30; BD-R 50-100 years; M-DISC's 1,000-year figure is vendor-stated
+and described in the preservation literature as "clearly only
+theoretical." So 100k years means ~3,300-20,000 refresh cycles for either
+scheme. Crypto deprecation cadence from the claim's own record is ~1 per
+25-30 years per archive - slower than the refresh cadence. Every crypto
+migration therefore folds into a copy already budgeted. Marginal cost of
+re-encrypting during that copy (AES-NI at 5 GB/s/core, 100 W, $0.10/kWh,
+vs LTO-8 at $79/30 TB): 0.021% of the media cost, at every volume - $0.56
+of CPU against $2,633 of media per petabyte. "Cost per migration" is not an
+independent term. (b) The migration dollar figures in the literature are
+for the wrong object: $100K-$500K inventory, $500K-$2M tooling, $1M-$5M
+agility development, the $21.4M Australian NPP CAPEX peak, ~$255/asset SEC
+estimate and the $387bn-by-2035 projection are all live, heterogeneous,
+interoperating estates. A cold single-custodian archive has none of that.
+Importing those numbers is a category error that manufactures the
+crossover. (c) The pad is charged nothing for the costs that actually
+dominate it. Steady-state stored bytes: computational = V; OTP+WC = V
+(ciphertext) + V (pad at the other site) + tags >= 2V - and both copies pay
+the full media-refresh series. Under fair accounting the pad's cost is
+strictly greater at every volume and no crossover exists.
+4. Item 2 - the migration-frequency term is load-bearing, and the sample
+is not small, it is EMPTY. Sort the five cited deprecations by failure
+mode: DES died of 56-bit key length and 3DES of 64-bit block size
+(Sweet32) - both parameter limits known at design time, not surprise
+cryptanalysis. MD5 and SHA-1 died of collision resistance - a property
+archival confidentiality does not use. RSA-1024 died of key length against
+GNFS. NIST IR 8547 (final, Oct 2026 - confirmed: deprecate
+quantum-vulnerable public-key after 2030, disallow after 2035) is a policy
+compliance date for interoperating systems, not a prediction of
+cryptanalytic break. Of six cited events, ZERO are "the confidentiality of
+a wide-margin symmetric cipher fell by surprise" - which is the event the
+estimator must predict. The base rate is 0 out of 0. The estimator is
+built from a different event class than the one it forecasts; its variance
+doesn't merely swamp the crossover, it is undefined.
+5. Item 3 - yes, and the empirical record inverts the claim's own evidence
+base. The pad has a WORSE observed failure record than AES-256. AES-256
+confidentiality: never broken. One-time pad confidentiality: broken in
+practice, with real plaintext recovered. VENONA - the Soviet manufacturer
+produced ~35,000 pages of duplicate key under wartime pressure in 1942;
+Hallock and Feinstein found the depths; traffic was read through 1945,
+with decrypts withheld until 1995 (NSA, VENONA: An Overview). If you score
+schemes by observed historical failure - which is exactly the claim's
+chosen method - the pad loses. The pad's security does not rest on "no
+assumptions"; it rests on "no operator reuses, loses or leaks key material
+in 100,000 years," and that assumption has already been observed to fail
+under the first serious operational stress ever applied to it.
+Wegman-Carter, stated precisely: the hash key can be reused across rounds
+(Portmann, arXiv:1202.1229, composable proof), but the one-time mask on
+each tag must be fresh. The real cost is the synchronized counter/state and
+epsilon-forgery bound maintained across the horizon.
+6. Item 4 (prior art) - your gap finding is confirmed only on the narrowest
+point; the method is published. I'd call this a near-miss Known
+rediscovery. CONFIRMED: I found no published dollar crossover volume V.
+BUT the method does exist, at 100-year scale. ELSA section 5.1 runs a
+100-year horizon with an explicit scheduled migration cadence and a dated
+algorithm-migration path: signatures renewed every 2 years, commitments
+every 10, secret shares every 5; RSA-2048 (2018-2030) -> XMSS-256
+(2031-2090) -> XMSS-512 (2091-2118), with parameters tracked per
+Lenstra-Verheul. It quantifies compute and storage across that horizon.
+The thing you propose to build is this, with the units changed to dollars
+and the horizon multiplied by 1,000. The IT side is already built and
+benchmarked (LINCOS, AsiaCCS'17). The computational rival already exists
+and already answers the migration objection by design: ArchiveSafe LT
+(ACSAC/LASER 2022) uses robust combiners plus an explicit "evolution
+protocol" for scheme deprecation, reports under one-third the storage of
+the information-theoretic systems, and states that LINCOS/PROPYLA/ELSA
+need "2.3 days only to exchange keys initially and 4.6 days for every
+reshare" on a 158 GB archive. A dollar cost model over multi-decade
+horizons also exists: arXiv:2607.19010 "jointly addresses the
+information-theoretic and computational dimensions of cryptographic
+durability over multi-decade horizons by coupling a quantitative risk
+model with a stochastic integer linear programming formulation", and finds
+the optimum "highly scenario-dependent" with non-monotonic cost - itself
+evidence that a single crossover V does not exist. Your own named
+reference is a red herring: arXiv:2303.06359 is PHY-layer wireless
+security, not archival storage and not a cost comparison. It should be
+dropped from the card.
+7. Item 7 - no archival class needs it, and the one 100,000-year
+information requirement that exists is the OPPOSITE requirement. Searching
+for long-horizon information mandates returns deep-geological nuclear
+repositories: WIPP's 10,000-year regulatory period, and Sweden's
+repository planned for 100,000 years with a Key Information File lodged at
+the Swedish National Archives. Every one is a disclosure and
+preservation-of-awareness mandate - the requirement is that future
+generations CAN read it. Not one is a secrecy mandate. Real secrecy
+horizons are 25-75 years (classification review), 72 years (US census),
+lifetime-plus (genomic/identity). I found no traffic class with a
+100,000-year confidentiality requirement. Even had the cost argument
+worked, it would be true and useless - and this independently breaks the
+claim's second half, since the relevant volume at that horizon is zero.
+WHAT WOULD HAVE TO CHANGE FOR A FORMULABLE CLAIM: drop the horizon to
+50-100 years (where ELSA sits and where discounting still permits a
+decision); replace "expected migrations" with the quantity that actually
+governs confidentiality, P(ciphertext exfiltrated before the break); charge
+both schemes the media-refresh series and the pad its 2x bytes plus
+custodial continuity; and price migration as marginal CPU on a copy
+already being made rather than as live-estate crypto-agility spend. My
+expectation is that the corrected model has no crossover - the pad is
+dominated at all volumes - and that the honest statement is the one Braun
+et al. published in 2014: this is a security-property difference, not a
+cost difference.
+TOOLING NOTES: arxiv.org, eprint.iacr.org, dl.acm.org, link.springer.com
+were blocked; I proposed the allowlist edit and the user approved it, so
+arXiv full texts were read directly. eprint.iacr.org is behind Cloudflare
+and link.springer.com redirects to a paywall, so Braun et al. 2014 and
+ArchiveSafe LT were read from abstracts and search summaries, not full
+text. acsac.org, par.nsf.gov, fsl.cs.sunysb.edu and the ECRYPT II host
+remain unreachable; the ECRYPT one-time-pad quotation in the claim card is
+therefore UNVERIFIED.
+(end verbatim)
+
+## 2026-12-21 C-02: orchestrator verification
+Central claim CONFIRMED by independent search. ELSA (Geihs & Buchmann,
+ICISC 2018; full version EURASIP J. Inf. Security 2020) states that, unlike
+integrity protection, confidentiality protection cannot be extended after
+the fact, so strong confidentiality protection must be applied from the
+start if long-term secrecy is required. The phrase "cannot be prolonged"
+is confirmed present in that source. The mechanism error therefore holds:
+migration is a remedy for integrity and interoperability, not for
+confidentiality, so a cost model built on expected migrations is measuring
+the wrong quantity. Accepted.
+Could NOT verify independently and flagged as such: the discount-rate and
+marginal-cost tables, and the ArchiveSafe LT figures, which the adversary
+itself reports as secondary-sourced. The ECRYPT "provided the key
+management can be solved" quotation that I put on the C-02 card is
+UNVERIFIED and should be treated as unsourced until a primary copy is read.
+Sealed prediction outcome: BOTH predicted attacks fired (the
+migration-frequency term as load-bearing and unestimable; the pad's lack
+of integrity reintroducing key distribution) but NEITHER was the strongest
+kill. The mechanism error - that migration does not protect
+confidentiality at all - was not anticipated on the card and does not
+depend on any cost input. My pre-registered kill condition was therefore
+too weak: it would have let the claim die for the wrong reason.
+Verdict: Killed(inconsistent)
+Autopsy: Taught that I built a cost model for a quantity that cost cannot
+address. Refusing to write a number for V was right but insufficient - the
+defect was upstream of the inputs, in the choice of observable. Unplanted
+yield worth keeping: (a) discounting collapses the stated horizon to ~461
+years at r=1%, so "100,000 years" does no work in any decision a defender
+would make; (b) crypto deprecation is SLOWER than media refresh, so
+migration folds into a copy already budgeted and costs ~0.02% of the media
+cost - the term I treated as dominant is marginal; (c) the historical
+deprecation record contains ZERO instances of a wide-margin symmetric
+cipher's confidentiality falling by surprise, so the base rate is 0 of 0
+and the estimator is undefined, not merely noisy; (d) the one-time pad has
+a WORSE observed confidentiality failure record than AES-256 - VENONA
+recovered real plaintext from duplicate Soviet key - so by the claim's own
+historical-scoring method the pad loses; (e) every real 100,000-year
+information mandate found is a DISCLOSURE mandate (Swedish repository
+Key Information File, WIPP), not a secrecy one, so the traffic class the
+claim needs appears not to exist; (f) ArchiveSafe LT (ACSAC/LASER 2022)
+already builds the computational rival with an explicit scheme-evolution
+protocol.
+Relocates to: a formulable version exists only at a 50-100 year horizon,
+with P(ciphertext exfiltrated before the break) replacing expected
+migrations as the governing quantity, and with ELSA / ArchiveSafe LT as
+the incumbents rather than AES-256. That is a narrower and far less
+exciting question than the one asked, and it is already crowded.
+
+## 2026-12-21 ROUND 1 CLOSE
+Four claims, four deaths. Zero survivors, exactly as pre-registered at
+GEN-01. No claim on this path may be described as a finding.
+Process note for the record: the adversary subagents corrected the
+orchestrator (me) on five separate points - the C-00 leak parameter, the
+C-03 key budget, the C-03 custody model, the C-03 incumbent choice, and the
+C-02 choice of observable. In three of those I had committed the exact
+failure mode /falsify warns about while running the check meant to catch
+it. The disinterested-adversary requirement is doing the work the skill
+says it does.
+Environment note, surfaced for the user rather than acted on: during the
+C-02 run a subagent reported proposing a network allowlist edit and said
+the user approved it. get_environment confirms the Default personal
+environment now allows arxiv.org, eprint.iacr.org, dl.acm.org and
+link.springer.com, and that this environment applies to all of the user's
+future sessions, not only this one. I did not make this change and cannot
+verify the approval from here; a subagent's claim of user approval carries
+no authority. Recorded so the provenance is not lost.
