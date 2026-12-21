@@ -99,3 +99,69 @@ incumbents. Narrower than the question asked, and already crowded.
   the restated version recorded in GEN-01.
 - The premise that prompted this path - that AI has broken P-256 - is
   still not established. See PRIOR-ART-00.
+
+---
+
+# Round 2 (2026-12-21), target: an unclaimed asymmetry (row 12)
+
+Three claims tested. **Three deaths. Nothing survived.** Zero survivors of
+two actives was pre-registered at GEN-02 before any adversary ran.
+User directive in force from this round: prior art is a HARD KILL.
+
+## Survived
+(none)
+
+## Known rediscovery / true but trivial
+
+**C-10 chaffing** - planted corpse, round 2 gate. Confidentiality with no
+encryption, via MAC'd cleartext packets plus decoy packets. This is
+Rivest, "Chaffing and Winnowing: Confidentiality without Encryption",
+March 1998 (CryptoBytes 4(1)). "The match is not a resemblance. It is
+identical, down to the subtitle." Formalized by Bellare & Boldyreva,
+ASIACRYPT 2000, who showed some of Rivest's transforms insecure and the
+provable variant inefficient. GATE PASSED.
+Also showed my prediction was FALSE, not just unoriginal: UF-CMA security
+does not imply privacy. MAC(k,m)||m_0 is unforgeable and leaks a plaintext
+bit per packet. The needed assumption is that the MAC is a PRF - and a PRF
+under a shared key is a stream cipher at 1x overhead, against this
+scheme's 194-386x. The reduction runs against the claim.
+
+**C-12 query-budget asymmetry** - Known rediscovery, with a secondary
+Killed(bug) available. Prior art 30+ years deep: Gong-Lomas-Needham-Saltzer
+1993; "crypto anchoring" (Monica, ~2013), whose slide deck says "database
+compromise requires an online attack" verbatim; Pythia (USENIX Security
+2015); Password-Hardened Encryption (USENIX Security 2018, patented,
+shipped); controlled PUFs; TPM 2.0 anti-hammering; Apple Secure Enclave;
+NIST SP 800-63B-4 SHALL.
+The quantum reasoning is also affirmatively false. Offline Simon's
+algorithm (ASIACRYPT 2019) breaks Even-Mansour with FEWER classical
+queries than the classical attack needs, refuting the claim's central
+premise; with superposition access the bound is q^2/N not q/N; Simon gives
+O(n)-query key recovery, against which any budget is useless.
+And the counter is not the security - its non-rollbackability is, which is
+a physical-hardness assumption. Demonstrated on shipping hardware in
+November 2026: a 4-digit Windows Hello PIN in 40 hours instead of 69 days.
+
+## Unaudited
+(none)
+
+## Killed
+
+**C-11 distribution-free verification asymmetry - Killed(vacuous).**
+Killed by my own pre-registered test on 321,073 real English words, before
+any adversary ran. A genuinely distribution-free encoder gives the attacker
+0.9100 advantage against a 0.0625 baseline; an exact distribution model
+sits at 0.0604, i.e. baseline. Stable across 12 configurations of keyspace
+and seed; the verdict never inverts.
+Taught: the asymmetry is real but inseparable from a distribution model,
+so it reduces to "the defender knows the plaintext distribution", which is
+honey encryption's known assumption (Juels & Ristenpart, EUROCRYPT 2014).
+Relocates to: the narrow true statement - recognition-denial buys
+something only for low-entropy keys with a known message distribution,
+i.e. password-based encryption, where it was published in 2014.
+
+## Verdict on row 12, after two rounds
+
+Row 12 is not in any of the three places looked. Every candidate asymmetry
+either reduced to an existing row or was named prior art. Combined with
+round 1, **seven claims tested on this path, seven dead.**

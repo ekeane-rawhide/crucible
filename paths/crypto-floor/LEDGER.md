@@ -1353,3 +1353,124 @@ Relocates to: the one axis not covered elsewhere is confidentiality
 supplied by a non-keyholder, e.g. an ISP adding chaff without coordination.
 Prior art, so dead under the user's hard-kill directive, but it is the
 only part of this area that AES-GCM genuinely cannot do.
+
+## 2026-12-21 C-12: adversary verdict
+Adversary report (verbatim, key passages):
+VERDICT: Known rediscovery. Secondary independent kill also available:
+Killed(bug) - the quantum-immunity reasoning is affirmatively false, not
+merely unoriginal. Prior art is the designated hard kill, so that is the
+verdict of record.
+"Nothing in the claim is novel. Every element - the asymmetry, the
+mechanism, the q/N prediction, the restriction to low-entropy secrets,
+even the sentence 'database compromise requires an online attack' - is
+published, named, peer-reviewed and deployed, in some cases for 30+ years.
+The claim's own STRONGEST INCUMBENT field concedes this and then proceeds
+anyway."
+PRIOR ART, verbatim and by name:
+1. Diogo Monica (Square, ~2013), "crypto anchoring": route all decryption
+   through an HSM-backed service so stolen data is useless outside the
+   perimeter. His Bletchley slide deck states the property as "database
+   compromise requires an online attack" - the claim under review, word for
+   word, a decade earlier.
+2. Pythia - Everspaugh, Chatterjee, Scott, Juels, Ristenpart, "The Pythia
+   PRF Service", USENIX Security 2015, pp. 547-562 (ePrint 2015/644): "an
+   attacker must query the PRF service from a compromised server for each
+   password guess. Such online cracking attempts can be monitored for
+   anomalous volumes or patterns of access and throttled as needed." The
+   paper's central design tension IS rate-limiting: a full OPRF would hide
+   the tweak, so they invented partial obliviousness specifically so that
+   the counter can be enforced.
+3. Password-Hardened Encryption - Lai, Egger, Reinert, Chow, Maffei,
+   Schroder, "Simple Password-Hardened Encryption Services", USENIX
+   Security 2018, pp. 1405-1421. Extends Pythia from hashes to encrypted
+   user data with an explicit rate-limiter party; "offline brute-force
+   attacks are no longer possible". Patented (US11323248B2), shipped
+   commercially. Successor: OPAL (UMD).
+4. Gong, Lomas, Needham, Saltzer, "Protecting Poorly Chosen Secrets from
+   Guessing Attacks", IEEE JSAC 11(5):648-656, 1993 - the canonical
+   statement that the defender's job is to force guessing ONLINE where it
+   can be counted. Companion: Lomas, Gong, Saltzer, Needham (SOSP 1989);
+   Bellovin-Merritt EKE (IEEE S&P 1992).
+5. Controlled PUFs - Gassend, Clarke, van Dijk, Devadas: a PUF "combined
+   with a control logic limiting the ways in which the PUF can be
+   evaluated". Plus the MIT "PUF lockdown" line.
+6. Deployed and mandated: TPM 2.0 dictionary-attack (anti-hammering)
+   protection; Apple Secure Enclave passcode escalation; NIST SP
+   800-63B-4 section 3.2.2 SHALL: "Verifiers SHALL implement a
+   rate-limiting mechanism that effectively limits the number of failed
+   authentication attempts."
+"Novel content: none... The only arguably new thing is the rhetoric
+('security rests on a counter, not a hardness assumption'), and that
+rhetoric is false."
+DOES IT REDUCE TO TRUST IN HARDWARE? Yes, and fatally. "The counter is not
+the security; the unforgeability and non-rollbackability of the counter
+is, and that is a physical-hardness assumption, not an absence of
+assumptions." Freshly demonstrated: Werling, Finder, Jacob, Prein,
+Kuhnapfel, Seifert, "Hello Again: Exploiting Replay Protected Monotonic
+Counters to Brute-Force Windows Hello PINs" (arXiv 2611.18126, Nov 2026) -
+low-cost SPI interposer against shipping x86 fTPMs; Winbond flash (>25% NOR
+market share) leaks its RPMC HMAC key under voltage glitching, enabling
+arbitrary counter forgery; AMD's NV controller does not verify RPMC
+increments. End-to-end: a 4-digit Windows Hello PIN in 40 HOURS instead of
+69 days, and BitLocker TPM+PIN with a default 6-digit PIN in 20 DAYS
+instead of 19 years. See also ROTE (Matetic et al., USENIX Security 2017)
+for the general rollback problem. "The claim trades a well-studied
+assumption for a badly-studied one and calls it an improvement."
+DATA AT REST: no. PHE shows you can get at-rest confidentiality this way,
+but only by making the data undecryptable without a live third party -
+"precisely the opposite of archival: it converts a durability-only problem
+into a liveness problem whose failure mode is total, irreversible data
+loss." "If the prior path has twice landed on the archival case, this claim
+is irrelevant to it, by construction, not by accident."
+THE QUANTUM REASONING IS WRONG, independently of prior art. Two concrete
+failures: (1) "Quantum and AI advantages are advantages in COMPUTATION PER
+QUERY" is simply false. Bonnetain, Hosoyamada, Naya-Plasencia, Sasaki,
+Schrottenloher, "Quantum Attacks without Superposition Queries: the
+Offline Simon's Algorithm", ASIACRYPT 2019 (arXiv 2002.12439) breaks
+Even-Mansour "in quantum time O~(2^{n/3}), with O(2^{n/3}) CLASSICAL
+queries", against ~2^{n/2} classically. A quantum attacker can need
+asymptotically FEWER queries than a classical one. (2) With quantum oracle
+access, q Grover iterations give success ~ (2q+1)^2/N, i.e. q^2/N - "a
+quadratic improvement on the claim's predicted q/N, so the prediction is
+flatly wrong in the Q2 model". Worse, Simon's algorithm gives key recovery
+in O(n) queries against Even-Mansour and 3-round Feistel
+(Kuwakado-Morii; Kaplan, Leurent, Leverrier, Naya-Plasencia, CRYPTO 2016,
+arXiv 1602.05973) - "a query budget of 10^6 is useless against an
+O(n)-query attack."
+AXES WHERE IT BEATS AES-256: real, but all previously claimed -
+crypto-shredding / instant revocation, DETECTABILITY (online guessing is
+observable and attributable, offline guessing is silent - Pythia's explicit
+selling point), usability for low-entropy human secrets, and compromise
+recovery via key rotation. "each is an advertised feature of the 2015/2018
+papers and of every commercial HSM/KMS product."
+WHAT WOULD HAVE TO CHANGE: "(i) a counter whose integrity does NOT rest on
+physical tamper-resistance... (ii) a query-budget scheme with a proof in
+the Q2 (superposition-query) model... or (iii) an at-rest construction that
+survives the counterparty's permanent disappearance. None of (i)-(iii) is
+present in the claim."
+(end verbatim extract)
+Verdict: Known rediscovery
+Sealed prediction outcome: MATCHED on the reduction-to-hardware disjunct.
+GEN-02 predicted the adversary would reduce it to row 9 by observing that
+a compromised device yields unbounded queries, so the counter is not the
+security, the tamper-resistance is. That fired, and was backed by a
+November 2026 paper demonstrating it on shipping hardware. The prior-art
+depth (1993, 2013, 2015, 2018, plus TPM/Apple/NIST) exceeded what I
+predicted; my card named only three suspects.
+Autopsy: Taught that row 12 is not here either. The "counter not
+assumption" framing is false: a monotonic counter IS a hardness assumption,
+and a worse-studied one than factoring - 40 hours instead of 69 days on
+real hardware. Unplanted yield: (a) quantum attacks can need FEWER
+classical queries, not more, which refutes the claim's central premise
+outright (offline Simon, ASIACRYPT 2019); (b) in the superposition-query
+model the bound is q^2/N, not q/N, so even my arithmetic was wrong in the
+model that matters; (c) the one real advantage in this area is
+DETECTABILITY - online guessing is observable, offline guessing is silent -
+and that is Pythia's stated selling point, not mine; (d) this approach is
+structurally irrelevant to data at rest, which is where this path has
+landed twice, because it converts a durability problem into a liveness
+problem with total-loss failure.
+Relocates to: the three gaps the adversary named, of which only (iii) - an
+at-rest construction surviving the counterparty's permanent disappearance -
+is on this path's territory, and it is in direct tension with the whole
+mechanism.
