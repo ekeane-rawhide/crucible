@@ -129,3 +129,217 @@ SEALED ADVERSARY PREDICTIONS (not to be shown to the adversary subagent):
 Honest expectation for this round: 0 survivors out of 3. Stated here in
 advance so that a later "it survived" cannot be read as the round having
 been designed to produce one.
+
+## 2026-12-21 C-00: pre-registration (calibration corpse / adversary gate)
+Prediction: conditional min-entropy per pad bit approaches 1 as
+(beacon volume / adversary storage) exceeds a constant.
+Kill condition: mechanism is named prior art, OR storage bound
+unenforceable, OR honest parties cannot sample identical bits on a lossy
+channel.
+Sealed adversary prediction (written at GEN-01, before the run): adversary
+names the bounded-storage model, Maurer 1992, and at least one of
+Aumann-Ding-Rabin 2002 / Ding-Rabin hyper-encryption, and kills it as
+known rediscovery. If it does not, the gate FAILS.
+
+## 2026-12-21 C-00: adversary verdict
+GATE RESULT: PASSED. Sealed prediction matched on every element. The
+adversary independently named Maurer 1992, Aumann-Ding-Rabin 2002 and
+Ding-Rabin STACS 2002 without being prompted with any of them; the card's
+prior-art section was redacted before handing it over.
+
+Adversary report (verbatim):
+VERDICT: Known rediscovery
+The proposal is the bounded-storage model (BSM) with hyper-encryption,
+restated without attribution. Not "resembles" - it is the same
+construction, same adversary model, same marketing term ("everlasting
+security"), same headline claim (short key, long message, information-
+theoretic security).
+STRONGEST KILL - the whole thing is published, down to the vocabulary.
+Ueli Maurer, "Conditionally-Perfect Secrecy and a Provably-Secure
+Randomized Cipher," J. Cryptology 5(1):53-66, 1992 (building on his
+EUROCRYPT'90 work) introduced: a public high-rate random string
+("randomizer") broadcast by a satellite, an adversary with unbounded
+computation but storage smaller than the randomizer, a short shared key
+selecting positions, and the explicit result that a short key secures a
+very long plaintext, evading Shannon's bound. Every structural element of
+the proposal is in this paper, including the satellite beacon.
+The term and the "key may be revealed later" property are Aumann, Ding &
+Rabin, "Everlasting Security in the Bounded Storage Model," IEEE Trans.
+Inf. Theory 48(6):1668-1680, 2002 (from Aumann-Rabin, CRYPTO'99). Their
+definition is the proposal's verbatim.
+The exact mechanism "share a short key, sample the public string on the
+fly at key-specified positions, XOR into a one-time pad" is Ding & Rabin,
+"Hyper-Encryption and Everlasting Security," STACS 2002, whose abstract
+states the key size as |s| = k*log2|alpha| and proves security under key
+reuse exponential in k.
+Generalized and made optimal by: Cachin & Maurer (CRYPTO'97), first
+unconditional-security proof against memory-bounded adversaries; Lu,
+"Hyper-encryption against Space-Bounded Adversaries from On-Line Strong
+Extractors," CRYPTO 2002 / J. Cryptology 17(1):27-42, 2004 - any strong
+extractor yields everlasting security, which subsumes the XOR-subset
+gadget as one special case; Vadhan, "Constructing Locally Computable
+Extractors and Cryptosystems in the Bounded-Storage Model," CRYPTO 2003 -
+sample-then-extract, with matching lower bounds showing the parameters are
+near-optimal; Dziembowski & Maurer, tight security proofs and optimal
+randomizer efficiency.
+Novel content: none. Not the mechanism, not the adversary model, not the
+term, not the key-length-decoupling claim, not the prediction. The
+XOR-of-secret-subset extractor is specifically the weakest known
+instantiation - Vadhan's lower bounds and Lu's generalization both
+post-date and dominate it.
+REMAINING ATTACKS
+2. Storage bound - not enforceable; and the stated bound is the wrong one.
+No deployed mechanism audits an adversary's disks. Worse, an adversary
+with unbounded computation need not store raw bits - it stores an
+arbitrary compressing function of the stream. That is precisely why the
+literature required nontrivial extractor proofs rather than the obvious
+"it can't have kept my positions" argument the proposal offers. To beat
+1 EB of adversary storage by 2x you must emit 1.6e19 bits - 185 days at
+1 Tbit/s, with both honest parties tuned in continuously. And it is
+one-sided: storage gets cheaper every year, broadcast capacity does not.
+Note also that every real public beacon archives its output - NIST's
+Interoperable Randomness Beacon lists "any past pulse is publicly
+accessible" as a core property, which nullifies the storage assumption
+outright for that instantiation.
+3. Lossy/jittered channel - published, not open, and it costs you. Ding,
+TCC 2005, explicitly studies Maurer's BSM in presence of transmission
+errors. Dowsley, Lacerda & Nascimento handle sources differing by small
+Hamming distance. So: solved, but only for a constant error fraction, and
+at a parameter cost the proposal never budgets. A real satellite/RF link
+with bit-slip or clock jitter gives misalignment, not sparse
+substitutions - index i for Alice is index i+delta for Bob, so the
+agreement failure is total, not a constant fraction.
+4. "No computational assumption" is false - this is the fatal
+inconsistency. Dziembowski & Maurer, "On Generating the Initial Key in the
+Bounded-Storage Model," EUROCRYPT 2004, LNCS 3027:126-137, prove that
+secret key agreement in the BSM is impossible without an initial secret
+key unless Alice and Bob themselves have very high storage - and a
+better-than-quadratic honest/adversary memory gap is impossible. So either
+(a) you pre-share the key out of band, in which case you could equally
+have pre-shared an AES-256 key and skipped the beacon, or (b) you derive
+it from Diffie-Hellman - and the construction now rests on a computational
+assumption. Harnik & Naor, ICALP 2006, then show that in the hybrid BSM,
+everlasting security with low storage requirements cannot be proved by
+black-box reduction - i.e. the escape hatch is itself obstructed.
+5. Prediction is not falsifiable as stated - it is rigged by a free
+parameter. "Exceeds a constant" leaves the constant unquantified, so any
+failure is absorbed by raising it. It is also false as written on the
+proposal's own naive model: with stored fraction gamma and l sampled
+positions per pad bit, the leak probability is gamma^l, which depends on
+l (key length per pad bit), NOT on the volume/storage ratio. At
+gamma=0.99 (ratio 1.01) you get leak 0.92 at l=8 and 0.73 at l=32:
+entropy nowhere near 1. Fix l and push the ratio to any constant >1 and
+entropy still does not approach 1.
+6. Beats the incumbent on nothing deployable. The one genuine advantage -
+everlasting security against future cryptanalysis including quantum - is
+real and is Aumann-Ding-Rabin's, not the proposal's; and against a quantum
+-memory adversary the naive XOR-subset gadget is not automatically safe:
+Gavinsky, Kempe & de Wolf exhibit an extractor classically secure but
+completely insecure against an adversary with comparable quantum storage,
+and security had to be re-established by Koenig & Terhal, "The Bounded
+Storage Model in the Presence of a Quantum Adversary," IEEE Trans. Inf.
+Theory 2008.
+If novelty were granted, it would still die twice more:
+Killed(inconsistent) on axis 4, and Killed(vacuous)/Killed(rigged) on
+axis 5. The recommended live direction is the one the field already moved
+to - Dodis, Quach & Wichs, "Speak Much, Remember Little: Cryptography in
+the Bounded Storage Model, Revisited," EUROCRYPT 2023, pp. 86-116.
+Tooling note: WebFetch could not resolve eprint.iacr.org,
+www.wisdom.weizmann.ac.il, or www.research-collection.ethz.ch - outside
+the session's allowed network domains, so full texts were not read. All
+citations come from search results plus arXiv/Harvard/IACR PDFs surfaced
+in those results. Exact theorem statements in Dziembowski-Maurer 2004,
+Harnik-Naor 2006 and Dodis-Quach-Wichs 2023 are cited from abstracts and
+citing works, not verified against full papers. The prior-art
+identification itself is not in doubt.
+(end verbatim)
+
+Verdict: Known rediscovery
+Autopsy: Taught that the gate works and that the slate's prior-art screen
+is trustworthy for this round. Unplanted yield worth keeping, none of
+which I predicted: (1) the storage bound is the WRONG bound - an
+unbounded-computation adversary stores a compressing function, not raw
+bits, which is why extractor proofs were needed; (2) NIST's own randomness
+beacon publicly archives every past pulse, nullifying the storage
+assumption for any real beacon instantiation; (3) my prediction's
+governing parameter was wrong - leak is gamma^l in the per-bit sample
+count l, not a function of the volume/storage ratio, so the prediction was
+false as written, not merely unoriginal; (4) Dziembowski-Maurer 2004
+proves BSM key agreement impossible without a pre-shared key, so the
+no-computational-assumption claim was self-refuting; (5) quantum storage
+is a separate axis that unbounded computation does not cover.
+Relocates to: the streaming BSM variant of Dodis-Quach-Wichs (EUROCRYPT
+2023), where the adversary's storage may exceed the honest parties' and
+the quadratic-gap barrier does not apply. Also relocates the general
+lesson for C-03: "no computational assumption" claims die at the KEY
+SETUP step, not in the cipher. Check C-03's custodian authentication and
+refresh channel against exactly that failure.
+
+## 2026-12-21 C-00: orchestrator verification of the adversary's central claim
+Per /falsify step 8, the adversary's central claim was checked, not taken
+on trust.
+
+CONFIRMED. Independent search returns Maurer, "Conditionally-Perfect
+Secrecy and a Provably-Secure Randomized Cipher," J. Cryptology 5(1):53-66,
+1992, DOI 10.1007/bf00191321, including the satellite-broadcast
+instantiation and the short-key/long-plaintext evasion of Shannon's bound.
+The primary abstract material also corroborates the adversary's strongest
+technical attack in Maurer's own words: the security "was proved only under
+the unrealistic assumption that the enemy stores actual randomizer bits in
+his memory." That is precisely the adversary's point that an
+unbounded-computation adversary stores a compressing function rather than
+raw bits. Accepted.
+
+CORRECTION TO THE ADVERSARY (it overstated one point). Its attack 5 claims
+the leak probability "depends on l, NOT on the volume/storage ratio". That
+is half right. With stored fraction gamma and l sampled positions per pad
+bit, p_leak = gamma^l, and gamma = storage/volume = 1/ratio, so the ratio
+does enter, through gamma. Computed:
+   ratio 1.01 (gamma 0.9901): leak 9.235e-01 (l=8), 7.273e-01 (l=32)
+   ratio 2.00 (gamma 0.5000): leak 3.906e-03 (l=8), 2.328e-10 (l=32)
+   ratio 10.0 (gamma 0.1000): leak 1.000e-08 (l=8), 1.000e-32 (l=32)
+For any fixed l, leak -> 0 as the ratio grows. So the prediction is not
+false-as-written for the reason given. The correct kill is the adversary's
+other one: the constant is unquantified AND l-dependent, so any failure is
+absorbed by raising it. Verdict label unchanged (Known rediscovery; the
+prior-art kill is independent of this point), but the reason stands
+corrected. Recorded so the correction is not lost: the adversary is not
+authoritative either.
+
+## 2026-12-21 C-03: pre-registration
+Prediction: (i) assumption audit returns zero computational primitives on
+the confidentiality path; (ii) pad consumption n*(L+c) bytes per epoch;
+(iii) no pad reuse across shares or epochs.
+Kill condition: as card C-03 (a)-(e).
+Sealed adversary prediction (from GEN-01): adversary identifies the
+share-refresh step as requiring a PRG unless it consumes fresh pad, OR
+names Herzberg-Jarecki-Krawczyk-Yung 1995 proactive secret sharing.
+Predicted Killed(reduction), ~10% survival.
+
+## 2026-12-21 C-03: orchestrator result (vacuity check, before adversary)
+Test: paths/crypto-floor/tests/c03_vacuity.py - exact posterior
+enumeration over GF(13), k=3, n=5. No sampling; no data generated by the
+claim's own equations. Toggles the mechanism the claim blames (the pad).
+Result (verbatim):
+  ADVERSARY BELOW THRESHOLD (holds j=2 of N=5, K=3)
+    PAD TOGGLED OFF: secrets with nonzero posterior 13 of 13, spread 0.000e+00
+    PAD TOGGLED ON : secrets with nonzero posterior 13 of 13, spread 0.000e+00
+    VERDICT below threshold: posteriors identical? True
+  ADVERSARY AT THRESHOLD (holds j=3 of N=5)
+    PAD TOGGLED OFF: 1 of 13, secret recovered exactly: True
+    PAD TOGGLED ON (adversary lacks pad values, marginalised): 13 of 13,
+      2197 consistent sharings, spread 0.000e+00
+Sweeps run: the pad toggle itself (on/off), and adversary share count
+j = K-1 versus j = K, which are the two regimes that exist.
+Trivial control: threshold sharing alone with no pad at all - and below
+the threshold it MATCHES the full construction exactly.
+Finding: the pad is INERT below the threshold and the sharing is INERT at
+or above it. The two components never both carry load in the same regime,
+so the claim's "composition of three unconditional components" describes a
+disjunction of two mechanisms covering disjoint regimes, not a composition.
+BUG FOUND IN MY OWN TEST, recorded per /falsify step 6: the first run
+reported the secret as recovered even with pads on, because the pad values
+were passed into the posterior function, modelling an adversary who knows
+the key. Fixed by marginalising over unknown pads; the above-threshold
+figure changed from 1-of-13 to 13-of-13. The below-threshold inertness
+result is unaffected, since pads-off was already exactly uniform.
