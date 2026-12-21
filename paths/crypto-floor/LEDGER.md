@@ -1278,3 +1278,78 @@ narrow true statement, which is that recognition-denial only buys anything
 where the key is LOW entropy and the message distribution is KNOWN - i.e.
 password-based encryption, which is where Juels and Ristenpart put it in
 2014.
+
+## 2026-12-21 USER DIRECTIVE: prior art is a hard kill
+User instruction, recorded verbatim as policy for all remaining rounds:
+"Keep the prior art gate too, if it already exists, kill it. We want
+something brand new".
+This confirms existing practice rather than changing it - prior art is
+already recorded as "Known rediscovery", which CLAUDE.md forbids
+describing as a finding. Noted consequence, stated honestly rather than
+buried: with novelty as a binding requirement in a field worked
+continuously since 1949, the expected yield per round is near zero, and
+the corpses are the normal output. 7 of 7 claims have died so far across
+both paths. That is the gate working, not the engine failing.
+
+## 2026-12-21 C-10: adversary verdict (round 2 gate)
+GATE RESULT: PASSED. Sealed prediction matched. The adversary named
+Rivest, "Chaffing and Winnowing: Confidentiality without Encryption",
+March 1998 (CryptoBytes, RSA Laboratories, Summer 1998, vol. 4 no. 1),
+and Bellare & Boldyreva, "The Security of Chaffing and Winnowing",
+ASIACRYPT 2000, LNCS 1976:517-530, DOI 10.1007/3-540-44448-3_40 (ePrint
+2000/010), both of which were in the sealed prediction, plus Clayton &
+Danezis, "Chaffinch", Information Hiding 2002, LNCS 2578, which was not.
+Adversary report (verbatim, key passages):
+VERDICT: Known rediscovery. On the merits the security claim as written
+would also be Killed(reduction). But the dominant fact is that the
+construction is a verbatim restatement of a named, published, 28-year-old
+technique. "The match is not a resemblance. It is identical, down to the
+subtitle." Rivest even supplies the proposal's mechanism paragraph:
+distinguishing wheat from chaff "would require him to break the MAC
+algorithm and/or know the secret authentication key used to compute the
+MACs." Novel content of the proposal: none.
+It has been formalized, and formalizing it broke part of it. Rivest's
+simplest (bit-by-bit) scheme is "easily proven secure but is
+inefficient." The efficient AONT-based scheme "can be attacked under
+Rivest's definition of security of an AONT, and even under stronger
+notions does not appear provable." Crucially: "in order to have privacy
+the MAC must be a pseudo-random function" - not merely secure.
+IS THE CLAIM TRUE? No - twice over. (a) UF-CMA security says an adversary
+cannot produce a NEW valid tag; it says nothing about what tags REVEAL.
+Counterexample: MAC'(k,m) = MAC(k,m) || m_0 is UF-CMA-secure by reduction
+yet hands over a plaintext bit per packet; MAC''(k,m) = 0^64 || PRF(k,m)
+is unforgeable but chaff with random tags is separated by inspecting the
+leading 64 bits, advantage ~1. (b) The proposal's packetization is the
+documented failure mode: Rivest explicitly rules it out - if wheat carries
+English and chaff carries random bits, "the adversary will have no
+difficulty in winnowing the wheat from the chaff himself", without
+touching the MAC. That is why Rivest's provable version carries ONE BIT
+per packet. The proposal also drops Rivest's serial numbers and his
+per-serial chaff pairing discipline.
+OVERHEAD of the provably secure variant: two nonces and two tags per bit
+of plaintext. At Rivest's sizes, 194 bits per plaintext bit (~194x); at
+modern parameters ~386x. AES-GCM over the same 1 KB is 1.027x, one pass.
+KEY DISTRIBUTION - nothing gained, and this is fatal. The assumption that
+actually makes it work is that the MAC is a PRF. A PRF under a shared key
+IS a stream cipher, c = m XOR PRF(k, counter), giving IND-CPA at 1x
+overhead. "So the hypothesis needs an assumption that already yields a
+better construction than the one it proposes... the reduction runs the
+wrong way for the claim."
+The only live thread named: confidentiality contributed by a party who
+does NOT hold the key - "the chaffing operation does not require knowledge
+of the MAC key and can even be performed by a third party" - and even that
+is 1998 prior art with a 2002 implementation.
+(end verbatim extract)
+Verdict: Known rediscovery
+Autopsy: Taught that the round 2 gate is sound, so C-12's verdict is
+usable. Unplanted yield: (1) UF-CMA does not imply privacy, with two
+explicit counterexample MACs - my card's prediction ("negligible whenever
+the MAC is secure") was false as written, not merely unoriginal;
+(2) the provable variant costs 194-386x against AES-GCM's 1.027x;
+(3) the rescuing assumption (PRF) independently yields a better scheme, so
+the reduction runs against the claim; (4) Rivest's serial numbers and
+per-serial pairing, which my restatement silently dropped, are load-bearing.
+Relocates to: the one axis not covered elsewhere is confidentiality
+supplied by a non-keyholder, e.g. an ISP adding chaff without coordination.
+Prior art, so dead under the user's hard-kill directive, but it is the
+only part of this area that AES-GCM genuinely cannot do.
