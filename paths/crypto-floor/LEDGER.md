@@ -604,3 +604,258 @@ That is checkable against the paper and is the only thing here worth
 pursuing. It requires reading the full text, which this session cannot
 reach: eprint.iacr.org and arxiv.org do not resolve from this environment.
 Blocked on network access, and recorded as blocked rather than guessed.
+
+## 2026-12-21 C-03: adversary verdict
+NOTE: the adversary subagent again appended its own entry above. Integrity
+checked: 0 deletions, no earlier entry altered. Verbatim record follows,
+per CLAUDE.md.
+
+Adversary report (verbatim, abridged only in table formatting):
+VERDICT: Killed(inconsistent). Repaired, it becomes Known rediscovery of
+LINCOS. Either way it does not survive.
+Fetch caveat up front: every WebFetch in this session failed DNS
+resolution - eprint.iacr.org, arxiv.org, static.aminer.org,
+archive.cps-vo.org, download.hrz.tu-darmstadt.de,
+jis-eurasipjournals.springeropen.com. I read no primary text directly. All
+citations below are from WebSearch result snippets, i.e. secondary-sourced.
+THE SINGLE STRONGEST KILL: the spec contradicts itself three ways and
+cannot be instantiated as written.
+- Item 2: pad material is "generated once and transported offline."
+- Item 4: refresh uses "fresh raw pad material" every epoch, for 10^5
+  epochs.
+- Item 5: no PRG, PRF, XOF or KDF may stretch material - "if one is
+  required to make the scheme work, the claim is dead."
+Pick any two and the third fails. Pads generated once cannot be fresh for
+10^5 epochs unless they are stretched (forbidden) or re-couriered every
+epoch (contradicting "generated once"). This is kill condition (a) landing
+by the spec's own stated rule, with no literature needed.
+Worse, the "generated once" horn also voids item 4's security claim
+independently: pre-positioned pads defeat the mobile adversary that
+proactive refresh exists to stop. If custodian i holds, today, the pad it
+will use in epoch 40,000, then a single compromise of custodian i at any
+time in 100,000 years yields its refresh material for all future epochs.
+Proactive security's whole premise - Ostrovsky & Yung, "How to withstand
+mobile virus attacks," PODC 1991, pp. 51-61; Herzberg, Jarecki, Krawczyk,
+Yung, "Proactive Secret Sharing Or: How to Cope With Perpetual Leakage,"
+CRYPTO '95, LNCS 963 - is that epoch-i knowledge is useless in epoch j.
+Pre-positioning destroys exactly that.
+AND THE REPAIRED VERSION IS ALREADY PUBLISHED, AND ALREADY BUILT. Drop the
+redundant per-custodian pad layer, keep raw pad/QKD material only for the
+resharing channels, and you have, component for component: LINCOS: A
+Storage System Providing Long-Term Integrity, Authenticity, and
+Confidentiality - Braun, Buchmann, Demirel, Fujiwara, Geihs, Moriai,
+Sasaki, Waseda. ASIACCS 2017, DOI 10.1145/3052973.3053043; ePrint
+2016/742. Shamir sharing + proactive secret sharing for long-term archival
+confidentiality, with one-time-pad encryption over quantum key
+distribution providing the information-theoretically private channels
+inside the PSS protocol - the exact component your attack (b) correctly
+identified as necessary. It was implemented on the Tokyo QKD Network.
+Follow-ons close every remaining gap: ELSA (Geihs & Buchmann, ICISC 2018;
+full version EURASIP J. Inf. Security 2020, DOI
+10.1186/s13635-020-00108-9); MULTISS (Prevost, Alibart, Marin, Kaplan,
+2024, ePrint 2024/1915); and POTSHARDS: Secure Long-Term Archival Storage
+Without Encryption (Storer, Greenan, Miller, USENIX ATC 2007; ACM Trans.
+Storage 2009), the ancestor, stating the motivation verbatim: "it is very
+difficult to manage keys and update cryptosystems to provide secrecy
+through encryption over periods of decades... secret splitting does not
+require the same updating as encryption, which is only computationally
+secure."
+Novel parts: zero. Not the sharing (Shamir 1979), not the pad (Shannon
+1949/Vernam), not Wegman-Carter (1981), not proactive refresh (1991/1995),
+not the archival application (POTSHARDS 2007), not the OTP-for-PSS-channels
+trick (LINCOS 2017), not the no-computational-primitive design rule - that
+rule IS the defining premise of this literature. The one thing C-03 does
+that the published systems don't is claim more than they do, and that
+extra claim is false.
+2. THE COMPUTATIONAL PRIMITIVE THAT CANNOT BE REMOVED. Not the entropy
+source, not the field arithmetic. It is the commitment inside the
+refresh's verifiable secret sharing, and it is unremovable by an
+impossibility theorem, not by engineering. Proactive refresh against
+anything but a passive adversary requires VSS so honest custodians can
+reject malformed sub-shares. A commitment cannot be simultaneously
+unconditionally hiding and unconditionally binding (Lo-Chau 1997, Mayers
+1997). So: unconditionally hiding (what confidentiality demands) implies
+computationally binding only - ELSA says this outright, "statistical
+hiding security" - and an unbounded adversary breaks binding, equivocates
+on sub-shares during refresh, and renders the archive unreconstructable.
+Confidentiality survives; the archive does not. Unconditionally binding
+implies computationally hiding implies confidentiality dies. Escape via
+honest-majority + broadcast (Nojoumian's PSS assumes t < n/4) changes the
+threat model from "fewer than k of n" to a corruption bound, i.e. a
+different claim. The published systems are honest about this residual.
+C-03's "NO computational assumption anywhere" is strictly stronger than
+what LINCOS/ELSA claim, and the impossibility theorem says LINCOS/ELSA are
+right and C-03 is wrong.
+Other candidates judged honestly: entropy source as PRG survives as a
+practical, not structural, objection - NIST SP 800-90B makes conditioning
+optional and permits non-vetted conditioners, but every vetted
+conditioning component is cryptographic (HMAC, AES-CMAC, approved hashes,
+Ascon), so any certified full-entropy product silently reintroduces the
+forbidden primitive. Removable in theory, present in every validated
+implementation. Field arithmetic: clean, not a kill. Share addressing: a
+100,000-year index synchronisation problem, where one desync between a
+share and its pad offset is pad reuse, kill condition (e), self-inflicted.
+Custodian authentication across epochs: a key authenticates a key-holder,
+not an institution; across 10^5 years every custodian organisation turns
+over ~10^3-10^4 times and the spec has no succession mechanism, and
+succession is itself a full transfer of secret-bearing material.
+3. THE 100,000-YEAR KEY BUDGET - YOUR ATTACK (b) IS WRONG, AND SO IS KILL
+CONDITION (c). The budget is NOT the binding constraint. Per epoch, with
+pads for confidentiality (n*L), IT-private pairwise channels for the
+zero-sharing sub-shares (n(n-1)*L) and WC keys (n*32 B), the dominant term
+is n^2*L:
+  L=1 TB, n=5, 1 yr epoch, 10^5 epochs: 25 TB/epoch, 2.5 EB total,
+    2.5e6 x archive, 790 kB/s (6.3 Mbit/s) sustained
+  L=1 TB, n=5, 10 yr epoch, 10^4 epochs: 250 PB total, 79 kB/s
+  L=1 GB, n=5, 1 yr epoch: 2.5 PB total, 790 B/s
+  L=1 MB, n=3, 1 yr epoch: 900 GB total, 0.29 B/s
+  L=1 MB, n=3, 100 yr epoch, 10^3 epochs: 9 GB total, 0.003 B/s
+2.5 EB sounds fatal and isn't. Amortised it is 25 TB/year - roughly one
+tape cartridge per year, and 6.3 Mbit/s of true entropy, which commercial
+QRNGs exceed by two to three orders of magnitude. Generation and transport
+volume are feasible. I had expected this to be the kill and it is not; (c)
+does not fire, and your stated belief that "the 100,000-year key budget is
+the binding constraint" does not hold.
+What IS fatal is structural, and scale-free, so it holds even for the 1 MB
+case: pre-positioned, the pad corpus is itself a 2.5 EB (or 9 GB) secret
+that must stay secret and unaltered for up to 100,000 years. The scheme
+reduces "keep 1 TB secret for 100 ky" to "keep 2.5 EB secret for 100 ky" -
+a strictly larger instance of the problem it was built to solve. That is a
+reduction to a harder problem, not a solution. Or couriered per epoch:
+10^5 consecutive successful courier operations, never once missed or
+intercepted, plus 3.3e3 full migrations of the pad corpus across media
+generations (~30-year rated life). The binding constraint is institutional
+continuity, not bandwidth - and no institution in recorded history has
+lasted 1% of the horizon.
+4. WHAT THE THREAT MODEL QUIETLY EXCLUDES. All four of your candidates
+fire, and a fifth: (1) accumulated collusion - with pre-positioned pads an
+adversary taking one custodian per epoch accumulates everything; (2)
+availability wholly absent - WC authentication detects corruption, it does
+not prevent it; any n-k+1 custodians erasing shares destroys the archive,
+and over 100,000 years that is the expected outcome, not the tail. The
+spec has no repair protocol, where POTSHARDS built secure distributed RAID
+precisely because availability is the dominant archival risk; (3) traffic
+analysis - Shamir is length-preserving and the spec adds no padding, so
+share size reveals L exactly, and for an archive the metadata often is the
+secret; (4) insider rotation - no succession mechanism; (5) verified pad
+destruction - security requires every custodian to securely erase every
+consumed pad byte forever, an assumption strictly stronger than "fewer
+than k are compromised" and nowhere in the spec. One custodian that
+archives its spent pads retroactively breaks every epoch it participated
+in.
+5. DOES WEGMAN-CARTER STAY INFORMATION-THEORETIC? Mostly yes; three
+cracks. "One-time key per share per epoch" is the wrong granularity - it
+is one key per epoch, not per message, and any epoch with more than one
+authenticated object reuses a polynomial-hash key; polynomial hashing is
+brittle under reuse, "the security of MAC algorithms based on universal
+hash functions collapses once a few forgeries are found; sometimes even a
+single forgery suffices" (Handschuh & Preneel, CRYPTO 2008). Epsilon is
+unquantified - forgery probability is approx (#blocks)/|F|; at L=1 TB that
+is 6.25e10 blocks, so a 128-bit field gives approx 2^-91 (fine) and a
+64-bit field gives approx 2^-23 (not fine), and the spec does not say
+which. No replay or rollback protection without an epoch counter.
+6. DOES IT BEAT AES-256-GCM? Yes on one axis - immunity to future
+cryptanalysis of the symmetric primitive - but the incumbent was chosen
+wrongly. The pads are not what wins it: plain k-of-n Shamir sharing with
+no pads at all wins that axis at zero pad cost, which is POTSHARDS 2007.
+The right strongest incumbent was never AES-256-GCM; it was
+POTSHARDS/LINCOS. Against that incumbent C-03 is strictly dominated:
+identical information-theoretic confidentiality, plus n*L wasted pad bytes
+per epoch. Nominating AES-256-GCM - an incumbent that loses the assumption
+axis by construction - is an incumbent selection that flatters the scheme.
+That is kill condition (d)-adjacent and borderline Killed(rigged).
+REMAINING ATTACKS: (A) Your attack (a) is understated - the pad is inert
+in EVERY regime, not just below threshold. The spec never says who holds
+the pad. Enumerated exhaustively over every subset (P=13, k=3, n=5), both
+custody models. Model (i), pad stored with its share (the natural reading,
+and the only one consistent with the spec's own threat model of custodian
+compromise): posterior uniform for all |subset| <= 2, and at j = k the
+posterior collapses to the true secret with probability 1 even with pads
+present. The pad changes the adversary's knowledge by exactly zero at
+every single subset size. Not "two components that never both carry load"
+- one component and one no-op. Model (ii), pads held off-site: the pad
+does extend protection past k, but then the pad-holder is a k=1 single
+point of total compromise, strictly worse than the threshold it was meant
+to reinforce. Share the pads to fix that and you have an infinite regress
+of pads-for-pads. Neither horn yields a composition, and the spec picks
+neither. (B) Your attack (b) is right about the mechanism, wrong about the
+consequence. (C) Shamir below threshold already outputs uniform shares, so
+additively masking a uniform value with a uniform pad is provably a no-op.
+(D) Minor, unresolved: byte-string to prime-field encoding unspecified;
+field size unspecified; no treatment of share/pad index synchronisation.
+WHERE IT RELOCATES: the live question is not "can confidentiality be
+assumption-free" - settled affirmatively in 1949 and again in 1979, and
+the archival application in 2007. It is "can the pad corpus a long-horizon
+IT scheme consumes be made smaller than the secret it protects?" C-03
+answers no: it spends n^2*L per epoch to protect L, and converts the
+problem into a larger copy of itself. Note for C-02: the arithmetic above
+shows raw volume is NOT the obstacle, so a C-02 that argues from courier
+bandwidth will be vacuous the same way (c) was.
+(end verbatim)
+
+## 2026-12-21 C-03: orchestrator verification
+Three load-bearing claims checked.
+(1) SPEC SELF-CONTRADICTION: CONFIRMED by inspection of my own card, no
+external source needed. Card item 2 says pad material is "generated once
+and transported offline"; item 4 says refresh uses "fresh raw pad
+material" each epoch; item 5 forbids any PRG/PRF/XOF/KDF. The three cannot
+hold together. I wrote all three and did not notice. This is the whole
+kill and it was available to me before any adversary ran.
+(2) LINCOS: CONFIRMED by independent search. Braun, Buchmann, Demirel,
+Geihs, Fujiwara, Moriai, Sasaki, Waseda, "LINCOS: A Storage System
+Providing Long-Term Integrity, Authenticity, and Confidentiality,"
+ASIACCS 2017, pp. 461-468. Abstract material independently retrieved:
+"LINCOS uses proactive secret sharing for confidential storage of secret
+data" and "a special feature of our LINCOS implementation is the use of
+quantum key distribution and one-time pad encryption for
+information-theoretic private channels within the proactive secret sharing
+protocol. The technological platform for this is the Tokyo QKD Network."
+That is precisely the mechanism my attack (b) derived as necessary,
+published and implemented in 2017. Accepted.
+(3) CUSTODY MODEL - A CORRECTION TO MY OWN TEST, NOT THE ADVERSARY'S.
+Re-ran the enumeration over every subset under both custody readings
+(scratchpad/custody.py). Result:
+  Model (i), custodian holds both its share and its own pad:
+    j=1 worst subset (0,)    : uniform, 13 of 13
+    j=2 worst subset (0,1)   : uniform, 13 of 13
+    j=3 worst subset (0,1,2) : LEAK, 1 of 13, posterior {7: 1.0}
+  Model (ii), pads off-site:
+    j=1,2,3 : uniform, 13 of 13 at every size
+CONFIRMED. My earlier ledger entry said "above threshold the pad is the
+ONLY thing protecting the secret." That is TRUE ONLY under model (ii),
+which my card never specified and which the card's own threat model
+(custodian compromise) contradicts. Under the natural reading the pad is a
+no-op at every subset size, exactly as the adversary states. My vacuity
+test silently hardcoded the favourable custody assumption - the precise
+failure /falsify step 6 warns about, committed by me in the act of running
+a check for it. Correction recorded below the original entry, which stands
+unedited per CLAUDE.md.
+Verdict: Killed(inconsistent); repaired, Known rediscovery of LINCOS 2017.
+Sealed prediction outcome: PARTIALLY matched. I predicted death at the
+refresh step or by reduction to Herzberg et al. 1995, at ~10% survival.
+The refresh step did kill it, but by pre-positioning and by the
+hiding/binding impossibility, not by needing a PRG; and the reduction is
+to LINCOS 2017, a system I did not know existed, not to the 1995 primitive
+I named.
+Autopsy: Taught that the no-computational-assumption claim dies at the
+VERIFIABILITY step. A commitment cannot be both unconditionally hiding and
+unconditionally binding, so proactive refresh against an active adversary
+must put a computational assumption somewhere; the honest published
+systems concede this and C-03 did not. Unplanted yield worth keeping:
+(a) my key-budget attack was WRONG - 2.5 EB amortises to one tape
+cartridge a year and 6.3 Mbit/s of entropy, which commercial QRNGs exceed
+by orders of magnitude, so volume is not the constraint; (b) the real
+constraint is that pre-positioned pads make the scheme a reduction to a
+LARGER instance of its own problem - protect 1 TB by keeping 2.5 EB secret
+for the same horizon; (c) institutional continuity over 10^5 years, with
+~10^3-10^4 custodian successions and no succession mechanism, is the
+binding term and it is not cryptographic at all; (d) I chose the wrong
+incumbent - AES-256-GCM loses the assumption axis by construction, and the
+honest incumbent was POTSHARDS/LINCOS, against which C-03 is strictly
+dominated. Choosing a flattering incumbent is the exact failure /falsify
+step 7 names, and I committed it.
+Relocates to: the only live question left on this path is whether the pad
+corpus an information-theoretic long-horizon scheme consumes can be made
+SMALLER than the secret it protects. Everything else here is settled
+literature. Note carried to C-02: raw volume is not the obstacle, so a
+cost argument resting on courier bandwidth is already known to be vacuous.
