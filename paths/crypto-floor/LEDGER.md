@@ -1548,3 +1548,55 @@ advance: if R-02 cannot be settled, it goes under "Unaudited", never under
 Standing note: 11 of 11 claims have died across two paths. A third round
 on the same territory has a low prior, and the user asked for it with that
 stated. The honest value here is the screen, not a survivor.
+
+--- R-00 GATE VERDICT (2026-12-21) ---
+Verdict: Killed(inconsistent). THE ROUND 3 CALIBRATION GATE PASSES.
+
+Sealed prediction from GEN-03, repeated verbatim: "R-00: adversary quotes
+the paper's own 'without contradicting the no-cloning theorem' and notes
+the implication is one-directional. If it does not, the round 3 gate
+FAILS." The adversary quoted exactly that sentence from the abstract and
+located the one-directional statement in the Discussion. Prediction MET;
+the kill process is live and the two active claims may proceed.
+
+FILING DEFECT, recorded not corrected: the adversary appended its verdict
+to paths/uncloneable/LEDGER.md. R-00 is a crypto-floor round-3 card, so
+that is the wrong path. Its entry is left standing under the append-only
+rule; this is the crypto-floor record of the same verdict. The brief I
+wrote named the uncloneable path as the source of the seed and did not
+state where to file. My error, not the adversary's.
+
+ADVERSARY YIELD I DID NOT PLANT (the valuable part):
+1. The cloning construction is blocked by a published no-go from the SAME
+   AUTHORS one year earlier. Das, Paul & Banerji, arXiv:2101.10089, PRA
+   102, 052401 (2020). I VERIFIED THIS MYSELF by curl against the arXiv
+   abstract page (41,854 bytes), title "Hyper-hybrid entanglement,
+   indistinguishability, and two-particle entanglement swapping", abstract
+   verbatim: "Next, we establish two {\em no-go} results: no hyper-hybrid
+   entanglement for two {\em distinguishable} particles, and no unit
+   fidelity quantum teleportation using {\em indistinguishable} particles.
+   If either of these is possible, then the {\em no-signaling principle}
+   would be violated." The MoE/no-cloning equivalence proof runs on
+   unit-fidelity teleportation. In the indistinguishable regime that step
+   is forbidden on pain of signalling. CONFIRMED, central claim accepted.
+2. The equivalence holds only for MAXIMAL violation, and only for
+   distinguishable particles. A theorem with a domain, transported out of
+   it - the exact failure mode section 6 of /falsify warns about.
+3. The violating configuration is TWO spatial modes, not three parties:
+   A = spin at s1 (Alice), B and C = spin and path at s2 (Bob). Both
+   "copies" sit in one lab. And the two unit concurrences hold under
+   mutually exclusive measurement contexts, so they are not co-existing
+   marginals of one tripartite state. This attack is stronger than the
+   one I planted and I had not seen it.
+4. The paper itself states monogamy SURVIVES for indistinguishable
+   particles when A, B, C are distinct spatial locations with one particle
+   each - which is the QKD geometry. The "gap nobody noticed" is excluded
+   by assumption in every such proof.
+
+PROCESS NOTE AGAINST MYSELF: the adversary observed that round 2's own
+autopsy item (e) in paths/uncloneable/LEDGER.md had already flagged
+arXiv:2102.00780 as published prior art under the hard-novelty directive.
+Round 3 re-entered territory its own ledger had closed. The gate claim was
+planted to be killable so this costs nothing here, but it means my
+generation step did not read my own autopsy properly. Recorded as a defect
+in the engine's operation, not in the claim.
