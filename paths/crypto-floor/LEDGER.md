@@ -1120,3 +1120,55 @@ audit) only partially - eprint.iacr.org is allowed by the network policy
 but was reported as sitting behind Cloudflare, and link.springer.com
 redirects to a paywall. Do not assume a host being allowlisted means its
 full text is retrievable.
+
+## 2026-12-21 FRAME-02: asymmetry map (generation frame for round 2)
+Written in response to the user's steer: expand the key-material question,
+survey ancient / metaphysical / quantum / unproved routes, and consider
+moving beyond bits and qubits. Recorded as a frame, NOT as findings.
+See paths/crypto-floor/ASYMMETRIES.md.
+Core move: the screening criterion for round 2 is that every candidate must
+name its defender/attacker asymmetry in one sentence or be discarded before
+a spec is written. Eleven known asymmetries are tabulated; round 1's four
+corpses came from rows 1, 2, 3 and 8.
+Key points established, with their status:
+- "Key material smaller than the secret" is bounded by Shannon (1949),
+  H(K) >= H(M). Poor odds is a THEOREM, not a hunch. The only honest form
+  of the question is which non-standard resource you pay with instead.
+- One-way functions existing implies P != NP; the converse is unknown, and
+  cryptography needs average-case hardness, which is strictly stronger
+  than a worst-case separation. So "proven unbreakable public-key" is
+  strictly harder than P vs NP. Hirahara's time-bounded Kolmogorov
+  characterization exists but the relevant problem is not known to be
+  NP-complete.
+- Frank Miller (1882) described a one-time pad ~35 years before Vernam and
+  Mauborgne; identified by Bellovin via 1880 census records. The one
+  historical data point favouring an outsider's instinct - and he did not
+  solve key distribution either.
+- Quantum frontier worth tracking: certified deletion (Broadbent-Islam
+  2020) and its 2026 extensions; "The uncloneable bit exists" (March 2026
+  preprint, claims UNCONDITIONAL uncloneable security via Clifford
+  2-designs) - UNVERIFIED, flagged as a lead only; relativistic bit
+  commitment (Kent 1999), which is unconditional but needs trusted distant
+  agents, while secure position verification is provably impossible.
+CORRECTION TO MYSELF, recorded because I nearly asserted it: I attributed
+the GPT bit-commitment no-go to Barnum-Barrett-Leifer-Wilce. That is
+WRONG - those papers are on cloning, broadcasting and teleportation. The
+bit-commitment impossibility in generalized probabilistic theories is
+Sikora & Selby, Phys. Rev. A 97:042302 (2018), via cone programming.
+Checked before asserting, per /falsify step 3.
+The correction is more interesting than the claim was: Barnum, Dahlsten,
+Leifer & Toner, "Nonclassicality without entanglement enables bit
+commitment", show that in GPTs which are locally non-classical but have NO
+entangled states, bit commitment IS possible and exponentially secure in
+the number of systems. So the obstruction is ENTANGLEMENT, not
+non-classicality. That is a genuine corner of theory-space where a
+quantum-impossible primitive becomes possible - and it is unreachable,
+because no such theory is known to describe our universe.
+Consequence for the brief, stated for the record: the cipher problem is
+already solved for the stated threat (AES-256/ChaCha20, Grover gives only
+a square-root speedup), so "immune to AI and quantum" is a
+key-establishment requirement, not a cipher requirement. All four of round
+1's deaths occurred at key setup or verifiability, never in the cipher.
+"Immune to AI" remains undefined as a testable property: AI is an
+unbounded search over attacks, so immunity to it is unconditional
+security, which returns to the Shannon bound.
