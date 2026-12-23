@@ -115,3 +115,34 @@ criteria as stated; the user pulled data without changing them).
 Unswept analyst choices acknowledged: UTC-midnight day boundary for C1 (arbitrary for a
 24/7 market); the RSI, 2-sigma, 270-settlement and 20% thresholds are conventional, not
 tuned. Results under any other choice are exploratory and cannot support a verdict.
+
+## 2026-12-23 R1: result of P1 (verbatim summary; full numbers in results/p1_results.json)
+Code: scripts/run_p1.py run once as pre-registered, no parameters changed after seeing output.
+Sweeps run: none. Trivial control: random-entry (2,000 draws) and unconditional long, in the table.
+Units: bps per trade; net = gross - 20 bps taker round trip; CI is the 98.33% block bootstrap of net mean.
+
+== BTCUSDT measured hourly return std bps 53.6
+C0 A n 2170 gross 2.11 net -17.89 CI [-21.5,-14.5] ctrl_p98.33 2.69 beats_ctrl False uncondLong 2.11 sharpe -6.74 Q+ 0/10 
+C0 B n 2305 gross 0.48 net -19.52 CI [-22.3,-16.7] ctrl_p98.33 2.90 beats_ctrl False uncondLong 0.48 sharpe -9.45 Q+ 0/10 
+C1 A n 912 gross 0.03 net -19.97 CI [-24.6,-15.6] ctrl_p98.33 4.23 beats_ctrl False uncondLong -0.53 sharpe -7.21 Q+ 0/10 reg b -0.0334 NW_t -0.84
+C1 B n 882 gross -0.55 net -20.55 CI [-23.8,-17.2] ctrl_p98.33 4.29 beats_ctrl False uncondLong -2.86 sharpe -9.95 Q+ 0/10 reg b -0.00544 NW_t -0.20
+C6 A n 2613 gross -0.60 net -20.60 CI [-24.1,-17.2] ctrl_p98.33 2.32 beats_ctrl False uncondLong 0.98 sharpe -7.27 Q+ 0/10 
+    vol tiers (n, gross bps): {'low': (926, -1.1), 'mid': (742, -1.3), 'top': (673, 2.6)}
+C6 B n 2822 gross 0.04 net -19.96 CI [-23.2,-17.0] ctrl_p98.33 2.50 beats_ctrl False uncondLong 0.71 sharpe -9.08 Q+ 0/10 
+    vol tiers (n, gross bps): {'low': (1118, -0.9), 'mid': (811, 0.1), 'top': (893, 1.2)}
+C2 A n 707 gross 2.58 net -17.42 CI [-20.8,-13.9] ctrl_p98.33 3.69 beats_ctrl False uncondLong -0.12 sharpe -5.92 Q+ 0/10 
+C2 B n 1096 gross 0.33 net -19.67 CI [-21.8,-17.4] ctrl_p98.33 2.76 beats_ctrl False uncondLong -0.47 sharpe -10.35 Q+ 0/10 
+== ETHUSDT measured hourly return std bps 71.2
+C0 A n 2324 gross -0.03 net -20.03 CI [-24.6,-15.8] ctrl_p98.33 3.36 beats_ctrl False uncondLong -0.03 sharpe -6.42 Q+ 0/10 
+C0 B n 2332 gross -1.63 net -21.63 CI [-26.6,-16.8] ctrl_p98.33 3.42 beats_ctrl False uncondLong -1.63 sharpe -6.90 Q+ 0/10 
+C1 A n 912 gross 0.35 net -19.65 CI [-25.2,-14.4] ctrl_p98.33 5.32 beats_ctrl False uncondLong -0.55 sharpe -5.52 Q+ 0/10 reg b -0.0332 NW_t -0.84
+C1 B n 882 gross -0.37 net -20.37 CI [-24.7,-16.2] ctrl_p98.33 5.92 beats_ctrl False uncondLong -3.26 sharpe -7.33 Q+ 0/10 reg b -0.00585 NW_t -0.24
+C6 A n 2665 gross -1.98 net -21.98 CI [-26.0,-18.2] ctrl_p98.33 3.31 beats_ctrl False uncondLong -0.65 sharpe -6.26 Q+ 0/10 
+    vol tiers (n, gross bps): {'low': (932, -3.5), 'mid': (676, -0.3), 'top': (755, -0.6)}
+C6 B n 2745 gross 1.17 net -18.83 CI [-23.2,-14.3] ctrl_p98.33 2.97 beats_ctrl False uncondLong 2.91 sharpe -6.21 Q+ 0/10 
+    vol tiers (n, gross bps): {'low': (991, -5.1), 'mid': (867, 1.0), 'top': (887, 8.4)}
+C2 A n 764 gross 0.07 net -19.93 CI [-23.6,-16.3] ctrl_p98.33 4.45 beats_ctrl False uncondLong -1.39 sharpe -5.70 Q+ 0/10 
+C2 B n 1102 gross 1.97 net -18.03 CI [-21.4,-14.7] ctrl_p98.33 3.79 beats_ctrl False uncondLong 1.36 sharpe -7.14 Q+ 0/10 
+
+As-run notes: 16 missing bars per symbol filled flat; C2 used strict inequalities against the 20/80 percentile (ties); measured BTC hourly std 53.6 bps vs 50 assumed.
+Read of the numbers by me (NOT a verdict, no adversary has run): every net CI is entirely below zero; gross means are 0 to 2.6 bps (C6 ETH top vol tier 8.4 bps in half B) against a 20 bps cost; no half beat its random-entry control.
