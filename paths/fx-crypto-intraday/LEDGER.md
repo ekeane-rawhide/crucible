@@ -286,3 +286,16 @@ Sweeps run: none. Read of the numbers by me (NOT a verdict, adversary pending): 
 Code wart disclosed: the printed key "control_gross_p99.64" is computed with an odd quantile expression and is not the 99.64th percentile; "beats_control" uses quantile(1 - ALPHA/2) = 99.64th. The adversary was asked to check this.
 Disclosure (touches the holdout period, no strategy involved): after R2 I ran DESCRIPTIVE market statistics on BTC 1m data from 2022-01-01 through 2026-11-30 (including 2026), and on funding through 2026-11. Results, verbatim: 1,795 days; mean |close-to-close| daily move 1.80% (median 1.21%); mean high-low range 3.81%; days with |move| >= 5%: 116 (6.5%); perfect-hindsight daily direction at 1x earns 1.80%/day (about 2.8x leverage needed for 5%); capturing the entire high-low range at 1x earns 3.81%/day; funding per day mean 1.79 bps, max 22.01 bps. No strategy was evaluated on 2026 data, but anyone treating 2026 as untouched should know aggregate market statistics for it were computed.
 Ceilings these imply (arithmetic, not a test): a +5%/day mean needs more than the perfect-hindsight daily-direction profit at 3x leverage, or near-perfect capture of the intraday range at 1.3x, every day, net of costs. Funding carry (mean 1.79 bps/day) cannot reach 500 bps/day at any leverage a venue allows.
+
+## 2026-12-23 C1: correction to the R2 "ceilings" note, plus intraday ceiling (dev years only, 2022-2025, no strategy evaluated)
+Correction: the R2 note compared a 5%/day target against perfect-hindsight DAILY direction (1.80%/day) and concluded leverage would be needed. The user clarified the goal is intraday trades, unlevered. That comparison understated what intraday trading could earn with perfect foresight, because intraday trades can catch several swings a day. Corrected figures below.
+Perfect-foresight ceiling, trade every non-overlapping window, 1x, 1,460 dev days, mean |window move| (verbatim):
+horizon 5m: 9.8 bps | gross 2834 bps/day | net of 10 bps every window -46 | only windows >10 bps: 1102 net bps/day
+horizon 15m: 17.0 bps | gross 1631 | net 671 | only windows >10 bps: 921
+horizon 60m: 34.0 bps | gross 815 | net 575 | only windows >10 bps: 610
+horizon 240m: 69.1 bps | gross 414 | net 354 | only windows >10 bps: 359
+Derived (arithmetic, assumes direction accuracy p is uniform across windows): net per window = (2p-1)*mean|move| - 10 bps. To reach 500 bps/day unlevered:
+15m (96 windows/day): needs (2p-1) >= (500/96 + 10)/17.0 = 0.89, so p >= ~94.5%.
+60m (24 windows/day): needs (2p-1) >= (500/24 + 10)/34.0 = 0.91, so p >= ~95.4%.
+5m: impossible at 10 bps cost (mean move 9.8 bps is below the cost).
+Measured so far: gross edges of 0 to 6 bps per trade, i.e. direction accuracy only slightly above 50%. So 5%/day unlevered intraday is not ruled out by arithmetic (perfect foresight clears it), but it needs ~95% directional accuracy at 15-60 minute horizons net of 10 bps costs.
