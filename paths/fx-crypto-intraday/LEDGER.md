@@ -146,3 +146,92 @@ C2 B n 1102 gross 1.97 net -18.03 CI [-21.4,-14.7] ctrl_p98.33 3.79 beats_ctrl F
 
 As-run notes: 16 missing bars per symbol filled flat; C2 used strict inequalities against the 20/80 percentile (ties); measured BTC hourly std 53.6 bps vs 50 assumed.
 Read of the numbers by me (NOT a verdict, no adversary has run): every net CI is entirely below zero; gross means are 0 to 2.6 bps (C6 ETH top vol tier 8.4 bps in half B) against a 20 bps cost; no half beat its random-entry control.
+
+## 2026-12-23 V1: adversary verdict on P1/R1
+Adversary: separate subagent, given only the P1 spec, run_p1.py, results and data (not the sealed predictions or candidate cards). Scripts it wrote are in the session scratchpad (adv_work/), not committed.
+Adversary report (verbatim):
+**Adversary report on P1 (C0, C1, C6, C2).** Scripts and outputs are in /tmp/claude-0/s/477840459867/scratchpad/adv_work/ (ind.py, ind2.py, plant.py, out30.json, out10.json). I read nothing under /home/user/crucible/paths except the data CSVs.
+
+**Bottom line:** I found no bug that makes a live strategy look dead. The harness is not vacuous. The "nothing survives" conclusion holds at the stated 20 bps taker cost. It is nearly guaranteed by construction at that cost, and it says little about maker-cost or longer-horizon rules.
+
+**(a) Findings, most severe first**
+
+1. **The 20 bps taker cost makes the cost-based kill close to a foregone conclusion.**
+   - Measured hourly std is 54 bps for BTC and 71 bps for ETH.
+   - To clear 20 bps on a roughly 1h hold, gross must exceed 20 bps, about 0.37 sigma per trade. That needs a per-trade information coefficient of about 0.45, which is not credible for a zero-parameter rule.
+   - The informative kill is therefore the cost-free one: gross versus the random-entry control. That test is genuine and fails in every cell. The "net CI below 0" criterion adds almost nothing on top of it.
+   - 20 bps round trip is also twice the usual Binance USDT-perp taker cost (about 10 bps round trip). The spec ties a spot-price proxy to a spot-style fee.
+2. **Maker-cost kills are not established.**
+   - Control p98.33 is 2.3-5.9 bps, so the harness cannot resolve gross edges below about 3-5 bps.
+   - A 4 bps maker cost is inside that blind zone. For example, BTC C2 half A has gross 2.58 bps against a 3.69 control threshold.
+   - The spec says maker results never decide a verdict, so this does not break the stated verdict. It does mean "dead at any cost" cannot be claimed.
+3. **The control is not matched to the half-sample.** `control()` draws entries from the entire 2022-2026 series for both halves. The drift mismatch is small (control means are 0.2-0.5 bps). The label "p98.33" is also wrong: the code takes `1-ALPHA/2`, which is the 99.17th percentile. That makes the beat-control test slightly stricter than labelled, and it cannot flip any verdict here.
+4. **C2 does not test funding carry.**
+   - It is a 30-minute drift test with no funding earned, so it says nothing about the real funding trade.
+   - The "top 20%" cut is really about the top 5%: the 80th percentile sits on the 0.0001 floor, and the strict inequality means only rates above 0.0001 trigger a short (5.2% of BTC settlements).
+   - Realized mix: half A has 67% longs and 230 shorts; half B has 58% longs and 455 shorts.
+   - The 20/80 label overstates the signal's selectivity.
+5. **The C6 vol-tercile rows are an uncorrected side analysis.**
+   - ETH half B top tercile shows gross +8.4 bps (n=887). I estimate t of about 2.5 from assumed std and did not run it.
+   - It is not replicated in BTC half B (1.2) or in either half A, which shows -0.6 for ETH and 2.6 for BTC.
+   - After counting the 12 tier looks, it is not significant. Net is still about -11.6 bps at taker cost. It is a lead only, not a result.
+6. **Minor issues.**
+   - Half A includes the 2024-07-01 00:00 bar and half B includes Dec 1 entries, while the Sharpe days end on Nov 30.
+   - 16 flat-filled bars per symbol are immaterial.
+   - The RSI seed is not textbook Wilder (it starts from zeros, `min_periods=14`).
+   - In C0 the "uncond_long" field equals the strategy gross by construction, because the strategy is long-only. The control mean is the real baseline.
+
+**Check 1: power**
+- I planted an edge into the real BTC and ETH series: in the 23:00-00:00 hour the price drifts by E bps in the direction of sign(r_first). The unmodified `run_p1.py` was copied and run on the planted data.
+- +30 bps planted: gross recovered at 29.4-30.4 across all four BTC/ETH half cells; net +9.4 to +10.4; net CIs [5.2, 14.4], [6.0, 12.7], [4.7, 15.6], [5.3, 13.8] (BTC A, BTC B, ETH A, ETH B); beats control, net Sharpe 2.9 to 4.6, 9-10 of 10 quarters positive, regression NW t 4.3 to 7.8.
+- +10 bps planted: gross detected and beats control (control p98.33 about 4.3-5.7); net -9.7 to -10.6, CI below 0, Sharpe negative, 0-1 of 10 quarters positive.
+- The +10 bps case is correctly rejected at 20 bps cost, as it should be.
+- The harness can say yes for a C1-type rule at gross of about 25 bps or more at taker cost. It can flag gross edges of about 5 bps or more against the control.
+- I did not plant edges for C0, C2 or C6. Their mechanics share the same stats, control and bootstrap code, but I did not verify them.
+
+**Check 2: look-ahead audit (code read; nothing found)**
+- C0: RSI at close i leads to entry at open i+1. The exit check on r[j] at close j leads to exit at open j+1. The 12-bar cap exits at e+12. Indexing is correct.
+- C1: the first-hour return is open 01:00 over open 00:00, and entry at 23:00 comes much later. No look-ahead.
+- C6: sigma and r_prev use bars up to and including close i, and entry is at i+1. Tercile thresholds are `shift(1).rolling(25920).quantile`, so they use past data only. Tier labels "na" for the first 90 days are dropped from the tier table but kept in the totals.
+- C2: every settlement time in the file falls on 00/08/16 UTC, and there are no duplicate timestamps. The window `rv[k-270:k]` contains `rv[k-1]`, the previous settlement, which was realized at T-8h. The current rate is excluded. Entry at T-30min is valid. The interval is 8h throughout.
+
+**Check 3: independent recomputation (own code, no import of run_p1.py)**
+- C1 BTC half A gross +0.025 vs JSON 0.03; half B -0.546 vs -0.55. C1 ETH half A 0.349 vs 0.35; half B -0.375 vs -0.37.
+- C6 BTC half A gross (n=2613) -0.60 vs -0.60; half B (n=2822) 0.04 vs 0.04.
+- C2 BTC half A gross (n=707) 2.58 vs 2.58; half B (n=1096) 0.33 vs 0.33.
+- Trade counts match as well.
+- The block bootstrap uses a circular 10-day block of trades with 98.33% quantiles, which is sound. The Sharpe and quarter logic is correct. The control's matched duration and long/short mix is a fair null for direction-agnostic edges.
+- I did not independently recompute C0 or the NW regression. The planted run recovered the regression slope direction and t-stat, which is partial validation of that code.
+
+**Check 4: unswept choices**
+- Plausibly matter: the C1 timing (the first-hour to last-hour pairing and the UTC midnight boundary are arbitrary for a 24/7 market; the literature variant, Gao et al., uses the first and last 30 minutes of an equity session); the C2 cut and strict ties (see finding 4); the C6 hold and threshold (fixed 12 bars with a 2-sigma trigger is one point on a surface).
+- Unlikely to matter: the 12-bar C0 cap and the 16 flat-filled bars.
+- I did not run a sensitivity sweep, so none of this is quantified.
+- Multiple comparisons: kills are "any condition fails", so more cells makes a kill easier. Survival needs every cell to pass, so the structure is conservative against false survivors, with no multiplicity inflation.
+
+**Check 5: prior art. None of the four is new.**
+- C0 is Wilder RSI oversold mean reversion (1978).
+- C1 is market intraday momentum (Gao, Han, Li, Zhou, JFE 2018), with crypto replications.
+- C6 is short-horizon reversal after large moves and overreaction (Lehmann 1990; De Bondt and Thaler).
+- C2 is the contrarian use of funding extremes, which belongs to the perpetual-futures funding and basis literature (Ackerer, Hugonnier and Jermann; He, Manela, Ross and von Wachter). The cited carry trade is not what C2 tests.
+- Any positive result would have been a rediscovery check first.
+
+**(b) Verdicts**
+- C0: Killed, because gross is 0.5-2.1 bps on BTC and does not beat control in any cell. The kill is trustworthy at taker cost.
+- C1: Killed, because gross is about 0, the regression t is -0.84 and -0.20, and it is below control. The kill is trustworthy for this exact timing only. The wide control (4-6 bps) and the timing choice leave variants untested.
+- C6: Killed, with the top-tercile and ETH-half-B lead flagged (finding 5). The kill is trustworthy for the 12-bar, 2-sigma rule.
+- C2: Killed as a 30-minute pre-settlement drift rule. The carry strategy it is named after is unaudited.
+
+**(c) What could be wrong with "nothing survives"**
+- The 20 bps cost makes any 1h strategy fail almost regardless of the signal. Only the gross-versus-control result carries information.
+- The tests cover a handful of rules at roughly 1h horizons on 5m bars. The conclusion does not cover rules with larger per-trade moves, a maker-fill execution model, or funding carry with payments.
+- Sub-3 bps edges are invisible to the harness.
+
+Verdicts recorded (adopting the adversary's, which I checked against R1 and have no reason to dispute):
+C0: Killed (no gross edge over control; trustworthy at taker cost).
+C1: Killed for the exact spec (first hour -> 23:00 hour, UTC day). Variants untested.
+C6: Killed for the exact spec. ETH half B top vol tier (+8.4 bps gross) is a lead, uncorrected for 12 looks, not replicated on BTC.
+C2: Killed as a 30-minute pre-settlement drift rule. Funding carry itself unaudited.
+Survived: none. Known rediscovery: all four closest standard objects named above.
+Corrections to my own earlier entries (added here, nothing above edited): (1) P1 said "top 20%" for C2, in effect the top ~5% of BTC settlements because of ties on the 0.0001 floor; (2) the label "98.33th percentile" in R1/run_p1.py is in fact the 99.17th (code uses 1-ALPHA/2); (3) the control draws from the full series, not the half; (4) 20 bps round trip is about 2x typical perp taker cost, so results at 10 bps would be less extreme but the gross-versus-control kill is unaffected.
+Autopsy (what it taught, where it relocates): the informative test is gross versus control; at 5m-1h horizons gross edge is 0-3 bps and the harness cannot see below ~3-5 bps. A taker-cost strategy needs ~25 bps gross per trade (about 0.45 IC at 1h), so anything that works must either hold longer for bigger moves, trade rarely on a strong conditioning variable, or use maker execution. Relocations: C6 high-vol tier as a pre-registered replication, funding carry with payments earned, and longer-horizon rules, each with a maker-fill model.
