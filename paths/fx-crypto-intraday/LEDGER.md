@@ -272,3 +272,17 @@ under 5 bps and daily net negative at 10 bps cost. A survivor would first trigge
 Sealed adversary predictions: F1 -> short-horizon reversal / liquidity provision; F2 -> volume-shock momentum, news/liquidation
 cascades (continuation fades by costs); F3 -> documented crypto time-of-day effects, unstable across regimes.
 Unswept choices acknowledged: 3 sigma, 5x volume, 15/5-bar holds, top/bottom 3 hours, 730-day window.
+
+## 2026-12-23 R2: result of P2, dev stage only (verbatim; full numbers in results/p2_dev.json)
+Code: scripts/run_p2.py, run once, dev halves only. H (2026-01..11) and F (2026-12) were NOT evaluated for any strategy.
+Units: bps; daily figures are mean daily net P&L on unit notional (bar to pass: 167). "need" = gross per trade needed to reach 167 bps/day at that trade rate.
+F1 A n 763 tpd 1.05 gross 1.90 need 169.8 daily10 -8.5 daily20 -18.9 makerUB -2.2 CI [-17.8, 0.1] beats_ctrl False sharpe -1.78
+F1 B n 1005 tpd 1.37 gross 6.29 need 131.5 daily10 -5.1 daily20 -18.8 makerUB 3.1 CI [-14.1, 2.8] beats_ctrl True sharpe -1.15
+F2 A n 4496 tpd 6.16 gross 0.53 need 37.1 daily10 -58.4 daily20 -119.9 makerUB -21.4 CI [-68.6, -49.0] beats_ctrl False sharpe -11.75
+F2 B n 4698 tpd 6.43 gross -0.97 need 36.0 daily10 -70.5 daily20 -134.8 makerUB -32.0 CI [-79.9, -60.8] beats_ctrl False sharpe -15.00
+F3 A n 0 (by design: F3 is walk-forward from 2024-01, there is no Dev A)
+F3 B n 4386 tpd 6.0 gross 2.17 need 37.8 daily10 -47.0 daily20 -107.0 makerUB -11.0 CI [-60.0, -34.6] beats_ctrl True sharpe -6.84
+Sweeps run: none. Read of the numbers by me (NOT a verdict, adversary pending): no candidate comes within 170 bps/day of the 167 bps/day bar. F1 B (gross 6.3 bps, beats control) and F3 B (gross 2.2 bps) show small real-looking gross effects that cost removes.
+Code wart disclosed: the printed key "control_gross_p99.64" is computed with an odd quantile expression and is not the 99.64th percentile; "beats_control" uses quantile(1 - ALPHA/2) = 99.64th. The adversary was asked to check this.
+Disclosure (touches the holdout period, no strategy involved): after R2 I ran DESCRIPTIVE market statistics on BTC 1m data from 2022-01-01 through 2026-11-30 (including 2026), and on funding through 2026-11. Results, verbatim: 1,795 days; mean |close-to-close| daily move 1.80% (median 1.21%); mean high-low range 3.81%; days with |move| >= 5%: 116 (6.5%); perfect-hindsight daily direction at 1x earns 1.80%/day (about 2.8x leverage needed for 5%); capturing the entire high-low range at 1x earns 3.81%/day; funding per day mean 1.79 bps, max 22.01 bps. No strategy was evaluated on 2026 data, but anyone treating 2026 as untouched should know aggregate market statistics for it were computed.
+Ceilings these imply (arithmetic, not a test): a +5%/day mean needs more than the perfect-hindsight daily-direction profit at 3x leverage, or near-perfect capture of the intraday range at 1.3x, every day, net of costs. Funding carry (mean 1.79 bps/day) cannot reach 500 bps/day at any leverage a venue allows.

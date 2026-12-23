@@ -1,0 +1,98 @@
+{
+ "spec": "P2 in LEDGER.md",
+ "stage": "dev only",
+ "F1": {
+  "A": {
+   "n": 763,
+   "trades_per_day": 1.05,
+   "gross_mean_bps_per_trade": 1.904293714401677,
+   "needed_gross_per_trade_for_167bps_day": 169.7771952817824,
+   "mean_daily_net_bps_10": -8.461676569741808,
+   "mean_daily_net_bps_20": -18.913731364262354,
+   "mean_daily_net_bps_maker4_UPPER_BOUND": -2.1904436930294793,
+   "daily_ci": [
+    -17.82444714371052,
+    0.07010810688278613
+   ],
+   "control_gross_p99.64": 2.9061885707809947,
+   "beats_control": false,
+   "net_daily_sharpe": -1.7818235514562433,
+   "passes_167": false
+  },
+  "B": {
+   "n": 1005,
+   "trades_per_day": 1.37,
+   "gross_mean_bps_per_trade": 6.290573190458454,
+   "needed_gross_per_trade_for_167bps_day": 131.46965174129355,
+   "mean_daily_net_bps_10": -5.099827556209651,
+   "mean_daily_net_bps_20": -18.848117569889542,
+   "mean_daily_net_bps_maker4_UPPER_BOUND": 3.1491464519982837,
+   "daily_ci": [
+    -14.068527854023527,
+    2.7914504990486475
+   ],
+   "control_gross_p99.64": 2.4020108065894483,
+   "beats_control": true,
+   "net_daily_sharpe": -1.146822058609584,
+   "passes_167": false
+  }
+ },
+ "F2": {
+  "A": {
+   "n": 4496,
+   "trades_per_day": 6.16,
+   "gross_mean_bps_per_trade": 0.5254536061068147,
+   "needed_gross_per_trade_for_167bps_day": 37.11521352313167,
+   "mean_daily_net_bps_10": -58.35282272184076,
+   "mean_daily_net_bps_20": -119.94186381773117,
+   "mean_daily_net_bps_maker4_UPPER_BOUND": -21.399398064306524,
+   "daily_ci": [
+    -68.63315436893598,
+    -48.97511958518859
+   ],
+   "control_gross_p99.64": 0.7175609277348342,
+   "beats_control": false,
+   "net_daily_sharpe": -11.747848986344255,
+   "passes_167": false
+  },
+  "B": {
+   "n": 4698,
+   "trades_per_day": 6.43,
+   "gross_mean_bps_per_trade": -0.973363053849351,
+   "needed_gross_per_trade_for_167bps_day": 35.984887186036616,
+   "mean_daily_net_bps_10": -70.52374777973222,
+   "mean_daily_net_bps_20": -134.7918736347254,
+   "mean_daily_net_bps_maker4_UPPER_BOUND": -31.962872266736323,
+   "daily_ci": [
+    -79.92204064755695,
+    -60.76998501288484
+   ],
+   "control_gross_p99.64": 0.6198223031820407,
+   "beats_control": false,
+   "net_daily_sharpe": -14.998544183350509,
+   "passes_167": false
+  }
+ },
+ "F3": {
+  "A": {
+   "n": 0
+  },
+  "B": {
+   "n": 4386,
+   "trades_per_day": 6.0,
+   "gross_mean_bps_per_trade": 2.1696663422033824,
+   "needed_gross_per_trade_for_167bps_day": 37.83333333333333,
+   "mean_daily_net_bps_10": -46.980810870375954,
+   "mean_daily_net_bps_20": -106.96713097981508,
+   "mean_daily_net_bps_maker4_UPPER_BOUND": -10.989018804712478,
+   "daily_ci": [
+    -59.97861347585339,
+    -34.62422445469071
+   ],
+   "control_gross_p99.64": 2.223127122112009,
+   "beats_control": true,
+   "net_daily_sharpe": -6.84306939850311,
+   "passes_167": false
+  }
+ }
+}
