@@ -39,3 +39,18 @@ Sealed adversary predictions (not to be shown to the adversary):
 - C4 -> LLM-as-trader papers; adversary will find look-ahead contamination.
 - C6 -> Nagel liquidity-provision reversal; Lehmann/Jegadeesh short-term reversal.
 - C7 -> Moreira & Muir volatility-managed portfolios.
+
+## 2026-12-23 D1: data pull (no hypothesis tested)
+Source: data.binance.vision public monthly files, 2022-01 to 2026-11 (59 months).
+Pulled: spot BTCUSDT and ETHUSDT 5m klines; USD-M futures BTCUSDT and ETHUSDT
+fundingRate. Scripts: scripts/pull.sh, scripts/build.py. Checksums of the built
+CSVs: DATA_MANIFEST.sha256. Raw data is gitignored (125 MB).
+Checks run (verbatim results): 516,944 5m rows per symbol, 2022-01-01 00:00 to
+2026-11-30 23:55 UTC; 0 duplicates; 16 missing bars per symbol; 0 rows with
+inconsistent OHLC. Spot files switch from millisecond to microsecond timestamps
+(201,312 microsecond rows; normalised to ms). Funding: 5,385 rows per symbol,
+8h interval throughout. BTCUSDT close range 15,593.58 to 126,011.18; ETHUSDT
+889.72 to 4,951.50.
+Not obtained: any FX data (no source allowed or identified), tick/1s data for C5.
+Not yet done: split definition. The two halves and the walk-forward year must be
+fixed by date in a pre-registration BEFORE any signal is computed on this data.
