@@ -348,3 +348,23 @@ Adversary report (verbatim):
 Verdicts recorded: F1 Killed (known rediscovery). F2 Killed (known rediscovery). F3 Killed (known rediscovery; never tested across regimes, spec gap). Survived: none.
 My own flaw, stated plainly: I did not compute oracle ceilings for F1-F3 before pre-registering the 167 bps/day bar. By the adversary's calculation the bar could not have been met by any of them even with perfect direction (F3 oracle 160 < 167). P2 therefore tested the bar, not the existence of an edge. Corrections: (1) key "control_gross_p99.64" is the 99.82nd percentile; beats_control uses the 99.64th; (2) F1 B "beats control" is overstated: against its own trade-level SE it is t = 2.7, borderline at alpha 0.0071; (3) the control does not match volatility regime or hour of day.
 Autopsy / relocation: kills at 167 bps/day say nothing about whether any gross edge exists. Any further round must (a) compute the oracle ceiling before fixing the bar, (b) use a vol-matched, hour-matched control, (c) state separately what net edge per trade exists and what bar it would clear, so the verdict is not decided by an infeasible threshold.
+
+## 2026-12-23 P3: pre-registration, round 3, LOWERED BAR (written BEFORE any P3 outcome is computed)
+User direction: "lower bar" (no number given). I chose the bar below BEFORE testing, from feasibility, and not from any result.
+New bar: unlevered mean daily net >= 10 bps (about 0.1%/day) at 10 bps round-trip cost, intraday holds only, no leverage.
+Retroactive effect on P2 (arithmetic on logged R2 numbers): F1 B daily -5.1, F2 -58/-70, F3 -47: all fail the new bar too. P1 rules were all net-negative at 20 bps. Nothing from P1/P2 passes.
+Oracle ceilings computed first (dev years only, descriptive, no direction predicted), per trigger (mean |return| per trade, trades/day, oracle daily net at 10 bps):
+H1 A 70.1 bps, 6.00/day, 361 | H1 B 68.5, 6.00, 351 | H4 A 102.0, 1.52, 140 | H4 B 88.0, 1.83, 143 | H7 A 108.9, 1.00, 99 | H7 B 108.8, 1.00, 99.
+All ceilings are >= 9.9x the bar, so the bar is feasible. Gross per trade needed for 10 bps/day: H1 11.7, H4 15.5-16.6, H7 20.0.
+Implied direction accuracy needed (uniform-accuracy assumption): H1 about 54%, H4 about 58-59%, H7 about 59%.
+Multiplicity: K = 7 (P1, P2) + 3 = 10 candidates, alpha = 0.05/10 = 0.005 for all P3 intervals and control percentiles.
+Splits unchanged: Dev A 2022-01-01..2023-12-31, Dev B 2024-01-01..2025-12-31, one-shot Holdout H 2026-01-01..2026-11-30, one-shot Forward F 2026-12-01..22 (sealed). H and F are not evaluated by run_p3.py.
+Candidates (zero tuned parameters; trade generators in scripts/p3_trades.py, written before any outcome):
+- H1 4h time-series momentum: at 00/04/08/12/16/20 UTC trade the sign of the prior 240-bar return, hold 240 bars.
+- H4 24h breakout: when a 1m close exceeds the highest high (or falls below the lowest low) of the prior 1440 bars, trade with the break, next open, hold 240 bars, one position at a time.
+- H7 US-session momentum: sign of the 14:00->14:30 UTC return; trade 14:30 open to 20:00 open. Fixed UTC clock; US daylight saving shifts the real open by an hour, disclosed and not corrected.
+Survival at Dev stage, ALL of: mean daily net >= 10 bps in BOTH halves; 99.5% block-bootstrap CI (10-day blocks of daily P&L) lower bound > 0 in both; gross mean per trade above the 99.75th percentile of BOTH controls (control 1: random entry times within the half, matched hold and long/short mix; control 2: SAME entry times with permuted signs, which matches hour-of-day and regime); net daily Sharpe >= 1.5 in both halves. Then H and F each: mean daily net >= 10 bps.
+Per-trade results also reported two-sided: a significantly NEGATIVE gross would be a reversal lead only, to be pre-registered as a new candidate and counted in K, never claimed.
+Predictions with derivation: P1/P2 measured gross edges of 0 to 6 bps at 5m-1h horizons, i.e. accuracy near 50-51%. H1 needs 54%, H4 and H7 need 58-59%. I predict all three are KILLED (gross per trade under 6 bps, daily net below zero). Longer holds raise oracle ceilings but not accuracy. A survivor triggers a bug audit first.
+Sealed adversary predictions: H1 -> time-series momentum (Moskowitz-Ooi-Pedersen) at intraday horizons, weak after costs; H4 -> Donchian/turtle breakout; H7 -> Gao-Han-Li-Zhou intraday momentum, shaky out of its equity setting.
+Known weak points acknowledged in advance: (a) control 2 is a strong null by design; (b) 10 bps flat cost, no slippage; (c) one parameter set per rule, no sweeps.
