@@ -235,3 +235,40 @@ C2: Killed as a 30-minute pre-settlement drift rule. Funding carry itself unaudi
 Survived: none. Known rediscovery: all four closest standard objects named above.
 Corrections to my own earlier entries (added here, nothing above edited): (1) P1 said "top 20%" for C2, in effect the top ~5% of BTC settlements because of ties on the 0.0001 floor; (2) the label "98.33th percentile" in R1/run_p1.py is in fact the 99.17th (code uses 1-ALPHA/2); (3) the control draws from the full series, not the half; (4) 20 bps round trip is about 2x typical perp taker cost, so results at 10 bps would be less extreme but the gross-versus-control kill is unaffected.
 Autopsy (what it taught, where it relocates): the informative test is gross versus control; at 5m-1h horizons gross edge is 0-3 bps and the harness cannot see below ~3-5 bps. A taker-cost strategy needs ~25 bps gross per trade (about 0.45 IC at 1h), so anything that works must either hold longer for bigger moves, trade rarely on a strong conditioning variable, or use maker execution. Relocations: C6 high-vol tier as a pre-registered replication, funding carry with payments earned, and longer-horizon rules, each with a maker-fill model.
+
+## 2026-12-23 P2: pre-registration, round 2 on BTCUSDT 1-minute bars (written BEFORE any P2 signal is computed)
+User direction: keep looping until something survives at >= 5% daily profit, then prove it.
+Loop discipline I am imposing (and why): an open-ended search that stops only on a pass will
+eventually pass by chance. So: (1) cumulative multiple-comparison budget: alpha = 0.05 / K where K
+is the number of candidates ever tested in this path (P1: 4, P2: 3, so K = 7 and alpha = 0.00714
+for P2; later rounds shrink it further); (2) a one-shot holdout and a one-shot forward set that no
+development step may touch; (3) a cap of 3 rounds (P2, P3, P4) in this session. If the cap is hit
+with no survivor, the report says "nothing survived" and nothing else.
+Data: data/BTCUSDT_1m.csv (2021-12-01 to 2026-11-30, 2,629,360 rows, 80 missing bars filled flat).
+Splits (UTC): Dev A 2022-01-01..2023-12-31. Dev B 2024-01-01..2025-12-31. Holdout H 2026-01-01..2026-11-30.
+Forward F 2026-12-01..2026-12-22 (data/forward_sealed/, downloaded and checksummed, never opened).
+H and F are run ONCE, only if a candidate passes Dev A and Dev B, and never used to adjust anything.
+Costs: primary 10 bps round trip (perp-style taker). Stress 20. Maker 4 = upper bound, never decides.
+Target definition: 5% daily at <= 3x leverage means unlevered mean daily net >= 167 bps on unit
+notional. No liquidation or margin model yet; any survivor must get one in the proof stage.
+Execution as in P1: signal at bar close, entry next 1m open, one position at a time, no compounding.
+Candidates (zero tuned parameters; thresholds are conventional or chosen before seeing data):
+- F1 (relocation of C6 to 1m): sigma = stdev of 1m log returns over prior 1440 bars; r15 = close[i]/close[i-15]-1;
+  trigger |r15| > 3*sigma*sqrt(15) AND sigma above the 66.7th percentile of the trailing 90 days of sigma
+  (computed from hourly-sampled sigma values, shifted 1, forward filled: implementation shortcut disclosed).
+  Trade AGAINST the move, hold 15 bars.
+- F2 (volume-shock continuation): volume[i] > 5 * median(volume[i-60..i-1]) AND |1m return| > 3*sigma.
+  Trade WITH the bar direction, hold 5 bars.
+- F3 (hour-of-day seasonality, walk-forward): each month refit on the trailing 730 days: mean return of each UTC hour
+  (open of hour to open of next). Next month: long the top 3 hours, short the bottom 3, hold each hour as its own trade.
+  Evaluated from 2024-01 only (Dev B, H, F); there is no Dev A for F3.
+Survival at Dev stage, ALL of: unlevered mean daily net >= 167 bps in every evaluated dev half; 99.29%
+block-bootstrap CI (10-day blocks of daily P&L) lower bound > 0; gross mean per trade above the 99.64th percentile of the
+random-entry control (2,000 draws matched on count, hold, long/short mix, drawn within the same half); net daily Sharpe >= 1.5.
+Then H and F must each show mean daily net >= 167 bps and positive.
+Predictions with derivation: needed gross per trade = 10 bps cost + 167 bps / trades-per-day. At 10 trades/day that is 26.7 bps; at 100/day
+it is 11.7 bps. P1 measured 0 to 3 bps of gross edge at 5m-1h. I predict F1, F2, F3 are all KILLED, with gross per trade
+under 5 bps and daily net negative at 10 bps cost. A survivor would first trigger a bug audit.
+Sealed adversary predictions: F1 -> short-horizon reversal / liquidity provision; F2 -> volume-shock momentum, news/liquidation
+cascades (continuation fades by costs); F3 -> documented crypto time-of-day effects, unstable across regimes.
+Unswept choices acknowledged: 3 sigma, 5x volume, 15/5-bar holds, top/bottom 3 hours, 730-day window.
