@@ -299,3 +299,52 @@ Derived (arithmetic, assumes direction accuracy p is uniform across windows): ne
 60m (24 windows/day): needs (2p-1) >= (500/24 + 10)/34.0 = 0.91, so p >= ~95.4%.
 5m: impossible at 10 bps cost (mean move 9.8 bps is below the cost).
 Measured so far: gross edges of 0 to 6 bps per trade, i.e. direction accuracy only slightly above 50%. So 5%/day unlevered intraday is not ruled out by arithmetic (perfect foresight clears it), but it needs ~95% directional accuracy at 15-60 minute horizons net of 10 bps costs.
+
+## 2026-12-23 V2: adversary verdict on P2/R2
+Adversary: separate subagent, given the P2 spec, run_p2.py, results and the 1m data truncated to before 2026-01-01 (told not to open forward_sealed/ or any 2026 bar). Its scripts are in the session scratchpad (adv_work2/), not committed.
+Adversary report (verbatim):
+**Verdict: the kills are trustworthy, but they are mostly uninformative. The 167 bps/day bar is unreachable for these trigger and hold designs even with perfect foresight. I found no look-ahead, and the machinery detects planted edges.**
+
+**Ranked findings**
+
+1. **The bar cannot be met (the biggest issue).** I assumed a perfect-direction oracle, which takes every triggered trade in its profitable direction. Its mean |return| per trade and daily net at 10 bps cost:
+   - F1 A: oracle mean |ret| 54.8 bps per trade, oracle daily net 47 bps
+   - F1 B: 50.2 bps, 55 bps
+   - F2 A: 23.6 bps, 84 bps
+   - F2 B: 19.7 bps, 62 bps
+   - F3 B: 36.7 bps, 160 bps
+   F3 needs 37.8 bps gross per trade, which exceeds its oracle mean of 36.7. So the P2 spec could not have produced a survivor, and "Killed at >=167" is true by construction. It says nothing about whether a small gross edge exists.
+2. **Power check passed.** I planted a synthetic edge on each strategy's exit price and ran the unmodified `evaluate`:
+   - F2 +40 bps: 188 and 187 bps/day, passes_167 true, CI lower bound 167 and 170, beats control, Sharpe 23.
+   - F1 +170 bps: 169 and 229 bps/day, pass.
+   - F3 +40 bps: 211 bps/day, pass.
+   - F2 +20 bps and F1 +60 bps: correctly fail the 167 bar but show CI > 0.
+   - Planting 0 reproduces the original numbers.
+3. **No look-ahead found.**
+   - Truncation-invariance test: I cut the data at 2024-06-30 and recomputed. F1, F2 and F3 trade lists before the cut are identical (996, 5752 and 1068 trades).
+   - F1 threshold: `thr[i]` uses hourly sigma samples only through bar 60(h-1), which is before the start of bar i's hour. Brute-force quantiles at 4 indices match exactly, and the threshold is up to 2 hours stale, which is conservative.
+   - F1 sigma includes bar i, which is legitimate because the signal is taken at bar close.
+   - F2 median: `shift(1)` gives the window i-60..i-1, which is correct.
+   - F3: training uses `t < month start` and entry is at the hour open. Conservative detail: consecutive same-direction hours are charged 10 bps each, and merging them would cut cost only slightly.
+4. **Independent F2 recompute matches exactly.** I used my own numpy code with np.median over sliding windows and my own gap fill. Half A gave n=4496 and gross 0.5255 bps. Half B gave n=4698 and -0.9734 bps. I also verified the rolling std by hand and found 0 duplicate timestamps and 80 gaps.
+5. **Control is a weak null and the key is mislabelled.**
+   - `control_gross_p99.64` is actually `quantile(1 - ALPHA/4)`, which is the 99.82nd percentile. `beats_control` uses 1 - ALPHA/2, the 99.64th.
+   - Evidence: F3 B has gross 2.17 against a printed "p99.64" of 2.22, yet `beats_control` is true.
+   - The control draws random entries anywhere in the half with matched hold and sign mix, but it does not match volatility regime or hour of day. F1 trades only in high-vol regimes, so its own trade-level SE is 2.33 bps, while the control's spread is about 0.9 bps.
+   - Using F1's own SE, F1 B has t = 2.7 (p ~ 0.007, borderline against alpha 0.0071), and F1 A has t = 0.66. "Beats control" for F1 B is overstated. It is still far below cost. F3 B has t = 2.6.
+6. **F3 half A is empty by design, not a bug.** The loop starts at 2024-01 and the spec says so. The data begins 2021-12-01, so a full 730-day window exists only from 2023-12. Still, the survival rule says "every evaluated dev half". An empty A means F3 can never formally pass, which is a spec gap. It does not change the kill.
+7. **Daily P&L, Sharpe and CI logic is sound.** The circular 10-day block bootstrap gives a two-sided 99.29% interval. P&L is assigned by exit date and reindexed to all days. Sharpe uses sqrt(365). The power test confirms it. Minor: costs are 10 bps flat with no slippage or funding, and the 5-bar entry is next open.
+
+**Per-candidate verdicts**
+- F1: Killed. It is a known rediscovery of short-horizon reversal and liquidity provision. Half B shows 6.3 bps gross, and that is not robust, since half A shows 1.9. Excluding the top 5 trades takes B to 4.4. It earns only about 8 bps/day gross against a 167 bps/day bar. The kill is trustworthy.
+- F2: Killed. It is a known rediscovery of volume-shock momentum. Gross is about 0 (+0.5 in A, -1.0 in B, t = -2.1 in B). The kill is trustworthy.
+- F3: Killed. It is a known rediscovery of hour-of-day seasonality. Gross is 2.2 bps (t = 2.6), and the net loss is large. It was never tested across regimes, because half A is empty. The kill is trustworthy.
+- Survived: none.
+
+**Prior art (cited from memory, not checked):** Nagel 2012 "Evaporating Liquidity" and Avellaneda-Lee for F1. Gervais-Kaniel-Mingelgrin 2001 (the high-volume return premium) for F2. Eross-Urquhart-Wolfe 2019 and Baur et al. on Bitcoin intraday seasonality, plus the Heston-Korajczyk-Sadka 2010 intraday patterns, for F3.
+
+**Anything wrong with the conclusion:** "Nothing survived" is correct. But the report should state that 167 bps/day was infeasible by oracle bound, so P2 tested the bar rather than the existence of edge. Next rounds should either lower the bar or use triggers with a larger oracle ceiling. Fix the mislabelled key and add a vol-matched control.
+
+Verdicts recorded: F1 Killed (known rediscovery). F2 Killed (known rediscovery). F3 Killed (known rediscovery; never tested across regimes, spec gap). Survived: none.
+My own flaw, stated plainly: I did not compute oracle ceilings for F1-F3 before pre-registering the 167 bps/day bar. By the adversary's calculation the bar could not have been met by any of them even with perfect direction (F3 oracle 160 < 167). P2 therefore tested the bar, not the existence of an edge. Corrections: (1) key "control_gross_p99.64" is the 99.82nd percentile; beats_control uses the 99.64th; (2) F1 B "beats control" is overstated: against its own trade-level SE it is t = 2.7, borderline at alpha 0.0071; (3) the control does not match volatility regime or hour of day.
+Autopsy / relocation: kills at 167 bps/day say nothing about whether any gross edge exists. Any further round must (a) compute the oracle ceiling before fixing the bar, (b) use a vol-matched, hour-matched control, (c) state separately what net edge per trade exists and what bar it would clear, so the verdict is not decided by an infeasible threshold.
