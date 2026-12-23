@@ -54,3 +54,15 @@ inconsistent OHLC. Spot files switch from millisecond to microsecond timestamps
 Not obtained: any FX data (no source allowed or identified), tick/1s data for C5.
 Not yet done: split definition. The two halves and the walk-forward year must be
 fixed by date in a pre-registration BEFORE any signal is computed on this data.
+
+## 2026-12-23 D2: tick data pull and FX attempt (no hypothesis tested)
+Crypto ticks (for C5 only): spot BTCUSDT aggTrades from data.binance.vision
+(already-allowed host), 2026-11-01 to 2026-11-30 (30 days), reduced on download
+to 1-second bars (open/high/low/close, volume, signed volume, trade count) in
+data/ticks/. Raw trade files deleted after reduction. One month only; C5
+half-life estimates from it are a single regime and cannot support a general claim.
+FX: host datafeed.dukascopy.com was added to the environment allowlist (user
+approved). Two requests for one daily EURUSD 1-minute candle file failed with
+"ws_closed_mid_exchange" (tunnel closed mid-exchange, not a policy denial). No FX
+data obtained. C3 stays in reserve. Need a different FX source or a fix to the
+connection before it can be tested.
