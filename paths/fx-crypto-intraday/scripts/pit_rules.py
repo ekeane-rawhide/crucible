@@ -5,7 +5,7 @@ import numpy as np, pandas as pd
 
 def load(path="data/pit/panel.npz"):
     z = np.load(path, allow_pickle=False)
-    idx = pd.to_datetime(z["idx"], utc=True)
+    idx = pd.to_datetime(z["idx"], unit="us", utc=True)
     return z["open"].astype(np.float64), z["close"].astype(np.float64), z["qav"].astype(np.float64), z["funding"].astype(np.float64), list(z["syms"]), idx
 
 def periods(path, start, end, lookback=24, hold=8, topn=20, k=4, win=720, min_valid=600, min_std=0.002):

@@ -1,0 +1,183 @@
+{
+ "spec": "P7 in LEDGER.md",
+ "stage": "dev only",
+ "alpha": 0.0029411764705882353,
+ "A": {
+  "primary_cost6": {
+   "periods": 2638,
+   "gross_bps": 4.69362124667274,
+   "funding_bps": 0.0044859843818111705,
+   "cost_bps": 5.522934040940106,
+   "net_bps": -0.8248268098855543,
+   "gross_t_NW": 1.471618972729338,
+   "mean_daily_net": -2.472605823270567,
+   "daily_ci": [
+    -29.322776741793835,
+    27.881633974868368
+   ],
+   "sharpe": -0.16704391213897823,
+   "beats_null": false,
+   "null_p": 5.560290438462367,
+   "mean_daily_net_excl_collapse_window": -5.31289079855348,
+   "top3_contributors": [
+    "LUNAUSDT",
+    "MATICUSDT",
+    "DOGEUSDT"
+   ],
+   "mean_daily_net_excl_top3_pnl": -15.873834531842077,
+   "by_year": {
+    "2021": 5.744486030663489,
+    "2022": -9.877495856638452,
+    "2023": -2.703124149429103
+   },
+   "passes": false
+  },
+  "stress_cost12": {
+   "periods": 2638,
+   "gross_bps": 4.69362124667274,
+   "funding_bps": 0.0044859843818111705,
+   "cost_bps": 11.045868081880212,
+   "net_bps": -6.3477608508256615,
+   "gross_t_NW": 1.471618972729338,
+   "mean_daily_net": -19.02885582327056,
+   "daily_ci": [
+    -44.62999695608267,
+    10.521206732376143
+   ],
+   "sharpe": -1.280893120550785,
+   "beats_null": false,
+   "null_p": 5.474889995783923,
+   "mean_daily_net_excl_collapse_window": -21.858678344341026,
+   "top3_contributors": [
+    "LUNAUSDT",
+    "MATICUSDT",
+    "DOGEUSDT"
+   ],
+   "mean_daily_net_excl_top3_pnl": -32.43008453184208,
+   "by_year": {
+    "2021": -10.97557384957603,
+    "2022": -26.45968763746037,
+    "2023": -18.90478160799264
+   },
+   "passes": false
+  },
+  "INFO_cost3": {
+   "periods": 2638,
+   "gross_bps": 4.69362124667274,
+   "funding_bps": 0.0044859843818111705,
+   "cost_bps": 2.761467020470053,
+   "net_bps": 1.9366402105844984,
+   "gross_t_NW": 1.471618972729338,
+   "mean_daily_net": 5.805519176729434,
+   "daily_ci": [
+    -19.597204318769904,
+    34.451805026503294
+   ],
+   "sharpe": 0.39289936870118236,
+   "beats_null": false,
+   "null_p": 5.363638123319952,
+   "mean_daily_net_excl_collapse_window": 2.960002974340291,
+   "top3_contributors": [
+    "LUNAUSDT",
+    "MATICUSDT",
+    "DOGEUSDT"
+   ],
+   "mean_daily_net_excl_top3_pnl": -7.595709531842076,
+   "by_year": {
+    "2021": 14.104515970783249,
+    "2022": -1.5863999662274941,
+    "2023": 5.397704579852665
+   },
+   "passes": false
+  }
+ },
+ "B": {
+  "primary_cost6": {
+   "periods": 2743,
+   "gross_bps": 1.1364706456580977,
+   "funding_bps": 0.3660880069355576,
+   "cost_bps": 5.414327378782355,
+   "net_bps": -3.911768726188699,
+   "gross_t_NW": 0.31561544624129767,
+   "mean_daily_net": -11.726755864410498,
+   "daily_ci": [
+    -45.070625137528594,
+    21.24050961291694
+   ],
+   "sharpe": -0.7002445211382836,
+   "beats_null": false,
+   "null_p": 7.08677870522149,
+   "mean_daily_net_excl_collapse_window": -11.726755864410498,
+   "top3_contributors": [
+    "MYXUSDT",
+    "ZECUSDT",
+    "WIFUSDT"
+   ],
+   "mean_daily_net_excl_top3_pnl": -24.629419446895934,
+   "by_year": {
+    "2023": 22.154509778418827,
+    "2024": -31.960940473534393,
+    "2025": -8.51700603246872
+   },
+   "passes": false
+  },
+  "stress_cost12": {
+   "periods": 2743,
+   "gross_bps": 1.1364706456580977,
+   "funding_bps": 0.3660880069355576,
+   "cost_bps": 10.82865475756471,
+   "net_bps": -9.326096104971056,
+   "gross_t_NW": 0.31561544624129767,
+   "mean_daily_net": -27.957903405394102,
+   "daily_ci": [
+    -60.09661027543426,
+    6.952464918044476
+   ],
+   "sharpe": -1.6644745586235765,
+   "beats_null": false,
+   "null_p": 6.927756467242197,
+   "mean_daily_net_excl_collapse_window": -27.957903405394102,
+   "top3_contributors": [
+    "MYXUSDT",
+    "ZECUSDT",
+    "WIFUSDT"
+   ],
+   "mean_daily_net_excl_top3_pnl": -40.86056698787954,
+   "by_year": {
+    "2023": 6.380053256679699,
+    "2024": -48.6576617850098,
+    "2025": -24.51152658041393
+   },
+   "passes": false
+  },
+  "INFO_cost3": {
+   "periods": 2743,
+   "gross_bps": 1.1364706456580977,
+   "funding_bps": 0.3660880069355576,
+   "cost_bps": 2.7071636893911775,
+   "net_bps": -1.2046050367975223,
+   "gross_t_NW": 0.31561544624129767,
+   "mean_daily_net": -3.6111820939186945,
+   "daily_ci": [
+    -37.992283329715306,
+    29.55246069900945
+   ],
+   "sharpe": -0.2159500594558153,
+   "beats_null": false,
+   "null_p": 7.260374554621042,
+   "mean_daily_net_excl_collapse_window": -3.6111820939186945,
+   "top3_contributors": [
+    "MYXUSDT",
+    "ZECUSDT",
+    "WIFUSDT"
+   ],
+   "mean_daily_net_excl_top3_pnl": -16.513845676404134,
+   "by_year": {
+    "2023": 30.04173803928839,
+    "2024": -23.612579817796686,
+    "2025": -0.5197457584961166
+   },
+   "passes": false
+  }
+ }
+}

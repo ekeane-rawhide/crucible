@@ -1,0 +1,8 @@
+A primary_cost6 periods 2638 gross 4.69 (NW t 1.47) fund 0.00 cost 5.52 net -0.82 | daily -2.47 CI [-29.3,27.9] sharpe -0.17 | null False | exCollapse -5.31 exTop3 -15.87 | pass False
+A stress_cost12 periods 2638 gross 4.69 (NW t 1.47) fund 0.00 cost 11.05 net -6.35 | daily -19.03 CI [-44.6,10.5] sharpe -1.28 | null False | exCollapse -21.86 exTop3 -32.43 | pass False
+A INFO_cost3 periods 2638 gross 4.69 (NW t 1.47) fund 0.00 cost 2.76 net 1.94 | daily 5.81 CI [-19.6,34.5] sharpe 0.39 | null False | exCollapse 2.96 exTop3 -7.60 | pass False
+   by year (primary): {'2021': 5.7, '2022': -9.9, '2023': -2.7} top3: [np.str_('LUNAUSDT'), np.str_('MATICUSDT'), np.str_('DOGEUSDT')]
+B primary_cost6 periods 2743 gross 1.14 (NW t 0.32) fund 0.37 cost 5.41 net -3.91 | daily -11.73 CI [-45.1,21.2] sharpe -0.70 | null False | exCollapse -11.73 exTop3 -24.63 | pass False
+B stress_cost12 periods 2743 gross 1.14 (NW t 0.32) fund 0.37 cost 10.83 net -9.33 | daily -27.96 CI [-60.1,7.0] sharpe -1.66 | null False | exCollapse -27.96 exTop3 -40.86 | pass False
+B INFO_cost3 periods 2743 gross 1.14 (NW t 0.32) fund 0.37 cost 2.71 net -1.20 | daily -3.61 CI [-38.0,29.6] sharpe -0.22 | null False | exCollapse -3.61 exTop3 -16.51 | pass False
+   by year (primary): {'2023': 22.2, '2024': -32.0, '2025': -8.5} top3: [np.str_('MYXUSDT'), np.str_('ZECUSDT'), np.str_('WIFUSDT')]

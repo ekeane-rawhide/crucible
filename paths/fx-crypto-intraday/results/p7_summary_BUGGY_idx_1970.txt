@@ -1,0 +1,8 @@
+A primary_cost6 periods 0 gross nan (NW t nan) fund nan cost nan net nan | daily 0.00 CI [0.0,0.0] sharpe nan | null False | exCollapse 0.00 exTop3 0.00 | pass False
+A stress_cost12 periods 0 gross nan (NW t nan) fund nan cost nan net nan | daily 0.00 CI [0.0,0.0] sharpe nan | null False | exCollapse 0.00 exTop3 0.00 | pass False
+A INFO_cost3 periods 0 gross nan (NW t nan) fund nan cost nan net nan | daily 0.00 CI [0.0,0.0] sharpe nan | null False | exCollapse 0.00 exTop3 0.00 | pass False
+   by year (primary): {'2021': 0.0, '2022': 0.0, '2023': 0.0} top3: []
+B primary_cost6 periods 0 gross nan (NW t nan) fund nan cost nan net nan | daily 0.00 CI [0.0,0.0] sharpe nan | null False | exCollapse 0.00 exTop3 0.00 | pass False
+B stress_cost12 periods 0 gross nan (NW t nan) fund nan cost nan net nan | daily 0.00 CI [0.0,0.0] sharpe nan | null False | exCollapse 0.00 exTop3 0.00 | pass False
+B INFO_cost3 periods 0 gross nan (NW t nan) fund nan cost nan net nan | daily 0.00 CI [0.0,0.0] sharpe nan | null False | exCollapse 0.00 exTop3 0.00 | pass False
+   by year (primary): {'2023': 0.0, '2024': 0.0, '2025': 0.0} top3: []
