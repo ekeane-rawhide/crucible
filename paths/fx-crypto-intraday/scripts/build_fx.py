@@ -1,7 +1,7 @@
 import sys, glob, gzip, re
 import pandas as pd
 d = sys.argv[1]
-for p in ("EURUSD", "GBPUSD", "USDJPY"):
+for p in (sys.argv[2:] or ["EURUSD", "GBPUSD", "USDJPY"]):
     parts = []
     for f in sorted(glob.glob(f"{d}/dev/{p}-*.csv.gz")):
         df = pd.read_csv(gzip.open(f, "rt"))
@@ -19,5 +19,5 @@ for p in ("EURUSD", "GBPUSD", "USDJPY"):
     print("  weekday counts (Mon=0):", dict(pd.Series(wk).value_counts().sort_index()))
     print("  Friday last bar hours:", sorted(set(out[out.index.dayofweek == 4].index.hour))[-3:], " Sunday first bar hours:", sorted(set(out[out.index.dayofweek == 6].index.hour))[:3])
     print("  gaps >40h (missing weeks):", len(big), [str(i.date()) for i in big.index[:12]])
-    pip = 0.01 if p == "USDJPY" else 0.0001
+    pip = 0.01 if p.endswith("JPY") else 0.0001
     print("  median spread (pips) %.2f  mean %.2f  p90 %.2f" % ((out.spread / pip).median(), (out.spread / pip).mean(), (out.spread / pip).quantile(0.9)))
