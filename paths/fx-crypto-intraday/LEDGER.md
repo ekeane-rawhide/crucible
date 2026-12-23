@@ -381,3 +381,46 @@ H7 A n 730 tpd 1.0 gross 11.33 (t 1.85) hit 0.495 need 20.0 | daily10 1.3 daily2
 H7 B n 731 tpd 1.0 gross 2.42 (t 0.41) hit 0.506 need 20.0 | daily10 -7.6 daily20 -17.6 makerUB -1.6 CI [-23.2,6.9] | beat c1 False c2 False | sharpe -0.90 | pass False
 
 Sweeps run: none. Read of the numbers by me (NOT a verdict, adversary pending): no candidate passes the 10 bps/day bar in either half. H1 and H4 are net-negative in both halves. H4 gross is negative in both halves (-5.0 and -5.2 bps, t -1.1 and -1.5): breakout continuation loses, which would be a reversal LEAD only and is not claimed. H7 A gross 11.3 bps (t 1.85) is not repeated in B (2.4, t 0.41). Maker-cost figures are upper bounds only.
+
+## 2026-12-23 V3: adversary verdict on P3/R3
+Adversary: separate subagent; given P3 spec, p3_trades.py, run_p3.py, results and 1m data truncated to before 2026-01-01 (told not to read the ledger, forward_sealed/, or any 2026 bar).
+Adversary report (verbatim):
+**Verdicts: H1, H4 and H7 are all Killed at the pre-registered bar, and I found nothing that makes the kills untrustworthy.** I used only the allowed files. The data was truncated to bars before 2026-01-01 (last bar 2025-12-31 23:59), and nothing under crucible/paths was touched.
+
+**Findings, ranked (none changes the conclusion):**
+1. **Reproduction.** Re-running run_p3 on the truncated data reproduces the claimed numbers.
+   - H1 A: n 4380, gross 1.34 bps.
+   - H1 B: n 4383 against the claimed 4384. The last Dec-2025 trade exits into the sealed period, which I removed.
+   - Daily net: H4 -22.7 and -27.8 bps; H7 +1.3 and -7.6 bps.
+   - H7-A "beats control" is False.
+2. **Power.** I added a planted edge to each trade's gross and to the control-2 returns. The harness detects it.
+   - +25 bps: the bar is passed for all three rules in both halves. Both controls are beaten and the CI lower bounds are above 0, except H4-A, whose CI is [-3.8, 34.6]. H4 Sharpe is 1.65 and 2.09.
+   - +20 bps (near the bar for H1): H1 passes easily, with daily net 68 and 47 bps. H7 passes the bar, but H7-B has Sharpe 1.48 and a CI that includes 0, which fails the full survival rule. H4 fails the bar, with daily net 7.6 and 8.8 bps.
+   - The harness is neither vacuous nor over-strict. Its `passes_bar_10bps` flag covers the 10 bps bar only. Survival also needs the CI, controls and Sharpe, which are checked separately.
+3. **Look-ahead.** I found none.
+   - H1: the signal uses c[i-1] against c[i-240], and entry is at the open of bar i. The signal is fully known before entry.
+   - H4: the rolling max and min are shifted by one bar. The close of bar i triggers, and entry is at the open of bar i+1.
+   - H7: the signal uses o[i+30]/o[i] and entry is at o[i+30]. That is the same price, so the signal and fill coincide, but nothing from the future is used. It is slightly generous, not a leak.
+   - Truncation: cutting at 2024-06-30 left trades identical for H1 (5655), H4 (1480) and H7 (943).
+4. **Independent H1 half A.** I rebuilt it from the raw CSV with plain loops over 4-hourly timestamps. It gives n 4380 and mean gross 1.3370 bps, which matches the harness exactly.
+5. **Controls and statistics.**
+   - Control 1 draws entry times in-half with matched durations and permuted signs. That is a fair, weak null.
+   - Control 2 keeps the same trades and permutes signs, so it is a fair, stronger null.
+   - `beats_control` is computed at q = 1 - alpha/2 = 99.75% as stated.
+   - Daily P&L sums trade bps by exit day with zero-filled days. That is consistent, and exposure never exceeds 1x.
+   - Bootstrap: the circular 10-day blocks are fine. Sharpe: sqrt(365) scaling is fine.
+   - Minor caveats: control 2 is one-sided, so negative gross is judged only by the t-stat. The data has one gap (2023-03-24, 81 min, 80 flat-filled bars), which is immaterial. H4 trades cluster, so its t-stats are somewhat overstated, which makes the negative gross even less significant.
+6. **H4 negative gross and H7-A +11.3 bps are plausibly noise.**
+   - H4: gross is -5.0 and -5.2 bps, with t = -1.1 and -1.5. Pooled t is about -1.9, which is not significant even before multiplicity. A reversal would earn about +5 bps gross, well under the 10 bps cost. No follow-up is warranted.
+   - H7: gross is 11.3 bps (t 1.85) in A and 2.4 bps (t 0.41) in B. Pooled t is about 1.6. With K=10 it fails to beat either control. Not worth following up.
+7. **Prior art.**
+   - H1: Moskowitz-Ooi-Pedersen time-series momentum, plus intraday crypto momentum/reversal work such as Wen et al. 2022.
+   - H4: Donchian/turtle channel breakout, tested by Brock-Lakonishok-LeBaron. This is a known rediscovery.
+   - H7: Gao-Han-Li-Zhou intraday momentum, though they trade the last half-hour in equities, not a 5.5h hold. Also related to Zarattini opening-range-breakout work.
+
+Verdict per candidate: H1 Killed (known rediscovery), trustworthy. H4 Killed (known rediscovery), trustworthy. H7 Killed (known rediscovery), trustworthy.
+Each kill holds for these zero-parameter rules at flat 10 bps cost, one parameter set each. The data does not support claiming that BTC has no edge generally.
+Minor hygiene point: run_p3 loads the full file, so sealed bars can enter the exit price of the last Dec-2025 trade. The effect is negligible.
+
+Verdicts recorded: H1, H4, H7 Killed (known rediscovery). Survived: none. Holdout H and forward F still unused.
+Status of the whole path: 10 candidates tested across 3 rounds (C0, C1, C6, C2, F1, F2, F3, H1, H4, H7), 0 survivors, at 20 bps cost (P1), 10 bps cost with a 167 bps/day bar (P2, bar infeasible by oracle), and 10 bps cost with a 10 bps/day bar (P3, feasible). Autopsy: at 5m-4h horizons on BTC 1m/5m bars with flat taker costs, simple zero-parameter rules show gross edges of -5 to +11 bps per trade with no repeatable sign across halves. Remaining unexplored (not claimed dead): maker execution (needs order-book data not available here), funding carry with payments (ceiling about 1.8 bps/day), FX (no data obtained), cross-asset or order-flow signals.
