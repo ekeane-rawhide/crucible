@@ -424,3 +424,18 @@ Minor hygiene point: run_p3 loads the full file, so sealed bars can enter the ex
 
 Verdicts recorded: H1, H4, H7 Killed (known rediscovery). Survived: none. Holdout H and forward F still unused.
 Status of the whole path: 10 candidates tested across 3 rounds (C0, C1, C6, C2, F1, F2, F3, H1, H4, H7), 0 survivors, at 20 bps cost (P1), 10 bps cost with a 167 bps/day bar (P2, bar infeasible by oracle), and 10 bps cost with a 10 bps/day bar (P3, feasible). Autopsy: at 5m-4h horizons on BTC 1m/5m bars with flat taker costs, simple zero-parameter rules show gross edges of -5 to +11 bps per trade with no repeatable sign across halves. Remaining unexplored (not claimed dead): maker execution (needs order-book data not available here), funding carry with payments (ceiling about 1.8 bps/day), FX (no data obtained), cross-asset or order-flow signals.
+
+## 2026-12-23 S1: feasibility screen for round 4 (new data: taker flow, open interest, top-trader positioning). NO strategy outcome computed, nothing registered, nothing tested.
+User direction: "keep going until you succeed". Cap on rounds lifted. The pre-registration, sealed holdout/forward set and multiplicity correction stay, because they are what make a pass mean anything.
+New data pulled: 1,826 daily Binance USD-M futures metrics files (2021-12-01..2026-11-30: open interest, top-trader long/short ratio, taker long/short volume ratio); taker-buy volume added from the existing 1m klines (data/BTCUSDT_1m_flow.csv). Metrics are made available 5 minutes after create_time. Missing: OI 0.03% of minutes, top-trader ratio 16.38% of minutes.
+Candidate triggers written as signal generators only (scripts/p4_trades.py): J1 hourly taker-flow imbalance extreme (|z|>2 vs trailing 30d), trade with it, hold 60 bars. J2 open-interest flush (z<-2) with a >2 sigma 1h price move, fade the move, hold 240 bars. J3 top-trader long/short ratio extreme (|z|>2) at 4h boundaries, fade the crowd, hold 240 bars.
+Oracle ceilings on dev years only (perfect direction, mean |return| per trade; verbatim):
+J1 A n 790 tpd 1.08 oracle mean|ret| 29.8 oracle daily net@10 21.5 | gross/trade needed for 10bps/day 19.2
+J1 B n 867 tpd 1.19 oracle mean|ret| 26.7 oracle daily net@10 19.8 | gross/trade needed for 10bps/day 18.4
+J2 A n 195 tpd 0.27 oracle mean|ret| 112.1 oracle daily net@10 27.3 | gross/trade needed for 10bps/day 47.4
+J2 B n 104 tpd 0.14 oracle mean|ret| 98.2 oracle daily net@10 12.5 | gross/trade needed for 10bps/day 80.3
+J3 A n 197 tpd 0.27 oracle mean|ret| 56.2 oracle daily net@10 12.5 | gross/trade needed for 10bps/day 47.1
+J3 B n 344 tpd 0.47 oracle mean|ret| 85.0 oracle daily net@10 35.3 | gross/trade needed for 10bps/day 31.2
+Implied direction accuracy needed for 10 bps/day (uniform-accuracy approximation, (2p-1)*mean|ret| = needed gross): J1 about 82%; J2 about 74% (A) and 91% (B); J3 about 92% (A) and 68% (B).
+Screen decision (rule I applied to myself after P2's mistake): do not register a test whose perfect-foresight ceiling is under about 3x the bar or that needs more than about 60% accuracy. All three fail the screen. They are NOT tested and NOT counted in K, so no claim is made about them; the finding is only that triggers this rare cannot clear even a 10 bps/day bar at 10 bps cost unless they are right far more often than any result in this path suggests.
+Lesson: daily net = trades/day x (edge - cost). With a 10 bps round-trip cost, rare triggers cannot reach even 10 bps/day, and frequent triggers (P1-P3) show edges of -5 to +11 bps per trade with no repeatable sign. The lever that would change this is cost (maker execution) or a genuinely informative new feature, not more rules on price, volume, OI or positioning at these horizons.
