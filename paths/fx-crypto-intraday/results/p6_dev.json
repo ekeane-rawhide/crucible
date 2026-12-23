@@ -1,0 +1,147 @@
+{
+ "spec": "P6 in LEDGER.md",
+ "stage": "dev only",
+ "alpha": 0.003125,
+ "Y1": {
+  "A": {
+   "periods": 5272,
+   "gross_per_period_bps": 3.0761795036460358,
+   "gross_t": 1.9875236555433822,
+   "cost_per_period_bps": 9.409711684370258,
+   "net_per_period_bps": -6.333532180724223,
+   "mean_daily_net_bps": -37.94361551906603,
+   "mean_daily_net_bps_2x_cost": -94.3163427917933,
+   "daily_ci": [
+    -60.27842830356326,
+    -16.045577171120655
+   ],
+   "net_daily_sharpe": -2.977795937830214,
+   "passes_bar": false,
+   "by_year_mean_daily_net": {
+    "2021": -48.25041626554566,
+    "2022": -31.330155631984983,
+    "2023": -32.26097137243828
+   },
+   "null_p": 2.7384876861801004,
+   "beats_null": true,
+   "mean_daily_net_excl_LUNA_window": -39.54993412614028,
+   "passes_bar_excl_LUNA": false
+  },
+  "B": {
+   "periods": 5485,
+   "gross_per_period_bps": 0.046540278751081174,
+   "gross_t": 0.05169523818580911,
+   "cost_per_period_bps": 9.267456700091158,
+   "net_per_period_bps": -9.220916421340076,
+   "mean_daily_net_bps": -55.27511100661237,
+   "mean_daily_net_bps_2x_cost": -110.82920936726812,
+   "daily_ci": [
+    -72.82486754917673,
+    -39.69058526416521
+   ],
+   "net_daily_sharpe": -6.775884719845284,
+   "passes_bar": false,
+   "by_year_mean_daily_net": {
+    "2023": -58.88983411444928,
+    "2024": -43.13028087272291,
+    "2025": -65.63099806732897
+   },
+   "null_p": 1.8512455725759416,
+   "beats_null": false
+  }
+ },
+ "Y2": {
+  "A": {
+   "periods": 2637,
+   "gross_per_period_bps": 8.018301533299717,
+   "gross_t": 2.956881672376921,
+   "cost_per_period_bps": 5.572241183162685,
+   "net_per_period_bps": 2.446060350137031,
+   "mean_daily_net_bps": 7.329842208308357,
+   "mean_daily_net_bps_2x_cost": -9.367885064418918,
+   "daily_ci": [
+    -18.732461484558005,
+    41.04713685281387
+   ],
+   "net_daily_sharpe": 0.5068860665511957,
+   "passes_bar": false,
+   "by_year_mean_daily_net": {
+    "2021": 19.011385202883556,
+    "2022": 8.003100378478655,
+    "2023": -15.583829572356166
+   },
+   "null_p": 5.164128738634235,
+   "beats_null": true,
+   "mean_daily_net_excl_LUNA_window": 2.013884305847672,
+   "passes_bar_excl_LUNA": false
+  },
+  "B": {
+   "periods": 2743,
+   "gross_per_period_bps": 4.661289702784376,
+   "gross_t": 2.5832066431310525,
+   "cost_per_period_bps": 5.473386802770689,
+   "net_per_period_bps": -0.8120970999863141,
+   "mean_daily_net_bps": -2.4345162243305554,
+   "mean_daily_net_bps_2x_cost": -18.842712945642035,
+   "daily_ci": [
+    -19.277024844034017,
+    16.207459350686765
+   ],
+   "net_daily_sharpe": -0.25583223773743047,
+   "passes_bar": false,
+   "by_year_mean_daily_net": {
+    "2023": 13.400306850735905,
+    "2024": -11.430640295314944,
+    "2025": -1.396231390993417
+   },
+   "null_p": 3.873687304300005,
+   "beats_null": true
+  }
+ },
+ "Y3": {
+  "A": {
+   "periods": 648,
+   "gross_per_period_bps": -0.5425303906752416,
+   "gross_t": -1.034618429491503,
+   "cost_per_period_bps": 1.4272143436064,
+   "net_per_period_bps": -1.9697447342816414,
+   "mean_daily_net_bps": -1.9606675696075324,
+   "mean_daily_net_bps_2x_cost": -3.381304888589018,
+   "daily_ci": [
+    -3.5711283564265375,
+    -0.5612788636746592
+   ],
+   "net_daily_sharpe": -2.3362549476132437,
+   "passes_bar": false,
+   "by_year_mean_daily_net": {
+    "2021": -2.0308398906577767,
+    "2022": -2.1617570299355386,
+    "2023": -1.4176042197660308
+   },
+   "null_p": 1.1864390794243254,
+   "beats_null": false
+  },
+  "B": {
+   "periods": 602,
+   "gross_per_period_bps": -0.11955558810111193,
+   "gross_t": -0.27172611043023165,
+   "cost_per_period_bps": 1.4952153004763271,
+   "net_per_period_bps": -1.614770888577439,
+   "mean_daily_net_bps": -1.488655551184714,
+   "mean_daily_net_bps_2x_cost": -2.867092933859674,
+   "daily_ci": [
+    -2.808958375776154,
+    -0.14870140629723305
+   ],
+   "net_daily_sharpe": -2.2776885028300495,
+   "passes_bar": false,
+   "by_year_mean_daily_net": {
+    "2023": -1.4358275261665925,
+    "2024": -1.3360136152041937,
+    "2025": -1.6681951315649903
+   },
+   "null_p": 0.9290061328756122,
+   "beats_null": false
+  }
+ }
+}

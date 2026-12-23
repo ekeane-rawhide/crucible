@@ -543,3 +543,23 @@ Survival at Dev stage, ALL of: mean daily net >= bar in BOTH halves; block-boots
 Predictions with derivation: crypto xs at 100% turnover pays 12 bps per period of cost; reversal/momentum at these horizons would need a rank information coefficient of roughly 0.07-0.10 (capture 7.5-10% of the oracle) to clear 10 bps/day. Published cross-sectional crypto effects are at weekly horizons and weak intraday; the market-neutral structure removes beta but not costs. I predict Y1, Y2 are KILLED at the stated cost (gross per period near or below 12 bps, with the LUNA window carrying a disproportionate share if any gross exists). FX: the P5 single-pair tests showed zero gross; ranking across currencies could in principle differ but I predict Y3 KILLED. A survivor triggers a bug audit first, and its dependence on the collapse window is checked.
 Sealed adversary predictions: Y1 -> cross-sectional short-term reversal / liquidity provision in crypto (Nagel; crypto-specific reversal papers), costs dominate; Y2 -> cross-sectional crypto momentum (Liu-Tsyvinski-Wu), weekly not intraday; Y3 -> currency momentum (Menkhoff et al.) at much longer horizons, none intraday.
 Known weak points acknowledged in advance: survivorship in the coin list; perps funding ignored; equal weights; top-20 by own-venue volume; fixed UTC clock; no market-impact model for 4 coins per side (small size assumed, order sizes are retail).
+
+## 2026-12-23 R6: result of P6, dev stage only (verbatim; full numbers in results/p6_dev.json)
+Code: scripts/xs_rules.py + scripts/run_xs.py. 2026 files not loaded. alpha = 0.003125.
+Bug disclosure: my FIRST run had a timezone bug in the daily aggregation (a tz-aware vs naive index mismatch), so every daily figure printed 0.00 and every "pass False" was meaningless. Per-period numbers were correct and are identical in the rerun. I fixed ONLY the aggregation line and reran; the buggy output is kept in results/p6_summary_BUGGY_daily_zero.txt. No rule, bar or parameter was changed. I did see the per-period gross numbers (including Y2) before fixing the bug; the pass/fail bars were fixed in P6 beforehand.
+Units: bps. Period = one rebalance; daily = mean daily net of the market-neutral basket (bars: crypto 10, FX 2).
+
+Y1 A periods 5272 gross/period 3.08 (t 1.99) cost 9.41 net -6.33 | daily -37.94 (2x cost -94.32) CI [-60.3,-16.0] | beats_null True | sharpe -2.98 | pass False | excl LUNA: -39.55
+    by year: {'2021': -48.3, '2022': -31.3, '2023': -32.3}
+Y1 B periods 5485 gross/period 0.05 (t 0.05) cost 9.27 net -9.22 | daily -55.28 (2x cost -110.83) CI [-72.8,-39.7] | beats_null False | sharpe -6.78 | pass False 
+    by year: {'2023': -58.9, '2024': -43.1, '2025': -65.6}
+Y2 A periods 2637 gross/period 8.02 (t 2.96) cost 5.57 net 2.45 | daily 7.33 (2x cost -9.37) CI [-18.7,41.0] | beats_null True | sharpe 0.51 | pass False | excl LUNA: 2.01
+    by year: {'2021': 19.0, '2022': 8.0, '2023': -15.6}
+Y2 B periods 2743 gross/period 4.66 (t 2.58) cost 5.47 net -0.81 | daily -2.43 (2x cost -18.84) CI [-19.3,16.2] | beats_null True | sharpe -0.26 | pass False 
+    by year: {'2023': 13.4, '2024': -11.4, '2025': -1.4}
+Y3 A periods 648 gross/period -0.54 (t -1.03) cost 1.43 net -1.97 | daily -1.96 (2x cost -3.38) CI [-3.6,-0.6] | beats_null False | sharpe -2.34 | pass False 
+    by year: {'2021': -2.0, '2022': -2.2, '2023': -1.4}
+Y3 B periods 602 gross/period -0.12 (t -0.27) cost 1.50 net -1.61 | daily -1.49 (2x cost -2.87) CI [-2.8,-0.1] | beats_null False | sharpe -2.28 | pass False 
+    by year: {'2023': -1.4, '2024': -1.3, '2025': -1.7}
+
+Sweeps run: none. Read of the numbers by me (NOT a verdict, adversary pending): all six cells fail the pre-registered bar. Y1 (4h reversal) and Y3 (FX momentum) are clearly negative. Y2 (crypto 24h momentum, 8h hold) is the only interesting row: gross per period is positive in BOTH halves (+8.0 bps t 2.96; +4.7 bps t 2.58) and beats the random-rank null in both, but net is +7.3 bps/day (CI -18.7..+41) then -2.4 bps/day, below the 10 bps bar, Sharpe 0.51 and -0.26, and its 2021-2022 profit shrinks to +2.0 bps/day with the LUNA window excluded. A gross effect of this size is a lead only: it is within the cost of the rebalance (about 5.5 bps per period) and the Dev B year pattern is 13.4 / -11.4 / -1.4.

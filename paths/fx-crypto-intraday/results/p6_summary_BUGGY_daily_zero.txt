@@ -1,0 +1,12 @@
+Y1 A periods 5272 gross/period 3.08 (t 1.99) cost 9.41 net -6.33 | daily 0.00 (2x cost 0.00) CI [0.0,0.0] | beats_null True | sharpe nan | pass False | excl LUNA: 0.00
+    by year: {'2021': 0.0, '2022': 0.0, '2023': 0.0}
+Y1 B periods 5485 gross/period 0.05 (t 0.05) cost 9.27 net -9.22 | daily 0.00 (2x cost 0.00) CI [0.0,0.0] | beats_null False | sharpe nan | pass False 
+    by year: {'2023': 0.0, '2024': 0.0, '2025': 0.0}
+Y2 A periods 2637 gross/period 8.02 (t 2.96) cost 5.57 net 2.45 | daily 0.00 (2x cost 0.00) CI [0.0,0.0] | beats_null True | sharpe nan | pass False | excl LUNA: 0.00
+    by year: {'2021': 0.0, '2022': 0.0, '2023': 0.0}
+Y2 B periods 2743 gross/period 4.66 (t 2.58) cost 5.47 net -0.81 | daily 0.00 (2x cost 0.00) CI [0.0,0.0] | beats_null True | sharpe nan | pass False 
+    by year: {'2023': 0.0, '2024': 0.0, '2025': 0.0}
+Y3 A periods 648 gross/period -0.54 (t -1.03) cost 1.43 net -1.97 | daily 0.00 (2x cost 0.00) CI [0.0,0.0] | beats_null False | sharpe nan | pass False 
+    by year: {'2021': 0.0, '2022': 0.0, '2023': 0.0}
+Y3 B periods 602 gross/period -0.12 (t -0.27) cost 1.50 net -1.61 | daily 0.00 (2x cost 0.00) CI [0.0,0.0] | beats_null False | sharpe nan | pass False 
+    by year: {'2023': 0.0, '2024': 0.0, '2025': 0.0}
