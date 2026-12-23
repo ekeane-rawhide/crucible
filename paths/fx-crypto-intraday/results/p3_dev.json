@@ -1,0 +1,137 @@
+{
+ "spec": "P3 in LEDGER.md",
+ "stage": "dev only",
+ "alpha": 0.005,
+ "H1": {
+  "A": {
+   "n": 4380,
+   "trades_per_day": 6.0,
+   "gross_mean_bps": 1.3370470676607424,
+   "gross_t_two_sided": 0.7875042790200584,
+   "hit_rate": 0.4547945205479452,
+   "needed_gross_for_10bps_day": 11.666666666666666,
+   "mean_daily_net_10": -51.85619526665541,
+   "mean_daily_net_20": -111.84249663651843,
+   "mean_daily_net_maker4_UPPER_BOUND": -15.864414444737605,
+   "daily_ci_99.5": [
+    -79.48731705400661,
+    -23.274870870064962
+   ],
+   "control1_random_times_p99.75": 4.777391651422888,
+   "control2_same_times_permuted_signs_p99.75": 4.724936823650709,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -3.5824303554670585,
+   "passes_bar_10bps": false
+  },
+  "B": {
+   "n": 4384,
+   "trades_per_day": 6.0,
+   "gross_mean_bps": -2.252112930485101,
+   "gross_t_two_sided": -1.4486998678350034,
+   "hit_rate": 0.4678375912408759,
+   "needed_gross_for_10bps_day": 11.66742700729927,
+   "mean_daily_net_10": -73.44885563565497,
+   "mean_daily_net_20": -133.40781596397233,
+   "mean_daily_net_maker4_UPPER_BOUND": -37.47347943866453,
+   "daily_ci_99.5": [
+    -97.07762837759732,
+    -48.367044412107
+   ],
+   "control1_random_times_p99.75": 4.513244741887241,
+   "control2_same_times_permuted_signs_p99.75": 4.42361784697043,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -5.831247018127493,
+   "passes_bar_10bps": false
+  }
+ },
+ "H4": {
+  "A": {
+   "n": 1107,
+   "trades_per_day": 1.52,
+   "gross_mean_bps": -4.972306909410879,
+   "gross_t_two_sided": -1.107564590357532,
+   "hit_rate": 0.3893405600722674,
+   "needed_gross_for_10bps_day": 16.594399277326108,
+   "mean_daily_net_10": -22.704580477695675,
+   "mean_daily_net_20": -37.86896403933951,
+   "mean_daily_net_maker4_UPPER_BOUND": -13.605950340709372,
+   "daily_ci_99.5": [
+    -41.7374827589224,
+    -3.1332810825389337
+   ],
+   "control1_random_times_p99.75": 9.46147562044482,
+   "control2_same_times_permuted_signs_p99.75": 12.47567373104691,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -2.4811334430120984,
+   "passes_bar_10bps": false
+  },
+  "B": {
+   "n": 1339,
+   "trades_per_day": 1.83,
+   "gross_mean_bps": -5.212001052100521,
+   "gross_t_two_sided": -1.5121157614759515,
+   "hit_rate": 0.4324122479462285,
+   "needed_gross_for_10bps_day": 15.45929798356983,
+   "mean_daily_net_10": -27.792303906610215,
+   "mean_daily_net_20": -46.09599747706166,
+   "mean_daily_net_maker4_UPPER_BOUND": -16.810087764339357,
+   "daily_ci_99.5": [
+    -42.51394204243293,
+    -12.47971819441179
+   ],
+   "control1_random_times_p99.75": 7.588887775869434,
+   "control2_same_times_permuted_signs_p99.75": 10.349442928143752,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -3.243311695642103,
+   "passes_bar_10bps": false
+  }
+ },
+ "H7": {
+  "A": {
+   "n": 730,
+   "trades_per_day": 1.0,
+   "gross_mean_bps": 11.326371344328695,
+   "gross_t_two_sided": 1.8456363032714884,
+   "hit_rate": 0.4945205479452055,
+   "needed_gross_for_10bps_day": 20.0,
+   "mean_daily_net_10": 1.326371344328695,
+   "mean_daily_net_20": -8.673628655671305,
+   "mean_daily_net_maker4_UPPER_BOUND": 7.326371344328698,
+   "daily_ci_99.5": [
+    -15.61422276993835,
+    19.274165653436167
+   ],
+   "control1_random_times_p99.75": 14.659588024050706,
+   "control2_same_times_permuted_signs_p99.75": 15.588902787078073,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": 0.15293367560838275,
+   "passes_bar_10bps": false
+  },
+  "B": {
+   "n": 731,
+   "trades_per_day": 1.0,
+   "gross_mean_bps": 2.421964429689429,
+   "gross_t_two_sided": 0.40672222647070255,
+   "hit_rate": 0.506155950752394,
+   "needed_gross_for_10bps_day": 20.0,
+   "mean_daily_net_10": -7.578035570310574,
+   "mean_daily_net_20": -17.578035570310572,
+   "mean_daily_net_maker4_UPPER_BOUND": -1.5780355703105728,
+   "daily_ci_99.5": [
+    -23.243150526863307,
+    6.882350834832003
+   ],
+   "control1_random_times_p99.75": 12.776116872248252,
+   "control2_same_times_permuted_signs_p99.75": 17.017688539882613,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -0.8998534526778603,
+   "passes_bar_10bps": false
+  }
+ }
+}

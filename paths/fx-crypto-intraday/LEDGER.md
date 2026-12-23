@@ -368,3 +368,16 @@ Per-trade results also reported two-sided: a significantly NEGATIVE gross would 
 Predictions with derivation: P1/P2 measured gross edges of 0 to 6 bps at 5m-1h horizons, i.e. accuracy near 50-51%. H1 needs 54%, H4 and H7 need 58-59%. I predict all three are KILLED (gross per trade under 6 bps, daily net below zero). Longer holds raise oracle ceilings but not accuracy. A survivor triggers a bug audit first.
 Sealed adversary predictions: H1 -> time-series momentum (Moskowitz-Ooi-Pedersen) at intraday horizons, weak after costs; H4 -> Donchian/turtle breakout; H7 -> Gao-Han-Li-Zhou intraday momentum, shaky out of its equity setting.
 Known weak points acknowledged in advance: (a) control 2 is a strong null by design; (b) 10 bps flat cost, no slippage; (c) one parameter set per rule, no sweeps.
+
+## 2026-12-23 R3: result of P3, dev stage only (verbatim; full numbers in results/p3_dev.json)
+Code: scripts/p3_trades.py + scripts/run_p3.py, run once. H and F NOT evaluated. alpha = 0.005.
+Units: bps. gross = per trade; daily = mean daily net on unit notional (bar: 10). need = gross per trade needed for 10 bps/day.
+
+H1 A n 4380 tpd 6.0 gross 1.34 (t 0.79) hit 0.455 need 11.7 | daily10 -51.9 daily20 -111.8 makerUB -15.9 CI [-79.5,-23.3] | beat c1 False c2 False | sharpe -3.58 | pass False
+H1 B n 4384 tpd 6.0 gross -2.25 (t -1.45) hit 0.468 need 11.7 | daily10 -73.4 daily20 -133.4 makerUB -37.5 CI [-97.1,-48.4] | beat c1 False c2 False | sharpe -5.83 | pass False
+H4 A n 1107 tpd 1.52 gross -4.97 (t -1.11) hit 0.389 need 16.6 | daily10 -22.7 daily20 -37.9 makerUB -13.6 CI [-41.7,-3.1] | beat c1 False c2 False | sharpe -2.48 | pass False
+H4 B n 1339 tpd 1.83 gross -5.21 (t -1.51) hit 0.432 need 15.5 | daily10 -27.8 daily20 -46.1 makerUB -16.8 CI [-42.5,-12.5] | beat c1 False c2 False | sharpe -3.24 | pass False
+H7 A n 730 tpd 1.0 gross 11.33 (t 1.85) hit 0.495 need 20.0 | daily10 1.3 daily20 -8.7 makerUB 7.3 CI [-15.6,19.3] | beat c1 False c2 False | sharpe 0.15 | pass False
+H7 B n 731 tpd 1.0 gross 2.42 (t 0.41) hit 0.506 need 20.0 | daily10 -7.6 daily20 -17.6 makerUB -1.6 CI [-23.2,6.9] | beat c1 False c2 False | sharpe -0.90 | pass False
+
+Sweeps run: none. Read of the numbers by me (NOT a verdict, adversary pending): no candidate passes the 10 bps/day bar in either half. H1 and H4 are net-negative in both halves. H4 gross is negative in both halves (-5.0 and -5.2 bps, t -1.1 and -1.5): breakout continuation loses, which would be a reversal LEAD only and is not claimed. H7 A gross 11.3 bps (t 1.85) is not repeated in B (2.4, t 0.41). Maker-cost figures are upper bounds only.
