@@ -637,3 +637,44 @@ B INFO_cost3 periods 2743 gross 1.14 (NW t 0.32) fund 0.37 cost 2.71 net -1.20 |
    by year (primary): {'2023': 22.2, '2024': -32.0, '2025': -8.5} top3: [np.str_('MYXUSDT'), np.str_('ZECUSDT'), np.str_('WIFUSDT')]
 
 Sweeps run: none. Read of the numbers by me (NOT a verdict, adversary pending): fails the pre-registered bar in both halves by a wide margin. Gross per period is +4.69 bps (NW t 1.47) in A and +1.14 bps (NW t 0.32) in B, against 5.4-5.5 bps of cost; funding is about zero (+0.37 in B). The null is not beaten and the NW t is far below the 2.97 needed. Daily net -2.5 and -11.7 bps at 6 bps/side; even at the informational 3 bps/side it is +5.8 then -3.6 bps/day. Compared with Y2 on the hand-picked 50-coin universe (gross +8.0 / +4.7 bps, t 2.96 / 2.58) the point-in-time gross is roughly 40% and 75% lower, which is consistent with the P6 adversary's concern that the hand-picked list inflated the lead.
+
+## 2026-12-23 V7: adversary verdict on P7/R7
+Adversary: separate subagent; given the P7 spec, build_pit.py, pit_rules.py, run_pit.py, results, the panel and the raw monthly zips (told not to read the ledger; no 2026 data exists locally).
+Adversary report (verbatim):
+**Verdict: Killed.** I could not break it in either direction. The kill is trustworthy for the stated bar. It rests on gross (4.7 and 1.1 bps per period) being below cost (about 5.5 bps), not on test strictness. The one caveat is that the bar is underpowered for small real edges (finding 1).
+
+**Ranked findings**
+1. **The bar is strict.** I added a constant per period to the longs' returns and subtracted it from the shorts', then ran `run_pit.evaluate` unchanged.
+   - Half A passes at +10 bps added (gross about 14.7).
+   - Half B fails at 14.5 and 15 because the bootstrap CI lower bound is -0.4. It passes at +15.5 added (gross about 16.6 in B, 20.2 in A).
+   - So the smallest planted gross per period that passes both halves is about 16 to 20 bps. A real edge of 9 bps gross would give about 10 bps/day net and still fail on the CI and Sharpe tests.
+   - This does not rescue the claim: observed gross is below cost.
+2. **Gross is statistically indistinguishable from zero, and the half-A to half-B drop is noise.**
+   - Standard error of mean gross is about 2.9 bps (A) and 3.6 bps (B); the median per period is -0.7 and +0.4 bps.
+   - Sensitivities that were not pre-registered (my own, not part of the claim): top-10 gross 6.4 (t 2.8) in A and 3.4 (t 1.6) in B; top-30 5.6 in A and -0.3 in B; 48h lookback 10.95 (t 3.8) in A and 5.8 (t 1.6) in B.
+   - The 48h result is a post-hoc cell and is not evidence of an edge. It is worth noting only because the first trace of an edge sits there.
+3. **Funding is slightly mis-timed for non-8h coins, but it is immaterial.**
+   - Some coins settle funding every 1h, 2h or 4h (FTT, BNX, and many later symbols). `pit_rules` charges only the settlement at i+8.
+   - Charging every settlement in (i, i+8] gives funding of -0.13 bps (A) and +0.70 bps (B), against the spec's 0.00 and 0.37.
+   - The sign convention (`pnl = -sum(w * rate)`, longs pay when the rate is positive) is correct, and the rate is a fraction.
+4. **A few exits are stale.** 12 selected legs in A use a forward-filled exit price (none in B). Examples: LUNA (3 legs), SOL, XRP and FTM, which look like single-hour data holes. Their total effect is small.
+
+**Checks that passed**
+- Panel integrity: I compared open, close and qav against the raw zips for 9 symbols across all months (BTC, ETH, DOGE, LUNA (delisted), FTT, 1000PEPE and BNX (late-listed), WAVES, XEM and BNX (gaps)). 0 mismatches in all three columns. Timestamps are aligned on the hour, and the raw archive's millisecond-to-microsecond switch is handled. Funding matches exactly at settlement hours.
+- Look-ahead: the code audit found no problem: the windows are rows i-720 to i-1, entry is open[i], and the signal ends at close[i-1]. I also zeroed the panel after 2022-05-10, 2023-03-01 and 2025-01-01 and re-ran. Weights and universes matched for all 1,388, 2,273 and 4,289 comparable periods respectively, with 0 mismatches.
+- Independent recompute: my own loop gives half A gross 4.694 bps over 2,638 periods and half B 1.136 bps over 2,743 periods. The maximum per-period difference from the original is about 1e-12.
+- Universe: the pool before the top-20 cut grows from 80 to 532 coins. The 20 bps filter removes only frozen or dead symbols (std of 0 bps). No stablecoin or fiat-like pair reaches the top 20. The lowest-volatility members are BTC and BNB, at about 35 to 55 bps hourly std, and they are legitimate. The filter does not bias the result. The top-20 choice matters in magnitude, as the sensitivities show, but it does not flip the sign.
+
+**Hindsight in the earlier universe (item 7).** The evidence does not support it.
+- Restricting to coins that were still alive at the end lowers gross to 3.0 (A) and 0.07 (B), not toward 8.0 and 4.7.
+- Delisted-only is small and noisy: 0.26 in A and 1.51 in B.
+- Y2's 8.0/4.7 versus 4.7/1.1 is a difference of about 1 standard error (A) and 1 to 2 (B). The more likely explanations are noise or the hand-picked set and its instrument. I did not check the spot-versus-perp difference.
+
+**Prior art.** From memory only, not verified: published crypto cross-sectional momentum is mostly at weekly horizons, and 1-day horizons tend toward reversal. This is a known-weak result, not a discovery.
+
+**Caveats on the conclusion:** the conclusion is "no detectable edge at this size", not "proven zero". The 1h exit and entry conventions are conservative. 6 bps per side is untested against real fills. All the tests are on dev data only.
+
+Verdict recorded: Y2P Killed (known rediscovery, weak result). Survived: none.
+CORRECTION to my own R7 note (nothing above edited): I wrote that the lower point-in-time gross was "consistent with the P6 adversary's concern that the hand-picked list inflated the lead". The V7 adversary's evidence does not support that: restricting to coins alive at the end lowers gross to 3.0 / 0.07 bps, delisted-only is small and noisy, and the Y2-versus-Y2P difference is only about 1 to 2 standard errors. The honest reading is that Y2's lead was most likely noise (plus a different instrument and coin set), not proven hindsight bias. I also told the user the earlier lead "looks like hindsight"; that overstated it.
+Also recorded, not chased: the adversary's non-pre-registered 48h-lookback cell (gross 10.95 bps t 3.8 in A, 5.8 bps t 1.6 in B) is a post-hoc cell found on dev data. At about 5.4 bps of cost it would net roughly +5 bps/period in A and about +0.4 in B, below the 10 bps/day bar in B, so it would fail anyway. Testing it properly would be a new candidate (K = 18) and its only clean test would be the 2026 data, which has not been downloaded.
+Path status: 17 candidates tested (C0, C1, C6, C2, F1, F2, F3, H1, H4, H7, X1, X2, X3, Y1, Y2, Y3, Y2P), 0 survivors. Every adversary found the kills trustworthy.
