@@ -563,3 +563,48 @@ Y3 B periods 602 gross/period -0.12 (t -0.27) cost 1.50 net -1.61 | daily -1.49 
     by year: {'2023': -1.4, '2024': -1.3, '2025': -1.7}
 
 Sweeps run: none. Read of the numbers by me (NOT a verdict, adversary pending): all six cells fail the pre-registered bar. Y1 (4h reversal) and Y3 (FX momentum) are clearly negative. Y2 (crypto 24h momentum, 8h hold) is the only interesting row: gross per period is positive in BOTH halves (+8.0 bps t 2.96; +4.7 bps t 2.58) and beats the random-rank null in both, but net is +7.3 bps/day (CI -18.7..+41) then -2.4 bps/day, below the 10 bps bar, Sharpe 0.51 and -0.26, and its 2021-2022 profit shrinks to +2.0 bps/day with the LUNA window excluded. A gross effect of this size is a lead only: it is within the cost of the rebalance (about 5.5 bps per period) and the Dev B year pattern is 13.4 / -11.4 / -1.4.
+
+## 2026-12-23 V6: adversary verdict on P6/R6
+Adversary: separate subagent; given the P6 spec, xs_rules.py, run_xs.py, results, dev-only crypto panels and FX files truncated to before 2026-01-01 (told not to read the ledger or any sealed folder).
+Adversary report (verbatim):
+**Adversary report P6 (crypto/FX cross-sectional). Dev data only (crypto to 2025-12-31; FX truncated before 2026).**
+
+**Bottom line:** I found no bug that makes a real effect look dead. The kills hold. Y2's gross effect is probably real but small, and part of it is non-tradable tail events. It sits below any plausible cost.
+
+**Ranked findings**
+1. **Machinery has power.**
+   - Y2: I planted +X bps per period (long basket +X, short basket -X) and ran the real `evaluate`. Gross rose by exactly X. Y2 passes every criterion in both halves (bar, bootstrap CI, Sharpe >=1.5, null, LUNA-excluded) at X about 6.5. That is total gross about 14.5 bps per period in A and about 11.2 in B. At X=6 it narrowly fails (CI lower bounds -0.4 and -1.9).
+   - FX: with the same plant, Y3 passes at X about 4 (gross about 3.5-3.9 bps per day). Nothing in cost, daily series, CI, null or Sharpe blocks a real edge.
+2. **Look-ahead: none found.**
+   - Volume ranking uses shift(1). Signal is close[i-1] against open[i-lookback]; entry at open[i].
+   - Truncation test: Y2 weights are identical when data are cut at 2022-12-31 and at 2023-07-02. Scrambling all data after 2022-03-01 leaves earlier weights unchanged.
+   - FX signal ends at the 07:00 open, which is also the entry price. This is an idealisation, not look-ahead.
+   - Small defect: the panel has 14 missing hours (e.g. 2021-08-13 02-05), so positional offsets i-24 and i+8 are off by up to 4 hours around those gaps. Negligible.
+3. **Independent recompute of Y2 A (my own code):** 2637 periods, gross +8.018 bps, t 2.96. This matches theirs exactly. Half B matches to 0.002 bps (4.663 against 4.661); the largest single-period difference is 5 bps, from tie or order handling.
+4. **Cost model is correct for continuous 8h rebalancing.**
+   - Cost is 6 bps x sum|dw| against the previous basket. Y2 comes to 5.57 bps per period in A and 5.47 in B, versus a ceiling of 12.
+   - Cosmetic bug: in `evaluate`, the line `prev = p["w"] if (...hold_h...) else {}` is immediately overwritten by `prev = p["w"]`, and `hold_h` is a leaked global. The only gap (one in A) changes nothing: cost is 5.572 either way.
+   - Not modelled: weight drift, final liquidation, perp funding and market impact. None would reverse a kill.
+5. **Y2 lead (exploratory, not verdicts).**
+   - Fragile to the collapse coins: LUNA alone contributes +2.6 of the 8.0 bps per period in A. Excluding LUNA, FTT and UST gives A gross 5.3 (t 2.1) and B 4.3 (t 2.4). LUNA's price goes to 0.0000 (2022-05-13), then there is an 18-day gap, then the relaunched token at about $9.85. Shorting it in the collapse was not realistically capturable.
+   - Outliers: median per-period gross is 1.7 bps in A and -0.1 in B. The 10%-trimmed mean is 3.0 and 1.6. Dropping the top 3 contributing coins leaves 3.0 bps in A and 1.4 in B.
+   - Unstable over time: gross by year is 11.8 (2021), 8.3 (2022), 0.5 (2023 H1), 9.7 (2023 H2), 1.7 (2024), 5.1 (2025).
+   - Universe size: top-10 gives A 10.7 / B 5.9; top-30 gives A 8.0 / B 3.6. Gross shrinks as the universe widens.
+   - Serial correlation: lag-1 autocorrelation is 0.13 in A and 0.06 in B. Newey-West t is 2.43 in both halves, against raw 2.96 and 2.58. The raw t is mildly inflated; at 2.4 it is still well below the 3.0 that the pre-registered alpha=0.003125 implies. The 2.4 includes LUNA.
+   - Hindsight/survivorship: I expect it to be conservative for momentum. Survivors that bounced hurt the short leg, and dead coins that would have paid shorts are absent. I did not test this.
+6. **Null fairness.** The random-rank null uses the same eligible coins and the same returns, and has mean zero. Its 99.84th percentile is about 5 bps in A and 3.9 in B. The test is fair. Y2 beats it, but only the pooled mean is tested, and LUNA sits inside that pool.
+7. **Prior art.** Y2 is a known cross-sectional momentum family (Liu-Tsyvinski-Wu). It is documented at weekly horizons; the intraday evidence is thin. Y1 is known short-term reversal. Y3 is currency momentum at much longer horizons.
+
+**Verdicts**
+- Y1: Killed. Gross is +3.1 bps in A and 0.05 in B, against about 9.3 bps of cost per period. Not close.
+- Y2: Killed at the pre-registered bar. Gross is positive in both halves, but net is +7.3 then -2.4 bps per day, and at 2x cost it is -9.4 and -18.8. Its gross is a known-family rediscovery (weak, intraday-compressed), not a survivor.
+- Y3: Killed. Gross is -0.5 and -0.1 bps with t of about -1, against a 1.4-1.5 bps cost. There is no gross edge to rescue.
+
+**Trustworthy?** Yes. The kills are trustworthy: no look-ahead, correct costs, a power check passed, and my recompute matches.
+
+**Y2 assessment:** the gross effect is likely real but weak, about 3-5 bps per period outside the collapse and tail events. That is not tradable at 5.5 bps of cost, and the evidence is concentrated in a few coins and periods. A caveat on "real": the data cannot separate it from a hindsight-chosen universe, and the 50 coins were picked from memory. A clean test would need a point-in-time universe, which this data cannot supply.
+
+Verdicts recorded: Y1, Y2, Y3 Killed. Survived: none. Holdout H and forward F (crypto and FX) never loaded.
+Why I am NOT registering a Y2 follow-up (decision, not an omission): Y2's gross outside the collapse coins is about 3-5 bps per period (adversary), and the best plausible turnover cut would bring cost to roughly 3 bps, so a follow-up could net roughly 1-2 bps per period (about 3-6 bps/day) on a hindsight-chosen universe. The 10 bps/day bar was fixed before the results; lowering it to fit a lead I have already seen would be shopping for a bar, and a clean test needs a point-in-time universe this data cannot supply. The lead is recorded here for anyone who can supply that data or a cheaper execution cost.
+Path status: 16 candidates tested (C0, C1, C6, C2, F1, F2, F3, H1, H4, H7, X1, X2, X3, Y1, Y2, Y3), 0 survivors, every adversary found the kills trustworthy. One lead: crypto 24h cross-sectional momentum, gross about 3-5 bps per period outside tail events, below cost.
+Autopsy: market-neutral cross-sectional structure raises the oracle ceiling by two orders of magnitude but not the captured edge; captured gross stays within a few bps per rebalance, the same order as costs.
