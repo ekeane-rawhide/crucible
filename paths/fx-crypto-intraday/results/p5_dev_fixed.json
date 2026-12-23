@@ -1,0 +1,233 @@
+{
+ "spec": "P5 in LEDGER.md",
+ "stage": "dev only",
+ "alpha": 0.0038461538461538464,
+ "X1": {
+  "A": {
+   "n_trades": 1753,
+   "gross_mean_bps": 0.06901763102977393,
+   "gross_t": 0.10745130759277789,
+   "hit": 0.48488305761551626,
+   "net_per_trade_bps": -0.9034910362780852,
+   "mean_daily_net_bps": -0.810967632665378,
+   "mean_daily_net_bps_2x_cost": -1.6838850386001847,
+   "mean_daily_net_bps_observed_spread": -0.19788331572007495,
+   "daily_ci_99.8": [
+    -2.693791817421976,
+    0.9378201175095284
+   ],
+   "control1_p99.81": 1.600841998918726,
+   "control2_p99.81": 1.8107680666327042,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -0.7565582849384926,
+   "passes_2bps": false,
+   "per_pair": {
+    "EURUSD": {
+     "n": 617,
+     "gross_mean_bps": 0.3432033559263875,
+     "hit": 0.47649918962722854
+    },
+    "GBPUSD": {
+     "n": 625,
+     "gross_mean_bps": -0.968466639413139,
+     "hit": 0.4944
+    },
+    "USDJPY": {
+     "n": 511,
+     "gross_mean_bps": 1.0068944935847837,
+     "hit": 0.48336594911937375
+    }
+   }
+  },
+  "B": {
+   "n_trades": 1566,
+   "gross_mean_bps": -0.014506530702583328,
+   "gross_t": -0.02795624383318008,
+   "hit": 0.5044699872286079,
+   "net_per_trade_bps": -0.9477220892006941,
+   "mean_daily_net_bps": -0.7575971371558381,
+   "mean_daily_net_bps_2x_cost": -1.5035979358327352,
+   "mean_daily_net_bps_observed_spread": -0.23136833249309857,
+   "daily_ci_99.8": [
+    -2.0531797985926405,
+    0.5068638861989133
+   ],
+   "control1_p99.81": 1.462341199697808,
+   "control2_p99.81": 1.4195895109495673,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -0.9500585876826433,
+   "passes_2bps": false,
+   "per_pair": {
+    "EURUSD": {
+     "n": 557,
+     "gross_mean_bps": -0.7216354073495633,
+     "hit": 0.4883303411131059
+    },
+    "GBPUSD": {
+     "n": 563,
+     "gross_mean_bps": -0.49174234383266346,
+     "hit": 0.5097690941385435
+    },
+    "USDJPY": {
+     "n": 446,
+     "gross_mean_bps": 1.4710417811463017,
+     "hit": 0.5179372197309418
+    }
+   }
+  }
+ },
+ "X2": {
+  "A": {
+   "n_trades": 1942,
+   "gross_mean_bps": -0.4642688890742275,
+   "gross_t": -0.7438445124235722,
+   "hit": 0.5072090628218332,
+   "net_per_trade_bps": -1.4271928006930983,
+   "mean_daily_net_bps": -1.4191543363778787,
+   "mean_daily_net_bps_2x_cost": -2.376654713420299,
+   "mean_daily_net_bps_observed_spread": -0.7519705642701208,
+   "daily_ci_99.8": [
+    -3.764289773040365,
+    0.7875598124469554
+   ],
+   "control1_p99.81": 1.5472200074173157,
+   "control2_p99.81": 1.5443788014912754,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -1.2018800295295753,
+   "passes_2bps": false,
+   "per_pair": {
+    "EURUSD": {
+     "n": 647,
+     "gross_mean_bps": 0.33831471095375465,
+     "hit": 0.5239567233384853
+    },
+    "GBPUSD": {
+     "n": 647,
+     "gross_mean_bps": -0.43419118606422885,
+     "hit": 0.5023183925811437
+    },
+    "USDJPY": {
+     "n": 648,
+     "gross_mean_bps": -1.2956452209655447,
+     "hit": 0.49537037037037035
+    }
+   }
+  },
+  "B": {
+   "n_trades": 1801,
+   "gross_mean_bps": 0.15936808831442628,
+   "gross_t": 0.32292793776631334,
+   "hit": 0.5180455302609661,
+   "net_per_trade_bps": -0.7548255965701182,
+   "mean_daily_net_bps": -0.6939463498840138,
+   "mean_daily_net_bps_2x_cost": -1.5344072107707238,
+   "mean_daily_net_bps_observed_spread": -0.11037090180007902,
+   "daily_ci_99.8": [
+    -2.30226543619599,
+    0.7191135019787208
+   ],
+   "control1_p99.81": 1.4889850387967936,
+   "control2_p99.81": 1.2749525687157663,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -0.8127290072123468,
+   "passes_2bps": false,
+   "per_pair": {
+    "EURUSD": {
+     "n": 600,
+     "gross_mean_bps": 0.18150630907426774,
+     "hit": 0.5316666666666666
+    },
+    "GBPUSD": {
+     "n": 600,
+     "gross_mean_bps": 0.4616199397136458,
+     "hit": 0.5266666666666666
+    },
+    "USDJPY": {
+     "n": 601,
+     "gross_mean_bps": -0.16448223330859657,
+     "hit": 0.49584026622296173
+    }
+   }
+  }
+ },
+ "X3": {
+  "A": {
+   "n_trades": 1944,
+   "gross_mean_bps": -0.2918185470110097,
+   "gross_t": -0.43874243853033384,
+   "hit": 0.5005144032921811,
+   "net_per_trade_bps": -1.2548700359930507,
+   "mean_daily_net_bps": -1.2490872247672762,
+   "mean_daily_net_bps_2x_cost": -2.207700688454469,
+   "mean_daily_net_bps_observed_spread": -0.5932093758616557,
+   "daily_ci_99.8": [
+    -3.3346169151187843,
+    0.6531773508092465
+   ],
+   "control1_p99.81": 1.6258706387841777,
+   "control2_p99.81": 1.8344486142197847,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -1.0330694354112868,
+   "passes_2bps": false,
+   "per_pair": {
+    "EURUSD": {
+     "n": 649,
+     "gross_mean_bps": -0.6872105202957889,
+     "hit": 0.5130970724191063
+    },
+    "GBPUSD": {
+     "n": 648,
+     "gross_mean_bps": 0.38572454015379554,
+     "hit": 0.4861111111111111
+    },
+    "USDJPY": {
+     "n": 647,
+     "gross_mean_bps": -0.5737946363788184,
+     "hit": 0.5023183925811437
+    }
+   }
+  },
+  "B": {
+   "n_trades": 1803,
+   "gross_mean_bps": -0.39614384269648684,
+   "gross_t": -0.7303744362161976,
+   "hit": 0.5013865779256794,
+   "net_per_trade_bps": -1.3103183681072048,
+   "mean_daily_net_bps": -1.205974485807703,
+   "mean_daily_net_bps_2x_cost": -2.047351039822774,
+   "mean_daily_net_bps_observed_spread": -0.6315409482292378,
+   "daily_ci_99.8": [
+    -2.9356496176930036,
+    0.4885832420707703
+   ],
+   "control1_p99.81": 1.6538543975008264,
+   "control2_p99.81": 1.4330418938192384,
+   "beats_control1": false,
+   "beats_control2": false,
+   "net_daily_sharpe": -1.2640209507381215,
+   "passes_2bps": false,
+   "per_pair": {
+    "EURUSD": {
+     "n": 602,
+     "gross_mean_bps": 0.8224349888480142,
+     "hit": 0.5282392026578073
+    },
+    "GBPUSD": {
+     "n": 600,
+     "gross_mean_bps": -0.1892347368227855,
+     "hit": 0.49333333333333335
+    },
+    "USDJPY": {
+     "n": 601,
+     "gross_mean_bps": -1.8233150908063218,
+     "hit": 0.4825291181364393
+    }
+   }
+  }
+ }
+}

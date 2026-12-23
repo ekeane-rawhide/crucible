@@ -21,7 +21,7 @@ def trades(df, kind):
     o, c, hi, lo = df["open"], df["close"], df["high"], df["low"]
     for day, g in _day_slices(df):
         i0, i7, i12 = _at(g, 0), _at(g, 7), _at(g, 12)
-        if min(i7, i12) < 0 or i7 - i0 < 60: continue
+        if min(i0, i7, i12) < 0 or i7 - i0 < 60: continue
         go, gc, gh, gl = g["open"].values, g["close"].values, g["high"].values, g["low"].values
         if kind == "X1":   # Asian range 00:00-07:00 break after 07:00, first 1m close beyond range, enter next open, exit 12:00 open
             ah, al = gh[:i7].max(), gl[:i7].min()

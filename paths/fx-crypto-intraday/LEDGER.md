@@ -477,3 +477,48 @@ X3 B n 1809 gross -0.33 (t -0.61) hit 0.502 net/trade -1.24 | daily -1.15 (2x co
     per pair gross: {'EURUSD': (604, 0.89), 'GBPUSD': (602, -0.11), 'USDJPY': (603, -1.77)}
 
 Sweeps run: none. Read of the numbers by me (NOT a verdict, adversary pending): pooled gross is within +-0.5 bps of zero in every cell (t between -0.74 and +0.16), hit rates about 50%; no rule beats either control; every portfolio daily mean is negative at the standard cost, and still negative at the optimistic archive spread. Individual pair cells (e.g. USDJPY X1 gross +1.0/+1.5 bps) are not repeated across rules or halves and are not claimed.
+
+## 2026-12-23 V5: adversary verdict on P5/R5
+Adversary: separate subagent, given the P5 spec, fx_trades.py, run_fx.py, results and the FX mid files truncated to before 2026-01-01 (told not to read the ledger or data/fx/sealed/).
+Adversary report (verbatim):
+**Verdict: the kill is trustworthy for these exact fixed-clock rules, and I found no bug that changes it. It only rules out gross edges above about 3.5 bps/trade.** I ran everything on data truncated at 2025-12-31.
+
+**Ranked findings**
+1. **Power (check 1).** Rerunning run_fx.py unchanged reproduces p5_dev.json exactly: gross t runs -0.74..+0.16, and the 0-edge run is identical to base.
+   - I wrapped fx.trades to add +e bps to the exit price in the signalled direction. +4 bps gives a pass in both halves: X1 daily net 2.78/2.45, CI lower bounds 0.9/1.2, Sharpe 2.6/3.1, both controls beaten. X3 passes too, at 2.73/2.55.
+   - +3 bps fails: daily net 1.6-1.9, the CI lower bound touches 0 or goes slightly below, and X3 Sharpe is 1.4-1.7. +2.5 fails clearly.
+   - So the smallest planted edge that passes is about 3.5 bps/trade (realised gross about 3.7-4.0, hit rate about 57-60%). The binding test is the 2 bps/day net bar, not the CI or the controls.
+   - So "dead" means "no gross edge above about 3.5 bps". Edges of 1-2 bps gross (pooled 95% CI is about +-1.3) are not excluded. They also could not pay 1 pip anyway.
+2. **Guard bug in fx_trades.py (check 2), immaterial.** `_at` returns -1 for a missing 00:00 bar, and the guard `min(i7,i12)<0` never tests i0. On 2-3 days per pair (e.g. 2023-12-26, 2024-01-02, 2025-12-26) i0=-1, and `go[i0]` then reads the day's LAST bar. That is look-ahead for X3 on those days; X1 and X2 are unaffected. It affects 2-3 of about 650 trades per pair per half, so it cannot move the means.
+3. **Everything else in timing is clean.**
+   - Signals use only data up to the entry open (X1 uses the closed bar and enters the next open; X2 and X3 are open-to-open).
+   - Sunday bars are skipped, Friday ends at 22:00, and holidays drop out.
+   - Trades are indexed by position but stamped with timestamps. The only gap exposure is a missing minute after an X1 break, which delays entry by a minute.
+   - Truncation invariance holds: cutting at 2023-06-30 gives identical trades for all 9 pair/rule combinations.
+4. **Independent X3 EURUSD half A (check 3).** My own timestamp-based code gives n=649 and mean gross -0.687 bps (t -0.65), matching the harness (649; -0.69).
+5. **Controls (check 4).** Both are sign-permutation nulls, so they have mean 0 by construction and add little beyond the gross t-test.
+   - Control 1 draws random entry times with matched row counts. Its null is narrower than the rule's own trades (p99.81 of 1.6 vs about 1.85 for control 2) because it includes quiet hours and no vol-matching, so it is slightly lenient. Control 2 is the proper one.
+   - The 99.81th percentile arithmetic is right: 1-alpha/2 = 0.99808. But with 2000 draws it rests on about the 4 largest values, roughly +-8% noisy.
+   - The bootstrap "99.8% CI" is really a 99.6% interval, because it takes alpha/2 in each tail with alpha already 0.0038. This is cosmetic.
+6. **Daily series (check 5).** Per-trade net divided by 3, summed by exit day, reindexed over business days with 0 for idle days, and Sharpe at sqrt(252) are all correct. The planted run exercised them.
+7. **London DST (check 6).** With fixed 07:00 UTC, the winter hours (about 5 months) are measured an hour before the real 08:00 open. I rebuilt all three rules on a DST-correct London 08:00 clock with exit at open+5h (EURUSD/GBPUSD/USDJPY pooled, 2021-2025). They are still about 0:
+   - X1 -0.01 bps (t -0.02). X2 -0.23 (t -0.58). X3 -0.43 (t -0.98).
+   - Summer/winter splits are all |t|<1.4. DST does not rescue anything.
+8. **Prior art (check 7), recalled from memory and not verified.**
+   - X1: retail "London/Asian-range breakout" folklore, with FX intraday seasonality (Breedon & Ranaldo 2013, Ito & Hashimoto).
+   - X2: Gao-Han-Li-Zhou 2018 intraday momentum, an equity result applied to FX.
+   - X3: time-of-day reversal and order-flow patterns (Ranaldo 2009, Breedon & Ranaldo 2013).
+
+**Per candidate**
+- X1: Killed, trustworthy. X2: Killed, trustworthy. X3: Killed, trustworthy.
+- None is a "Known rediscovery" in the sense of surviving. All three are known folklore with no edge here.
+- No candidate is "Survived" or "Unaudited". The 2026 holdout/forward data is not needed, since all three fail dev.
+
+**Caveats on the conclusion**
+- A kill here covers only the specific untuned clock rules on 3 majors with mid prices. It says nothing about other sessions, instruments, bid/ask-aware execution or event-driven rules.
+- Costs are not what kills these. Gross is about 0, so even the observed-spread cost (-0.2 to -0.75 bps/day) fails.
+
+Verdicts recorded: X1, X2, X3 Killed (known folklore; no edge). Survived: none. FX holdout H and forward F were never loaded.
+My correction: the adversary found a guard bug in fx_trades.py (missing 00:00 bar let X3 read the day's last bar on 2-3 days per pair). I fixed the guard (now min(i0, i7, i12) < 0) and reran as scripts/run_fx.py on the fixed code; the fixed-code summary is in results/p5_summary_fixed.txt (verbatim output below the original R5 numbers in the repo). The original R5 numbers above stand as run; the fixed rerun is a check, not a replacement.
+Also noted: the "99.8% CI" label is really 99.6% (alpha/2 per tail with alpha = 0.0038); the power analysis shows the harness only passes a planted edge of about 3.5 bps gross per trade or more, so these kills rule out edges above that, not smaller ones.
+Autopsy: on majors, fixed-clock session rules held ~5h show gross edge indistinguishable from zero (pooled CI about +-1.3 bps), and unlevered the ceiling is about 0.15%/day even with perfect foresight. Nothing in FX at this scale and leverage can produce high intraday returns; a 1-2 bps gross edge, if it existed, could not pay a 1 pip cost.
